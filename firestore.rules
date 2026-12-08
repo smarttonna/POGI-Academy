@@ -1,0 +1,413 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {uid} (Firebase Auth UID)
+    // Fields:
+    //   - email: string (required, valid email, max 320 chars, immutable by non-admin)
+    //   - displayName: string (required, 1..100 chars)
+    //   - role: string (required, 'student' | 'reviewer' | 'admin', immutable by non-admin)
+    //   - plan: string (required, 'free' | 'premium', immutable by non-admin)
+    //   - createdAt: timestamp | ISO-8601 string (required, immutable)
+    //   - updatedAt: timestamp | ISO-8601 string (required)
+    //
+    // Collection: questions
+    // Document ID: {questionId} (e.g., RN-0001)
+    // Fields (Base):
+    //   - id: string (required, matches questionId, 1..64 chars)
+    //   - version: int (required, 1..1000)
+    //   - status: string (required, 'draft' | 'reviewed' | 'published' | 'rejected')
+    //   - access: string (required, 'free' | 'premium')
+    //   - type: string (required, 'mcq' | 'sata' | 'ordered' | 'matrix' | 'cloze' | 'highlight' | 'bowtie')
+    //   - clientNeed: string (required, one of 8 NCLEX-RN Client Needs categories)
+    //   - topic: string (required, 1..150 chars)
+    //   - difficulty: int (required, 1..5)
+    //   - stem: string (required, 1..5000 chars)
+    //   - rationale: string (required, 1..10000 chars)
+    //   - references: list (required, 1..20 items)
+    //   - label: string (optional, 0..100 chars)
+    //   - caseStudyId: string (optional, 1..64 chars)
+    //   - caseStep: int (optional, 1..20)
+    //   - ncjmmStep: string (optional, one of 6 NCJMM steps)
+    //   - exhibit: map (optional, { tabs: list <= 10 })
+    //   - tip: string (optional, 0..2000 chars)
+    //   - reviewNotes: string (optional, 0..5000 chars)
+    //   - reviewedBy: string (optional, 0..128 chars)
+    //   - reviewedAt: timestamp | ISO-8601 string (optional)
+    // Fields (Type-specific):
+    //   - mcq: options (list 3..10), correct (string 1..64)
+    //   - sata: options (list 5..12), correct (list 1..12)
+    //   - ordered: items (list 3..10), correctOrder (list 3..10)
+    //   - matrix: mode ('single' | 'multiple'), columns (list 2..8), rows (list 1..15)
+    //   - cloze: template (string 1..5000), blanks (list 1..10)
+    //   - highlight: passageTitle (optional string 0..200), segments (list 1..60)
+    //   - bowtie: condition (map), actions (map), parameters (map)
+    //
+    // Collection: caseStudies
+    // Document ID: {caseStudyId}
+    // Fields:
+    //   - id: string (required, matches caseStudyId, 1..64 chars)
+    //   - title: string (required, 1..200 chars)
+    //   - intro: string (required, 1..5000 chars)
+    //
+    // Collection: attempts
+    // Document ID: {attemptId} (auto-generated)
+    // Fields (all immutable after creation):
+    //   - uid: string (required, matches request.auth.uid, 1..128 chars)
+    //   - mode: string (required, 'practice' | 'exam')
+    //   - startedAt: timestamp | ISO-8601 string (required)
+    //   - finishedAt: timestamp | ISO-8601 string (required)
+    //   - durationSec: number (required, 0..86400)
+    //   - items: list (required, 0..200 items)
+    //   - earned: number (required, 0..10000, <= max)
+    //   - max: number (required, 0..10000)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.uid;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    function userDocExists() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function userDocData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Authority checks: supports both Firebase Auth custom claims and
+    // server/admin-controlled role fields in /users/{uid}.
+    function isAdmin() {
+      return isAuthenticated() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true) ||
+        ('role' in request.auth.token && request.auth.token.role == 'admin') ||
+        (userDocExists() && 'role' in userDocData() && userDocData().role == 'admin')
+      );
+    }
+
+    function isReviewer() {
+      return isAdmin() || (
+        isAuthenticated() && (
+          ('role' in request.auth.token && request.auth.token.role == 'reviewer') ||
+          (userDocExists() && 'role' in userDocData() && userDocData().role == 'reviewer')
+        )
+      );
+    }
+
+    function hasPremiumPlan() {
+      return isAuthenticated() && (
+        ('plan' in request.auth.token && request.auth.token.plan == 'premium') ||
+        (userDocExists() && 'plan' in userDocData() && userDocData().plan == 'premium')
+      );
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 3 &&
+        email.size() <= 320 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidDateString(dateStr) {
+      return dateStr is string &&
+        dateStr.size() >= 19 &&
+        dateStr.size() <= 40 &&
+        dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*Z?$");
+    }
+
+    function isValidDateOrTimestamp(val) {
+      return val is timestamp || isValidDateString(val);
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || (
+        data[field] is string &&
+        data[field].size() >= minLen &&
+        data[field].size() <= maxLen
+      );
+    }
+
+    function isValidList(listVal, minSize, maxSize) {
+      return listVal is list &&
+        listVal.size() >= minSize &&
+        listVal.size() <= maxSize;
+    }
+
+    // ===============================================================
+    // Domain Validators (used in both create and update)
+    // ===============================================================
+
+    function isValidUser(data) {
+      return hasOnlyAllowedFields([
+          'email', 'displayName', 'role', 'plan', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'email', 'displayName', 'role', 'plan', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidEmail(data.email) &&
+        data.displayName is string &&
+        data.displayName.size() >= 1 &&
+        data.displayName.size() <= 100 &&
+        data.role in ['student', 'reviewer', 'admin'] &&
+        data.plan in ['free', 'premium'] &&
+        isValidDateOrTimestamp(data.createdAt) &&
+        isValidDateOrTimestamp(data.updatedAt);
+    }
+
+    function isValidClientNeed(val) {
+      return val in [
+        'management-of-care',
+        'safety-infection-control',
+        'health-promotion',
+        'psychosocial-integrity',
+        'basic-care-comfort',
+        'pharmacological-therapies',
+        'reduction-of-risk',
+        'physiological-adaptation'
+      ];
+    }
+
+    function isValidNcjmmStep(val) {
+      return val in [
+        'recognize-cues',
+        'analyze-cues',
+        'prioritize-hypotheses',
+        'generate-solutions',
+        'take-action',
+        'evaluate-outcomes'
+      ];
+    }
+
+    function isValidBowtieGroup(group) {
+      return group is map &&
+        group.keys().hasOnly(['options', 'correct']) &&
+        group.keys().hasAll(['options', 'correct']) &&
+        isValidList(group.options, 2, 10) &&
+        isValidList(group.correct, 1, 4);
+    }
+
+    function isValidQuestionTypeFields(data) {
+      return (
+        (data.type == 'mcq' &&
+          'options' in data && isValidList(data.options, 3, 10) &&
+          'correct' in data && data.correct is string && data.correct.size() >= 1 && data.correct.size() <= 64) ||
+        (data.type == 'sata' &&
+          'options' in data && isValidList(data.options, 5, 12) &&
+          'correct' in data && isValidList(data.correct, 1, 12)) ||
+        (data.type == 'ordered' &&
+          'items' in data && isValidList(data.items, 3, 10) &&
+          'correctOrder' in data && isValidList(data.correctOrder, 3, 10)) ||
+        (data.type == 'matrix' &&
+          'mode' in data && data.mode in ['single', 'multiple'] &&
+          'columns' in data && isValidList(data.columns, 2, 8) &&
+          'rows' in data && isValidList(data.rows, 1, 15)) ||
+        (data.type == 'cloze' &&
+          'template' in data && data.template is string && data.template.size() >= 1 && data.template.size() <= 5000 &&
+          'blanks' in data && isValidList(data.blanks, 1, 10)) ||
+        (data.type == 'highlight' &&
+          isValidOptionalString(data, 'passageTitle', 0, 200) &&
+          'segments' in data && isValidList(data.segments, 1, 60)) ||
+        (data.type == 'bowtie' &&
+          'condition' in data && isValidBowtieGroup(data.condition) &&
+          'actions' in data && isValidBowtieGroup(data.actions) &&
+          'parameters' in data && isValidBowtieGroup(data.parameters))
+      );
+    }
+
+    function isValidQuestion(data, questionId) {
+      return hasOnlyAllowedFields([
+          'id', 'version', 'status', 'access', 'type', 'label',
+          'caseStudyId', 'caseStep', 'clientNeed', 'ncjmmStep',
+          'topic', 'difficulty', 'exhibit', 'stem', 'rationale',
+          'tip', 'references', 'reviewNotes', 'reviewedBy', 'reviewedAt',
+          // Type-specific fields
+          'options', 'correct', 'items', 'correctOrder',
+          'mode', 'columns', 'rows',
+          'template', 'blanks',
+          'passageTitle', 'segments',
+          'condition', 'actions', 'parameters'
+        ]) &&
+        hasRequiredFields([
+          'id', 'version', 'status', 'access', 'type',
+          'clientNeed', 'topic', 'difficulty', 'stem', 'rationale', 'references'
+        ]) &&
+        data.id is string && data.id == questionId && data.id.size() >= 1 && data.id.size() <= 64 &&
+        data.version is int && data.version >= 1 && data.version <= 1000 &&
+        data.status in ['draft', 'reviewed', 'published', 'rejected'] &&
+        data.access in ['free', 'premium'] &&
+        data.type in ['mcq', 'sata', 'ordered', 'matrix', 'cloze', 'highlight', 'bowtie'] &&
+        isValidClientNeed(data.clientNeed) &&
+        (!('ncjmmStep' in data) || isValidNcjmmStep(data.ncjmmStep)) &&
+        data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 150 &&
+        data.difficulty is int && data.difficulty >= 1 && data.difficulty <= 5 &&
+        data.stem is string && data.stem.size() >= 1 && data.stem.size() <= 5000 &&
+        data.rationale is string && data.rationale.size() >= 1 && data.rationale.size() <= 10000 &&
+        isValidList(data.references, 1, 20) &&
+        isValidOptionalString(data, 'label', 0, 100) &&
+        isValidOptionalString(data, 'caseStudyId', 1, 64) &&
+        (!('caseStep' in data) || (data.caseStep is int && data.caseStep >= 1 && data.caseStep <= 20)) &&
+        (!('exhibit' in data) || (data.exhibit is map && 'tabs' in data.exhibit && isValidList(data.exhibit.tabs, 1, 10))) &&
+        isValidOptionalString(data, 'tip', 0, 2000) &&
+        isValidOptionalString(data, 'reviewNotes', 0, 5000) &&
+        isValidOptionalString(data, 'reviewedBy', 0, 128) &&
+        (!('reviewedAt' in data) || isValidDateOrTimestamp(data.reviewedAt)) &&
+        isValidQuestionTypeFields(data);
+    }
+
+    function isValidQuestionReviewUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'reviewNotes', 'reviewedBy', 'reviewedAt'
+        ]) &&
+        request.resource.data.status in ['draft', 'reviewed', 'published', 'rejected'];
+    }
+
+    function isValidCaseStudy(data, caseStudyId) {
+      return hasOnlyAllowedFields(['id', 'title', 'intro']) &&
+        hasRequiredFields(['id', 'title', 'intro']) &&
+        data.id is string && data.id == caseStudyId && data.id.size() >= 1 && data.id.size() <= 64 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.intro is string && data.intro.size() >= 1 && data.intro.size() <= 5000;
+    }
+
+    function isValidAttempt(data) {
+      return hasOnlyAllowedFields([
+          'uid', 'mode', 'startedAt', 'finishedAt',
+          'durationSec', 'items', 'earned', 'max'
+        ]) &&
+        hasRequiredFields([
+          'uid', 'mode', 'startedAt', 'finishedAt',
+          'durationSec', 'items', 'earned', 'max'
+        ]) &&
+        data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        data.mode in ['practice', 'exam'] &&
+        isValidDateOrTimestamp(data.startedAt) &&
+        isValidDateOrTimestamp(data.finishedAt) &&
+        data.durationSec is number && data.durationSec >= 0 && data.durationSec <= 86400 &&
+        isValidList(data.items, 0, 200) &&
+        data.earned is number && data.earned >= 0 && data.earned <= 10000 &&
+        data.max is number && data.max >= 0 && data.max <= 10000 &&
+        data.earned <= data.max;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. User profiles (contains PII: email)
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      // Self-signup is strictly locked to student + free plan to prevent privilege escalation.
+      allow create: if isAuthenticated() &&
+        isValidUser(request.resource.data) &&
+        (
+          (isOwner(uid) &&
+            request.resource.data.role == 'student' &&
+            request.resource.data.plan == 'free') ||
+          isAdmin()
+        );
+
+      // Users may only update displayName and updatedAt; role, plan, email, createdAt are protected.
+      allow update: if isAuthenticated() &&
+        isValidUser(request.resource.data) &&
+        (
+          (isOwner(uid) &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'updatedAt']) &&
+            areImmutableFieldsUnchanged(['email', 'role', 'plan', 'createdAt'])) ||
+          (isAdmin() && areImmutableFieldsUnchanged(['createdAt']))
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // 2. NCLEX-RN practice questions
+    match /questions/{questionId} {
+      // Published free questions are readable for Phase 1 prototype;
+      // published premium questions require a premium plan;
+      // reviewers and admins can read all questions regardless of status.
+      allow read: if (
+          resource.data.status == 'published' &&
+          (resource.data.access == 'free' || hasPremiumPlan())
+        ) || isReviewer();
+
+      allow create: if isAdmin() && isValidQuestion(request.resource.data, questionId);
+
+      // Admins can update any field (validated); reviewers can only update review metadata.
+      allow update: if isValidQuestion(request.resource.data, questionId) &&
+        (
+          isAdmin() ||
+          (isReviewer() && isValidQuestionReviewUpdate())
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // 3. NGN Case Studies (publicly readable metadata, admin-only writes)
+    match /caseStudies/{caseStudyId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidCaseStudy(request.resource.data, caseStudyId);
+      allow delete: if isAdmin();
+    }
+
+    // 4. Student quiz/exam attempts (owner-scoped, immutable after creation)
+    match /attempts/{attemptId} {
+      allow read: if isDocOwner() || isAdmin();
+
+      allow create: if isAuthenticated() &&
+        uidUnchanged() &&
+        request.resource.data.uid == request.auth.uid &&
+        isValidAttempt(request.resource.data);
+
+      allow update: if false;
+
+      allow delete: if isDocOwner() || isAdmin();
+    }
+
+    // 5. Default deny all other collections and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

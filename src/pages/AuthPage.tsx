@@ -1,0 +1,174 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+
+export function AuthPage() {
+  const { demoMode, signInEmail, signUpEmail, signInGoogle } = useAuth();
+  const navigate = useNavigate();
+
+  const [tab, setTab] = useState<'signin' | 'signup'>('signin');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  if (demoMode) {
+    return (
+      <div className="container narrow">
+        <div className="card stack-sm">
+          <h1>Accounts (Demo Mode)</h1>
+          <p>
+            Firebase Authentication is ready in code, but your <code>.env.local</code> Firebase
+            keys are not set yet. Once you connect your Firebase project, students can sign in with
+            Email/Password or Google here.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setBusy(true);
+    try {
+      if (tab === 'signup') {
+        await signUpEmail(name, email, password);
+      } else {
+        await signInEmail(email, password);
+      }
+      navigate('/practice');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Authentication failed. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleGoogle = async () => {
+    setError('');
+    setBusy(true);
+    try {
+      await signInGoogle();
+      navigate('/practice');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-in failed.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="container narrow">
+      <div className="card auth-card stack-md">
+        <div className="tabs" role="tablist" aria-label="Account mode">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'signin'}
+            className={`tab-btn ${tab === 'signin' ? 'active' : ''}`}
+            onClick={() => {
+              setTab('signin');
+              setError('');
+            }}
+          >
+            Sign in
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'signup'}
+            className={`tab-btn ${tab === 'signup' ? 'active' : ''}`}
+            onClick={() => {
+              setTab('signup');
+              setError('');
+            }}
+          >
+            Create account
+          </button>
+        </div>
+
+        <h1 className="auth-title">
+          {tab === 'signin' ? 'Welcome back to POGI Academy' : 'Create your POGI Academy account'}
+        </h1>
+
+        {error && (
+          <div className="alert-error" role="alert">
+            {error}
+          </div>
+        )}
+
+        <form className="stack-sm" onSubmit={handleSubmit}>
+          {tab === 'signup' && (
+            <div className="field">
+              <label htmlFor="full-name">Full name</label>
+              <input
+                id="full-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </div>
+          )}
+
+          <div className="field">
+            <label htmlFor="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="username"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+
+          <div className="field">
+            <div className="field-label-row">
+              <label htmlFor="password">Password</label>
+              <button
+                type="button"
+                className="btn-link"
+                aria-pressed={showPassword}
+                onClick={() => setShowPassword((s) => !s)}
+              >
+                {showPassword ? 'Hide password' : 'Show password'}
+              </button>
+            </div>
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete={tab === 'signup' ? 'new-password' : 'current-password'}
+              minLength={6}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+
+          <button type="submit" className="btn btn-primary btn-lg" disabled={busy}>
+            {busy ? 'Please wait…' : tab === 'signin' ? 'Sign in' : 'Create account'}
+          </button>
+        </form>
+
+        <div className="divider">
+          <span>or</span>
+        </div>
+
+        <button type="button" className="btn btn-secondary btn-lg" disabled={busy} onClick={handleGoogle}>
+          Continue with Google
+        </button>
+      </div>
+    </div>
+  );
+}

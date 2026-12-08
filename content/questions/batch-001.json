@@ -1,0 +1,950 @@
+{
+  "batch": "batch-001",
+  "createdAt": "2026-12-08",
+  "caseStudies": [
+    {
+      "id": "CS-001",
+      "title": "Acute decompensated heart failure",
+      "intro": "A 74-year-old client is admitted to the medical unit with worsening shortness of breath. The client has a history of heart failure with reduced ejection fraction (EF 30%), hypertension, and type 2 diabetes mellitus. Use the client's medical record to answer the six questions in this case."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RN-0001",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "management-of-care",
+      "topic": "Prioritization",
+      "difficulty": 3,
+      "stem": "The nurse receives change-of-shift report on four clients. Which client should the nurse assess first?",
+      "options": [
+        { "id": "a", "text": "A client with chronic obstructive pulmonary disease (COPD) whose oxygen saturation is 91% on 2 L/min nasal cannula", "rationale": "An SpO2 of 88–92% is a common target range for clients with COPD who retain CO2. This finding is expected and stable." },
+        { "id": "b", "text": "A client who had a cardiac catheterization through the femoral artery 2 hours ago and reports a warm, wet feeling in the groin", "rationale": "Correct. A warm, wet sensation at a femoral puncture site can mean active arterial bleeding. Hemorrhage is an immediate threat to circulation, so this client is seen first." },
+        { "id": "c", "text": "A client with pneumonia who has a temperature of 38.3°C (101°F) and is due for acetaminophen in 30 minutes", "rationale": "Fever is expected with pneumonia, and an antipyretic is already scheduled. This client is stable for now." },
+        { "id": "d", "text": "A client 1 day after hip arthroplasty who is asking for help to walk to the bathroom", "rationale": "This is a safety and comfort need that can be delegated or handled shortly. It is not an immediate physiological threat." }
+      ],
+      "correct": "b",
+      "rationale": "Use the ABCs and 'actual over potential' problems. The post-catheterization client may be bleeding from an arterial puncture site, which is an actual, unstable circulation problem. The other clients have expected or stable findings.",
+      "tip": "When all four clients have a problem, ask: 'Which finding is unexpected AND life-threatening right now?'",
+      "references": ["NCSBN 2023 NCLEX-RN Test Plan – Management of Care: Establishing Priorities", "Standard post–cardiac catheterization nursing care (assess puncture site for bleeding/hematoma)"]
+    },
+    {
+      "id": "RN-0002",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "management-of-care",
+      "topic": "Delegation",
+      "difficulty": 2,
+      "stem": "The registered nurse (RN) is working with an assistive personnel (AP). Which task is most appropriate for the RN to delegate to the AP?",
+      "options": [
+        { "id": "a", "text": "Measuring and recording intake and output for a client with heart failure", "rationale": "Correct. Measuring and recording I&O is a routine, standardized task with a predictable outcome. It is within the AP's scope. The RN still interprets the data." },
+        { "id": "b", "text": "Teaching a client how to use an incentive spirometer", "rationale": "Teaching requires nursing judgment and cannot be delegated to AP." },
+        { "id": "c", "text": "Evaluating a client's pain level 30 minutes after an IV opioid", "rationale": "Evaluating a medication's effect is an assessment and remains the RN's responsibility." },
+        { "id": "d", "text": "Assisting a client to ambulate for the first time after abdominal surgery", "rationale": "The first ambulation after surgery requires assessment of tolerance (orthostatic changes, pain, dizziness). The RN should do it before later ambulation is delegated." }
+      ],
+      "correct": "a",
+      "rationale": "The RN may delegate tasks that are routine, have predictable outcomes, and need no independent nursing judgment. Assessment, teaching, evaluation, and care of unstable clients stay with the RN.",
+      "tip": "Remember: the RN cannot delegate Assessment, Teaching, Evaluation, or care of the unstable client.",
+      "references": ["NCSBN & ANA. National Guidelines for Nursing Delegation (2019)"]
+    },
+    {
+      "id": "RN-0003",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "management-of-care",
+      "topic": "Informed consent",
+      "difficulty": 2,
+      "stem": "The nurse is preparing to witness a client's signature on a surgical consent form. The client says, \"I'm not really sure what the surgeon is going to do.\" Which action should the nurse take?",
+      "options": [
+        { "id": "a", "text": "Explain the surgical procedure in detail so the client can sign the form", "rationale": "Explaining the procedure, its risks, and alternatives is the surgeon's responsibility. The nurse may reinforce information but does not provide the initial explanation for consent." },
+        { "id": "b", "text": "Notify the surgeon that the client needs more information before signing", "rationale": "Correct. Consent is valid only if the client understands the procedure. The nurse delays the signature and tells the surgeon so they can give the needed information." },
+        { "id": "c", "text": "Have the client sign the form because the surgeon has already explained the procedure", "rationale": "The client's statement shows a lack of understanding. Witnessing the signature now would not support valid informed consent." },
+        { "id": "d", "text": "Ask a family member to explain the procedure to the client", "rationale": "Family members cannot provide the information needed for informed consent." }
+      ],
+      "correct": "b",
+      "rationale": "The provider performing the procedure obtains informed consent. The nurse's role is to confirm the client understands and is signing voluntarily, then witness the signature. If the client does not understand, the nurse stops and notifies the provider.",
+      "references": ["AMA Code of Medical Ethics, Opinion 2.1.1 – Informed Consent", "NCSBN 2023 NCLEX-RN Test Plan – Management of Care: Informed Consent"]
+    },
+    {
+      "id": "RN-0004",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "safety-infection-control",
+      "topic": "Transmission-based precautions",
+      "difficulty": 2,
+      "stem": "A client is admitted with suspected active pulmonary tuberculosis. Which precautions should the nurse implement?",
+      "options": [
+        { "id": "a", "text": "A private room with the door open and a surgical mask worn by staff", "rationale": "Surgical masks do not filter the small airborne droplet nuclei that carry M. tuberculosis. The door must stay closed." },
+        { "id": "b", "text": "An airborne infection isolation room (negative pressure) and a fit-tested N95 respirator worn by staff", "rationale": "Correct. TB spreads by airborne droplet nuclei. Airborne precautions need a negative-pressure room with the door closed and an N95 or higher respirator." },
+        { "id": "c", "text": "Gown and gloves worn by staff for all client contact", "rationale": "These are contact precautions. They do not protect against airborne transmission." },
+        { "id": "d", "text": "Droplet precautions with staff wearing a mask within 3 feet of the client", "rationale": "Droplet precautions are for larger droplets (e.g., influenza, pertussis). TB needs airborne precautions." }
+      ],
+      "correct": "b",
+      "rationale": "Airborne precautions (for TB, measles, varicella, disseminated zoster) require an airborne infection isolation room (AIIR) with negative pressure, the door kept closed, and a fit-tested N95 respirator. When the client leaves the room, the client wears a surgical mask.",
+      "tip": "Memory aid for airborne diseases: 'My Chicken Hez TB' – Measles, Chickenpox (varicella), Herpes zoster (disseminated), TB.",
+      "references": ["CDC. 2007 Guideline for Isolation Precautions: Preventing Transmission of Infectious Agents in Healthcare Settings", "CDC. Tuberculosis – Infection Control in Health Care Settings"]
+    },
+    {
+      "id": "RN-0005",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "safety-infection-control",
+      "topic": "C. difficile infection control",
+      "difficulty": 3,
+      "stem": "The charge nurse is observing a new nurse care for a client with Clostridioides difficile (C. diff) infection. Which action by the new nurse requires the charge nurse to intervene?",
+      "options": [
+        { "id": "a", "text": "Putting on a gown and gloves before entering the client's room", "rationale": "Contact precautions (gown and gloves) are correct for C. diff." },
+        { "id": "b", "text": "Using a dedicated stethoscope that stays in the client's room", "rationale": "Dedicated equipment helps prevent spores from spreading to other clients. This is correct." },
+        { "id": "c", "text": "Cleaning hands with alcohol-based hand rub after removing gloves", "rationale": "Correct – this needs intervention. Alcohol does not kill C. diff spores. Hands should be washed with soap and water so spores are physically removed." },
+        { "id": "d", "text": "Cleaning the bedside table with an EPA-registered sporicidal (bleach-based) disinfectant", "rationale": "A sporicidal disinfectant is recommended for surfaces contaminated with C. diff. This is correct." }
+      ],
+      "correct": "c",
+      "rationale": "C. diff forms spores that resist alcohol. Contact precautions, dedicated equipment, sporicidal surface cleaning, and soap-and-water handwashing after care are the key infection control measures.",
+      "tip": "'Requires intervention' questions ask you to find the WRONG action.",
+      "references": ["CDC. Clostridioides difficile – Strategies to Prevent C. diff Infection in Healthcare Settings"]
+    },
+    {
+      "id": "RN-0006",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "pharmacological-therapies",
+      "topic": "Digoxin",
+      "difficulty": 3,
+      "stem": "A client with heart failure is prescribed digoxin 0.125 mg PO daily. Before giving the dose, the nurse finds an apical pulse of 54/min, and the morning serum potassium is 3.2 mEq/L. Which action should the nurse take?",
+      "options": [
+        { "id": "a", "text": "Give the medication and recheck the apical pulse in 1 hour", "rationale": "A pulse below 60/min together with hypokalemia increases the risk of digoxin toxicity and dysrhythmias. The dose should not be given." },
+        { "id": "b", "text": "Hold the medication and notify the health care provider", "rationale": "Correct. Bradycardia (below 60/min in adults) and low potassium (which makes the heart more sensitive to digoxin) are reasons to withhold the dose and contact the provider." },
+        { "id": "c", "text": "Give the medication with a potassium-rich food such as a banana", "rationale": "Food will not correct a potassium of 3.2 mEq/L fast enough, and the bradycardia still makes giving the dose unsafe." },
+        { "id": "d", "text": "Recount the pulse radially and give the medication if the radial rate is above 60/min", "rationale": "The apical pulse is the standard for digoxin. A radial count may miss beats (pulse deficit)." }
+      ],
+      "correct": "b",
+      "rationale": "Before giving digoxin, count the apical pulse for a full minute and review potassium (normal about 3.5–5.0 mEq/L). Hold the dose and notify the provider if the adult apical pulse is below 60/min or there are signs of toxicity (nausea, vomiting, visual changes such as yellow-green halos). Hypokalemia increases toxicity risk.",
+      "references": ["FDA prescribing information: Lanoxin (digoxin)", "MedlinePlus: Potassium blood test"]
+    },
+    {
+      "id": "RN-0007",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "pharmacological-therapies",
+      "topic": "Anticoagulant reversal",
+      "difficulty": 2,
+      "stem": "A client receiving a continuous IV heparin infusion develops bleeding gums and blood in the urine. The aPTT is far above the therapeutic range. After stopping the infusion, which medication should the nurse expect the provider to prescribe?",
+      "options": [
+        { "id": "a", "text": "Vitamin K (phytonadione)", "rationale": "Vitamin K reverses warfarin, not heparin." },
+        { "id": "b", "text": "Protamine sulfate", "rationale": "Correct. Protamine sulfate binds heparin and neutralizes its anticoagulant effect." },
+        { "id": "c", "text": "Naloxone", "rationale": "Naloxone reverses opioids." },
+        { "id": "d", "text": "Flumazenil", "rationale": "Flumazenil reverses benzodiazepines." }
+      ],
+      "correct": "b",
+      "rationale": "Heparin is monitored with the aPTT (or anti-Xa level), and its reversal agent is protamine sulfate. Warfarin is monitored with PT/INR and reversed with vitamin K (and, in emergencies, prothrombin complex concentrate).",
+      "tip": "Heparin → Protamine. Warfarin → Vitamin K.",
+      "references": ["FDA prescribing information: Heparin sodium injection", "FDA prescribing information: Protamine sulfate injection"]
+    },
+    {
+      "id": "RN-0008",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "physiological-adaptation",
+      "topic": "Hyperkalemia",
+      "difficulty": 3,
+      "stem": "A client with chronic kidney disease has a serum potassium of 6.8 mEq/L. Which ECG finding should the nurse expect?",
+      "options": [
+        { "id": "a", "text": "Prominent U waves", "rationale": "U waves are typical of hypokalemia." },
+        { "id": "b", "text": "Tall, peaked T waves", "rationale": "Correct. Tall, peaked T waves are an early ECG sign of hyperkalemia. As potassium rises further, the PR interval lengthens, the QRS widens, and dysrhythmias can occur." },
+        { "id": "c", "text": "ST-segment depression with flattened T waves", "rationale": "Flattened T waves and ST depression are associated with hypokalemia." },
+        { "id": "d", "text": "Shortened QT interval", "rationale": "A shortened QT is associated with hypercalcemia." }
+      ],
+      "correct": "b",
+      "rationale": "Hyperkalemia (above about 5.0 mEq/L) affects the heart's electrical activity. A potassium of 6.8 mEq/L is dangerous. Place the client on a cardiac monitor and expect treatments such as IV calcium (to protect the heart), insulin with dextrose, and potassium removal.",
+      "references": ["American Heart Association. ACLS – Cardiac arrest associated with life-threatening electrolyte abnormalities", "MedlinePlus: Potassium blood test"]
+    },
+    {
+      "id": "RN-0009",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "health-promotion",
+      "topic": "Postpartum assessment",
+      "difficulty": 2,
+      "stem": "Twelve hours after a vaginal birth, the nurse finds the client's fundus firm, 2 cm above the umbilicus, and displaced to the right. Which action should the nurse take first?",
+      "options": [
+        { "id": "a", "text": "Massage the fundus firmly until it moves to midline", "rationale": "The fundus is already firm. Massage treats a boggy (soft) uterus, not displacement from a full bladder." },
+        { "id": "b", "text": "Assist the client to empty the bladder", "rationale": "Correct. A fundus that is higher than expected and pushed to one side (usually the right) suggests a full bladder. Emptying the bladder lets the uterus return to midline and contract well." },
+        { "id": "c", "text": "Notify the health care provider immediately", "rationale": "This is a common finding that the nurse can address independently first. Notify the provider if it does not resolve after voiding or if bleeding increases." },
+        { "id": "d", "text": "Give the prescribed oxytocin", "rationale": "Oxytocin treats uterine atony. This uterus is firm." }
+      ],
+      "correct": "b",
+      "rationale": "After birth, the fundus should be firm, midline, and at or near the umbilicus, then descend about 1 cm (one fingerbreadth) per day. A distended bladder pushes the uterus up and to the side and can interfere with contraction, increasing the risk of postpartum hemorrhage.",
+      "references": ["ACOG Practice Bulletin No. 183: Postpartum Hemorrhage", "Standard maternal-newborn nursing texts – postpartum fundal assessment"]
+    },
+    {
+      "id": "RN-0010",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "psychosocial-integrity",
+      "topic": "Suicide risk",
+      "difficulty": 3,
+      "stem": "A client hospitalized for major depressive disorder has been withdrawn for a week. Today the client appears calm and cheerful and is giving personal belongings to other clients. Which action should the nurse take first?",
+      "options": [
+        { "id": "a", "text": "Praise the client for the improvement in mood", "rationale": "A sudden lift in mood with giving away possessions can mean the client has decided on a suicide plan. Praise could miss a crisis." },
+        { "id": "b", "text": "Ask the client directly whether they are thinking about suicide", "rationale": "Correct. Asking directly and clearly about suicidal thoughts, plan, and means is the priority assessment. Asking does not increase risk." },
+        { "id": "c", "text": "Reduce the client's observation level because the mood has improved", "rationale": "Reducing observation now could be dangerous. Observation may need to increase." },
+        { "id": "d", "text": "Encourage the client to join the afternoon group activity", "rationale": "Group activity is helpful later. Safety assessment comes first." }
+      ],
+      "correct": "b",
+      "rationale": "Warning signs of suicide include a sudden calm or improved mood after severe depression, giving away possessions, and putting affairs in order. The nurse's first action is a direct suicide risk assessment, followed by safety measures based on the findings.",
+      "tip": "Safety first: in mental health questions, always assess suicide risk directly when warning signs appear.",
+      "references": ["The Joint Commission. National Patient Safety Goal NPSG.15.01.01 – Reduce the risk for suicide", "988 Suicide & Crisis Lifeline – Warning signs"]
+    },
+    {
+      "id": "RN-0011",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "reduction-of-risk",
+      "topic": "Hypoglycemia",
+      "difficulty": 2,
+      "stem": "A client with type 1 diabetes mellitus received insulin lispro 2 hours ago but ate only a few bites of lunch. Which findings would indicate hypoglycemia? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Diaphoresis", "rationale": "Correct. Sweating is an adrenergic (sympathetic) response to low blood glucose." },
+        { "id": "b", "text": "Tremors / shakiness", "rationale": "Correct. Tremor is an adrenergic warning sign of hypoglycemia." },
+        { "id": "c", "text": "Fruity breath odor", "rationale": "Fruity (acetone) breath points to ketosis, as in diabetic ketoacidosis, a hyperglycemic state." },
+        { "id": "d", "text": "Tachycardia", "rationale": "Correct. A fast heart rate results from the release of epinephrine." },
+        { "id": "e", "text": "Confusion or irritability", "rationale": "Correct. The brain depends on glucose. Neuroglycopenia causes confusion, irritability, and eventually seizures or loss of consciousness." },
+        { "id": "f", "text": "Polyuria", "rationale": "Excessive urination is a sign of hyperglycemia." }
+      ],
+      "correct": ["a", "b", "d", "e"],
+      "rationale": "Hypoglycemia (blood glucose below 70 mg/dL) causes adrenergic signs (shakiness, sweating, tachycardia, anxiety, hunger) and neuroglycopenic signs (confusion, irritability, slurred speech, seizures). If the client can swallow, treat with 15 g of fast-acting carbohydrate and recheck in 15 minutes (the 15-15 rule).",
+      "tip": "\"Cold and clammy, need some candy. Hot and dry, sugar's high.\"",
+      "references": ["American Diabetes Association. Standards of Care in Diabetes – Glycemic Goals and Hypoglycemia"]
+    },
+    {
+      "id": "RN-0012",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "health-promotion",
+      "topic": "Infant safe sleep",
+      "difficulty": 2,
+      "stem": "The nurse is teaching the parents of a newborn about safe sleep. Which statements by the parents indicate understanding? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "\"We will place the baby on her back for every sleep, including naps.\"", "rationale": "Correct. Supine (back) sleeping for every sleep is the main recommendation to reduce sleep-related infant death." },
+        { "id": "b", "text": "\"We'll keep pillows, blankets, and bumper pads out of the crib.\"", "rationale": "Correct. Soft objects and loose bedding increase the risk of suffocation." },
+        { "id": "c", "text": "\"The baby can sleep in our bed with us as long as we're careful.\"", "rationale": "Bed-sharing is not recommended. Room-sharing without bed-sharing is recommended." },
+        { "id": "d", "text": "\"We'll keep the crib in our bedroom for at least the first 6 months.\"", "rationale": "Correct. Room-sharing on a separate sleep surface, ideally for at least the first 6 months, is recommended." },
+        { "id": "e", "text": "\"We will lay her on her side so she won't choke if she spits up.\"", "rationale": "Side-lying is unstable and can lead to prone positioning. Healthy infants protect their airway when supine." },
+        { "id": "f", "text": "\"A weighted sleep sack will help her sleep more soundly.\"", "rationale": "Weighted sleep sacks and blankets are not recommended for infants." }
+      ],
+      "correct": ["a", "b", "d"],
+      "rationale": "Safe infant sleep means: back to sleep for every sleep, a firm, flat, non-inclined surface, no soft bedding or objects in the crib, room-sharing without bed-sharing, avoiding overheating, and no weighted sleep products.",
+      "references": ["American Academy of Pediatrics. Sleep-Related Infant Deaths: Updated 2022 Recommendations for Reducing Infant Deaths in the Sleep Environment. Pediatrics. 2022"]
+    },
+    {
+      "id": "RN-0013",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "pharmacological-therapies",
+      "topic": "Warfarin teaching",
+      "difficulty": 3,
+      "stem": "The nurse has taught a client who is starting warfarin therapy. Which statements by the client indicate correct understanding? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "\"I will keep the amount of green leafy vegetables I eat about the same each week.\"", "rationale": "Correct. A consistent vitamin K intake keeps the INR stable. Clients do not need to avoid vitamin K completely." },
+        { "id": "b", "text": "\"I will use a soft toothbrush and an electric razor.\"", "rationale": "Correct. These reduce the risk of bleeding from minor injuries." },
+        { "id": "c", "text": "\"If I miss a dose, I will take two doses the next day.\"", "rationale": "Doubling doses increases the risk of bleeding. A missed dose should be handled according to the provider's instructions." },
+        { "id": "d", "text": "\"I will report black, tarry stools to my provider.\"", "rationale": "Correct. Black, tarry stools can mean gastrointestinal bleeding." },
+        { "id": "e", "text": "\"I can take ibuprofen for my headaches.\"", "rationale": "NSAIDs increase the risk of bleeding when taken with warfarin. The client should check with the provider before taking any OTC medication." },
+        { "id": "f", "text": "\"I will keep my appointments for INR blood tests.\"", "rationale": "Correct. Regular INR monitoring is necessary to adjust the dose safely." }
+      ],
+      "correct": ["a", "b", "d", "f"],
+      "rationale": "Warfarin teaching covers: consistent vitamin K intake, bleeding precautions, recognizing signs of bleeding, avoiding NSAIDs, aspirin, and herbal supplements unless approved, regular INR testing, and telling all providers about warfarin use.",
+      "references": ["FDA prescribing information and Medication Guide: Coumadin (warfarin sodium)"]
+    },
+    {
+      "id": "RN-0014",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "basic-care-comfort",
+      "topic": "Pressure injury prevention",
+      "difficulty": 2,
+      "stem": "The nurse is caring for an older adult on bed rest who is at high risk for pressure injury. Which interventions should the nurse include in the plan of care? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Reposition the client at least every 2 hours", "rationale": "Correct. Regular repositioning relieves pressure over bony areas. Frequency is individualized, but every 2 hours is a common standard for high-risk bedbound clients." },
+        { "id": "b", "text": "Massage reddened areas over bony prominences", "rationale": "Massaging reddened skin can damage already-injured tissue and is not recommended." },
+        { "id": "c", "text": "Keep the head of the bed at 30 degrees or lower unless contraindicated", "rationale": "Correct. A low head-of-bed angle reduces shear and sliding." },
+        { "id": "d", "text": "Use a donut-shaped cushion under the sacrum", "rationale": "Ring or donut cushions reduce blood flow to the surrounding tissue and are not recommended." },
+        { "id": "e", "text": "Float the heels off the bed with a pillow under the calves", "rationale": "Correct. Heels are a high-risk area, and offloading them prevents pressure." },
+        { "id": "f", "text": "Manage moisture from incontinence promptly with a pH-balanced cleanser and barrier product", "rationale": "Correct. Moisture weakens the skin and increases the risk of injury." }
+      ],
+      "correct": ["a", "c", "e", "f"],
+      "rationale": "Pressure injury prevention includes risk assessment (e.g., the Braden Scale), regular repositioning, pressure-redistributing surfaces, heel offloading, limiting shear, moisture management, and good nutrition and hydration.",
+      "references": ["NPIAP/EPUAP/PPPIA. Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline (2019)"]
+    },
+    {
+      "id": "RN-0015",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "physiological-adaptation",
+      "topic": "Increased intracranial pressure",
+      "difficulty": 4,
+      "stem": "The nurse is caring for a client with a traumatic brain injury. Which findings indicate increasing intracranial pressure (ICP)? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "New onset of confusion and restlessness", "rationale": "Correct. A change in level of consciousness is the earliest and most sensitive sign of rising ICP." },
+        { "id": "b", "text": "Blood pressure 168/60 mm Hg (previously 128/76 mm Hg)", "rationale": "Correct. A rising systolic pressure with a widening pulse pressure is part of Cushing's triad, a late sign." },
+        { "id": "c", "text": "Heart rate 52/min (previously 84/min)", "rationale": "Correct. Bradycardia is part of Cushing's triad." },
+        { "id": "d", "text": "Blood pressure 92/78 mm Hg", "rationale": "A narrowing pulse pressure with low BP suggests shock, not increased ICP." },
+        { "id": "e", "text": "Heart rate 124/min", "rationale": "Tachycardia is not typical of increased ICP. Cushing's triad involves bradycardia." },
+        { "id": "f", "text": "Irregular respiratory pattern", "rationale": "Correct. Irregular respirations (e.g., Cheyne-Stokes) are the third part of Cushing's triad." }
+      ],
+      "correct": ["a", "b", "c", "f"],
+      "rationale": "A decreasing level of consciousness is the earliest sign of increased ICP. Cushing's triad is a late, ominous sign: (1) systolic hypertension with widening pulse pressure, (2) bradycardia, and (3) irregular respirations. Other signs include pupil changes, headache, and vomiting.",
+      "tip": "Cushing's triad = widening pulse pressure + bradycardia + irregular breathing.",
+      "references": ["Brain Trauma Foundation. Guidelines for the Management of Severe Traumatic Brain Injury, 4th ed."]
+    },
+    {
+      "id": "RN-0016",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "ordered",
+      "clientNeed": "safety-infection-control",
+      "topic": "Donning PPE",
+      "difficulty": 2,
+      "stem": "The nurse is preparing to enter the room of a client on contact and droplet precautions. Place the steps for putting on (donning) personal protective equipment in the correct order.",
+      "items": [
+        { "id": "a", "text": "Gloves", "rationale": "Gloves go on last so they cover the gown cuffs." },
+        { "id": "b", "text": "Gown", "rationale": "The gown goes on first after hand hygiene." },
+        { "id": "c", "text": "Goggles or face shield", "rationale": "Eye protection goes on after the mask or respirator." },
+        { "id": "d", "text": "Mask or respirator", "rationale": "The mask or respirator goes on after the gown and is secured before eye protection." }
+      ],
+      "correctOrder": ["b", "d", "c", "a"],
+      "rationale": "CDC donning sequence (after hand hygiene): gown → mask or respirator → goggles or face shield → gloves. Removal (doffing) is generally gloves → goggles/face shield → gown → mask/respirator, with hand hygiene afterward.",
+      "tip": "Donning goes from the bottom up, ending with your hands: Gown, Mask, Goggles, Gloves.",
+      "references": ["CDC. Sequence for Putting On Personal Protective Equipment (PPE)"]
+    },
+    {
+      "id": "RN-0017",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "ordered",
+      "clientNeed": "pharmacological-therapies",
+      "topic": "Mixing insulins",
+      "difficulty": 3,
+      "stem": "The nurse is preparing to draw up regular insulin and NPH insulin in the same syringe. After cleaning both vial tops, place the steps in the correct order.",
+      "items": [
+        { "id": "a", "text": "Withdraw the prescribed dose of regular (clear) insulin", "rationale": "Clear insulin is drawn up first so the regular vial is not contaminated with NPH." },
+        { "id": "b", "text": "Inject air equal to the NPH dose into the NPH (cloudy) vial", "rationale": "Air goes into the cloudy vial first, without withdrawing any insulin." },
+        { "id": "c", "text": "Withdraw the prescribed dose of NPH (cloudy) insulin", "rationale": "Cloudy insulin is drawn up last." },
+        { "id": "d", "text": "Inject air equal to the regular dose into the regular (clear) vial", "rationale": "Air goes into the clear vial second, then the clear dose is withdrawn right away." }
+      ],
+      "correctOrder": ["b", "d", "a", "c"],
+      "rationale": "Remember 'clear before cloudy' for withdrawing. Sequence: air into cloudy (NPH) → air into clear (regular) → withdraw clear → withdraw cloudy. This prevents NPH from contaminating the regular insulin vial. Roll (do not shake) the NPH vial to mix it beforehand.",
+      "tip": "Air into Cloudy, air into Clear, draw up Clear, draw up Cloudy.",
+      "references": ["Manufacturer instructions for use: Humulin N / Novolin N", "American Diabetes Association. Insulin administration resources"]
+    },
+    {
+      "id": "RN-0018",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "matrix",
+      "mode": "single",
+      "clientNeed": "psychosocial-integrity",
+      "topic": "Therapeutic communication",
+      "difficulty": 3,
+      "stem": "A client who was just diagnosed with breast cancer says, \"I don't know how I'm going to tell my children.\" For each nurse response, indicate whether it is therapeutic or nontherapeutic.",
+      "columns": [
+        { "id": "t", "label": "Therapeutic" },
+        { "id": "n", "label": "Nontherapeutic" }
+      ],
+      "rows": [
+        { "id": "r1", "text": "\"You seem worried about how your children will react.\"", "correct": "t", "rationale": "Reflecting feelings shows empathy and invites the client to say more." },
+        { "id": "r2", "text": "\"Don't worry, children are very resilient.\"", "correct": "n", "rationale": "False reassurance dismisses the client's feelings." },
+        { "id": "r3", "text": "\"Why haven't you talked with your partner about this?\"", "correct": "n", "rationale": "'Why' questions can feel judgmental and make the client defensive." },
+        { "id": "r4", "text": "\"Tell me more about what concerns you most.\"", "correct": "t", "rationale": "Open-ended prompts encourage the client to express feelings." },
+        { "id": "r5", "text": "\"If I were you, I would wait until after treatment to tell them.\"", "correct": "n", "rationale": "Giving personal advice takes over the client's decision-making." },
+        { "id": "r6", "text": "\"I can stay with you for a while if you'd like.\"", "correct": "t", "rationale": "Offering self shows support and availability." }
+      ],
+      "rationale": "Therapeutic techniques include active listening, reflection, open-ended questions, offering self, silence, and clarification. Nontherapeutic responses include false reassurance, 'why' questions, giving advice, changing the subject, and minimizing feelings.",
+      "references": ["Standard psychiatric–mental health nursing references: therapeutic communication techniques"]
+    },
+    {
+      "id": "RN-0019",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "matrix",
+      "mode": "single",
+      "clientNeed": "reduction-of-risk",
+      "topic": "Laboratory values",
+      "difficulty": 2,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Laboratory results",
+            "kind": "table",
+            "columns": ["Test", "Result", "Reference range"],
+            "rows": [
+              ["Sodium", "138 mEq/L", "135–145 mEq/L"],
+              ["Potassium", "5.9 mEq/L", "3.5–5.0 mEq/L"],
+              ["Hemoglobin (female)", "13.2 g/dL", "12–16 g/dL"],
+              ["WBC", "17,500/mm³", "5,000–10,000/mm³"],
+              ["Platelets", "240,000/mm³", "150,000–400,000/mm³"],
+              ["Glucose (fasting)", "210 mg/dL", "70–99 mg/dL"]
+            ]
+          }
+        ]
+      },
+      "stem": "The nurse reviews the morning laboratory results for an adult female client. For each result, indicate whether it is within the expected range or requires follow-up.",
+      "columns": [
+        { "id": "ok", "label": "Within expected range" },
+        { "id": "fu", "label": "Requires follow-up" }
+      ],
+      "rows": [
+        { "id": "r1", "text": "Sodium 138 mEq/L", "correct": "ok", "rationale": "Within 135–145 mEq/L." },
+        { "id": "r2", "text": "Potassium 5.9 mEq/L", "correct": "fu", "rationale": "Hyperkalemia carries a risk of dysrhythmias." },
+        { "id": "r3", "text": "Hemoglobin 13.2 g/dL", "correct": "ok", "rationale": "Within the expected adult female range." },
+        { "id": "r4", "text": "WBC 17,500/mm³", "correct": "fu", "rationale": "Leukocytosis may indicate infection or inflammation." },
+        { "id": "r5", "text": "Platelets 240,000/mm³", "correct": "ok", "rationale": "Within 150,000–400,000/mm³." },
+        { "id": "r6", "text": "Fasting glucose 210 mg/dL", "correct": "fu", "rationale": "Hyperglycemia needs follow-up." }
+      ],
+      "rationale": "Know common adult reference ranges. Exact ranges vary slightly between laboratories. On the NCLEX, ranges are often provided, so focus on interpreting what an abnormal value means for the client.",
+      "references": ["MedlinePlus (NIH): Laboratory test reference information"]
+    },
+    {
+      "id": "RN-0020",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "cloze",
+      "clientNeed": "physiological-adaptation",
+      "ncjmmStep": "prioritize-hypotheses",
+      "topic": "Diabetic ketoacidosis",
+      "difficulty": 4,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "1030", "text": "22-year-old client with type 1 diabetes brought to the emergency department by a roommate. Reports 2 days of nausea, vomiting, and abdominal pain and has not taken insulin for 2 days. Breathing is deep and rapid. Fruity breath odor. Mucous membranes dry. Drowsy but answers questions." }
+            ]
+          },
+          {
+            "title": "Vital Signs",
+            "kind": "table",
+            "columns": ["Time", "T", "HR", "RR", "BP", "SpO2"],
+            "rows": [["1030", "37.4°C (99.3°F)", "122", "30", "98/60", "98% RA"]]
+          },
+          {
+            "title": "Laboratory Results",
+            "kind": "table",
+            "columns": ["Test", "Result", "Reference range"],
+            "rows": [
+              ["Blood glucose", "512 mg/dL", "70–99 mg/dL (fasting)"],
+              ["Arterial pH", "7.18", "7.35–7.45"],
+              ["Bicarbonate (HCO₃⁻)", "10 mEq/L", "22–26 mEq/L"],
+              ["Serum ketones", "Positive (large)", "Negative"],
+              ["Potassium", "5.6 mEq/L", "3.5–5.0 mEq/L"]
+            ]
+          }
+        ]
+      },
+      "stem": "Complete the following sentence by choosing from the lists of options.",
+      "template": "The client is most likely experiencing {{b1}} as evidenced by {{b2}}. The nurse's priority initial intervention is {{b3}}.",
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            { "id": "a", "text": "diabetic ketoacidosis (DKA)" },
+            { "id": "b", "text": "hyperosmolar hyperglycemic state (HHS)" },
+            { "id": "c", "text": "hypoglycemia" },
+            { "id": "d", "text": "syndrome of inappropriate antidiuretic hormone (SIADH)" }
+          ],
+          "correct": "a",
+          "rationale": "Hyperglycemia, ketones, and metabolic acidosis (low pH and low HCO₃⁻) in a client with type 1 diabetes who missed insulin are classic for DKA. HHS usually has little or no ketosis or acidosis."
+        },
+        {
+          "id": "b2",
+          "options": [
+            { "id": "a", "text": "deep, rapid respirations with a low pH and bicarbonate" },
+            { "id": "b", "text": "bradycardia and hypertension" },
+            { "id": "c", "text": "a temperature of 37.4°C (99.3°F)" },
+            { "id": "d", "text": "an oxygen saturation of 98%" }
+          ],
+          "correct": "a",
+          "rationale": "Kussmaul respirations are the body's attempt to blow off CO₂ to compensate for metabolic acidosis."
+        },
+        {
+          "id": "b3",
+          "options": [
+            { "id": "a", "text": "starting an IV infusion of 0.9% sodium chloride" },
+            { "id": "b", "text": "giving 15 g of fast-acting oral carbohydrate" },
+            { "id": "c", "text": "giving IV sodium bicarbonate" },
+            { "id": "d", "text": "giving subcutaneous insulin glargine" }
+          ],
+          "correct": "a",
+          "rationale": "Initial DKA management starts with isotonic fluid resuscitation, followed by an IV regular insulin infusion once potassium is confirmed to be at least 3.5 mEq/L. Bicarbonate is not routine. Long-acting SC insulin is not the initial treatment."
+        }
+      ],
+      "rationale": "DKA = hyperglycemia + ketosis + metabolic acidosis. Priorities: restore volume with IV isotonic fluids, then start an IV insulin infusion while closely monitoring potassium (it shifts into cells with insulin) and glucose.",
+      "references": ["Umpierrez GE, et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care. 2024"]
+    },
+    {
+      "id": "RN-0021",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "cloze",
+      "clientNeed": "pharmacological-therapies",
+      "ncjmmStep": "take-action",
+      "topic": "Lithium toxicity",
+      "difficulty": 3,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "0900", "text": "Client with bipolar I disorder taking lithium carbonate reports 2 days of diarrhea and vomiting. Coarse hand tremor and unsteady gait noted. Client states, \"I've been drinking less because I keep throwing up.\"" }
+            ]
+          },
+          {
+            "title": "Laboratory Results",
+            "kind": "table",
+            "columns": ["Test", "Result", "Therapeutic range"],
+            "rows": [["Serum lithium", "2.0 mEq/L", "0.6–1.2 mEq/L (maintenance)"]]
+          }
+        ]
+      },
+      "stem": "Complete the following sentence by choosing from the lists of options.",
+      "template": "The client's findings are most consistent with {{b1}}. The nurse should first {{b2}}.",
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            { "id": "a", "text": "lithium toxicity" },
+            { "id": "b", "text": "expected side effects of a therapeutic lithium level" },
+            { "id": "c", "text": "serotonin syndrome" },
+            { "id": "d", "text": "neuroleptic malignant syndrome" }
+          ],
+          "correct": "a",
+          "rationale": "A level of 2.0 mEq/L is above the therapeutic range. Coarse tremor, ataxia, vomiting, and diarrhea are signs of moderate toxicity. Dehydration from GI losses raised the level."
+        },
+        {
+          "id": "b2",
+          "options": [
+            { "id": "a", "text": "withhold the next dose and notify the health care provider" },
+            { "id": "b", "text": "give the scheduled dose with a full meal" },
+            { "id": "c", "text": "restrict the client's fluid intake to 1 L per day" },
+            { "id": "d", "text": "instruct the client to follow a low-sodium diet" }
+          ],
+          "correct": "a",
+          "rationale": "Hold lithium and notify the provider. Fluid and sodium restriction would increase lithium levels further, because lithium is retained when sodium and fluids are low."
+        }
+      ],
+      "rationale": "Lithium has a narrow therapeutic range. Toxicity is worsened by dehydration, low sodium intake, NSAIDs, ACE inhibitors, and thiazide diuretics. Teach clients to keep adequate fluid (about 2–3 L/day) and steady sodium intake and to report vomiting, diarrhea, or a coarse tremor.",
+      "references": ["FDA prescribing information: Lithium carbonate (Boxed Warning – lithium toxicity)"]
+    },
+    {
+      "id": "RN-0022",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "highlight",
+      "clientNeed": "reduction-of-risk",
+      "ncjmmStep": "recognize-cues",
+      "topic": "Post-thyroidectomy complications",
+      "difficulty": 4,
+      "stem": "The nurse is caring for a client 8 hours after a total thyroidectomy. Click to highlight the findings that require immediate follow-up.",
+      "passageTitle": "Nurses' Notes – 1600",
+      "segments": [
+        { "id": "s1", "text": "Client reports tingling around the mouth and in the fingertips.", "correct": true, "rationale": "Perioral and fingertip tingling suggest hypocalcemia from parathyroid injury or removal." },
+        { "id": "s2", "text": "Dressing to the anterior neck is dry and intact.", "correct": false, "rationale": "An expected finding. Also check behind the neck, where blood can pool." },
+        { "id": "s3", "text": "Voice is slightly hoarse; client is able to speak in full sentences.", "correct": false, "rationale": "Mild hoarseness is common after surgery from intubation and swelling. Worsening hoarseness or inability to speak would need follow-up." },
+        { "id": "s4", "text": "A high-pitched sound is heard on inspiration.", "correct": true, "rationale": "Stridor signals airway obstruction (laryngospasm, swelling, hematoma, or nerve injury). This is an emergency." },
+        { "id": "s5", "text": "Incisional pain rated 3/10.", "correct": false, "rationale": "Pain is controlled." },
+        { "id": "s6", "text": "Facial muscle twitching is noted when the cheek is tapped in front of the ear.", "correct": true, "rationale": "A positive Chvostek sign indicates hypocalcemia." },
+        { "id": "s7", "text": "SpO2 96% on room air.", "correct": false, "rationale": "Within the expected range, although oxygen saturation can drop late in airway obstruction." }
+      ],
+      "rationale": "Priority complications after thyroidectomy are airway obstruction (stridor), hemorrhage, hypocalcemia (tingling, Chvostek and Trousseau signs, tetany), and thyroid storm. Keep a tracheostomy tray and IV calcium gluconate available.",
+      "references": ["American Thyroid Association Statement on Postoperative Hypoparathyroidism. Thyroid. 2018"]
+    },
+    {
+      "id": "RN-0023",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "bowtie",
+      "clientNeed": "physiological-adaptation",
+      "topic": "Anaphylaxis",
+      "difficulty": 4,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "1410", "text": "IV ceftriaxone started for community-acquired pneumonia." },
+              { "time": "1420", "text": "Client reports throat tightness and 'feeling like something bad is going to happen.' Raised, red, itchy welts on chest and arms. Audible wheezing. Lips appear swollen." }
+            ]
+          },
+          {
+            "title": "Vital Signs",
+            "kind": "table",
+            "columns": ["Time", "HR", "RR", "BP", "SpO2"],
+            "rows": [
+              ["1405", "88", "18", "124/78", "96% RA"],
+              ["1420", "128", "28", "82/48", "89% RA"]
+            ]
+          }
+        ]
+      },
+      "stem": "Complete the diagram by choosing the condition the client is most likely experiencing, 2 actions the nurse should take to address that condition, and 2 parameters the nurse should monitor to assess the client's progress.",
+      "condition": {
+        "options": [
+          { "id": "c1", "text": "Anaphylaxis", "rationale": "Sudden onset after a new medication, with hives, angioedema, wheezing, and hypotension." },
+          { "id": "c2", "text": "Pulmonary embolism", "rationale": "PE causes dyspnea and tachycardia but not hives or lip swelling." },
+          { "id": "c3", "text": "Asthma exacerbation", "rationale": "Wheezing alone would not explain hypotension, hives, and angioedema." },
+          { "id": "c4", "text": "Hypovolemic shock", "rationale": "There is no fluid or blood loss, and hives point to an allergic cause." }
+        ],
+        "correct": ["c1"]
+      },
+      "actions": {
+        "options": [
+          { "id": "a1", "text": "Stop the ceftriaxone infusion", "rationale": "Remove the trigger immediately." },
+          { "id": "a2", "text": "Administer epinephrine IM into the anterolateral thigh", "rationale": "Epinephrine is the first-line treatment for anaphylaxis." },
+          { "id": "a3", "text": "Give oral diphenhydramine as the only treatment", "rationale": "Antihistamines are add-on treatment only. They do not treat airway obstruction or shock." },
+          { "id": "a4", "text": "Apply a warm compress to the IV site", "rationale": "Not relevant to a systemic allergic reaction." },
+          { "id": "a5", "text": "Restrict IV fluids", "rationale": "Hypotension in anaphylaxis is often treated with IV fluid boluses." }
+        ],
+        "correct": ["a1", "a2"]
+      },
+      "parameters": {
+        "options": [
+          { "id": "p1", "text": "Respiratory status and oxygen saturation", "rationale": "Airway swelling and bronchospasm can progress quickly." },
+          { "id": "p2", "text": "Blood pressure", "rationale": "Monitors for distributive shock and the response to epinephrine and fluids." },
+          { "id": "p3", "text": "Capillary blood glucose", "rationale": "Not a priority parameter for anaphylaxis." },
+          { "id": "p4", "text": "Urine specific gravity", "rationale": "Not a priority in the acute phase." },
+          { "id": "p5", "text": "Deep tendon reflexes", "rationale": "Not related to anaphylaxis." }
+        ],
+        "correct": ["p1", "p2"]
+      },
+      "ncjmmStep": "take-action",
+      "rationale": "Anaphylaxis is a life-threatening, multisystem allergic reaction. Priorities: stop the trigger, give IM epinephrine (repeat every 5–15 min as prescribed), maintain the airway and give high-flow oxygen, start IV fluids for hypotension, and monitor airway, breathing, BP, and SpO2 closely. Antihistamines and corticosteroids are add-on therapies only.",
+      "references": ["Golden DBK, et al. Anaphylaxis: A 2023 practice parameter update. Ann Allergy Asthma Immunol. 2024", "World Allergy Organization Anaphylaxis Guidance 2020"]
+    },
+    {
+      "id": "RN-0024",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "label": "Trend",
+      "clientNeed": "physiological-adaptation",
+      "ncjmmStep": "evaluate-outcomes",
+      "topic": "Sepsis",
+      "difficulty": 4,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Vital Signs",
+            "kind": "table",
+            "columns": ["Time", "Temp", "HR", "RR", "BP", "SpO2", "Urine output"],
+            "rows": [
+              ["0800", "38.4°C", "102", "22", "118/72", "95% RA", "50 mL/hr"],
+              ["1200", "38.9°C", "114", "26", "98/58", "93% RA", "30 mL/hr"],
+              ["1600", "39.1°C", "126", "30", "86/50", "91% RA", "15 mL/hr"]
+            ]
+          },
+          {
+            "title": "Laboratory Results",
+            "kind": "table",
+            "columns": ["Test", "0800", "1600", "Reference range"],
+            "rows": [
+              ["Lactate", "1.8 mmol/L", "4.2 mmol/L", "0.5–2.0 mmol/L"],
+              ["WBC", "14,000/mm³", "19,500/mm³", "5,000–10,000/mm³"]
+            ]
+          },
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "0800", "text": "Admitted with a urinary tract infection. Alert and oriented x4. Pain 2/10 suprapubic." },
+              { "time": "1600", "text": "Alert and oriented x4. Pain 2/10. Skin warm and flushed." }
+            ]
+          }
+        ]
+      },
+      "stem": "The nurse reviews the client's data trends from 0800 to 1600. Which findings indicate that the client's condition is getting worse? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Increasing heart rate", "rationale": "Correct. A rising HR from 102 to 126 is a compensatory response to worsening sepsis and hypoperfusion." },
+        { "id": "b", "text": "Decreasing blood pressure", "rationale": "Correct. BP is falling, and the MAP at 1600 is about 62 mm Hg, below the usual target of 65 mm Hg or higher." },
+        { "id": "c", "text": "Declining hourly urine output", "rationale": "Correct. Output below 0.5 mL/kg/hr suggests poor kidney perfusion." },
+        { "id": "d", "text": "Rising serum lactate", "rationale": "Correct. A lactate above 2 mmol/L (now 4.2) indicates tissue hypoperfusion and is a key sepsis marker." },
+        { "id": "e", "text": "Pain rating of 2/10", "rationale": "Pain has not changed and does not indicate worsening." },
+        { "id": "f", "text": "Orientation status", "rationale": "The client remains alert and oriented x4. Altered mental status would indicate worsening, but it is not present." }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "rationale": "Trend items ask you to compare data over time. Rising HR, RR, and lactate with falling BP, SpO2, and urine output show progression toward septic shock. Expect sepsis bundle actions: cultures, broad-spectrum antibiotics, 30 mL/kg crystalloid for hypotension or lactate of 4 mmol/L or higher, and vasopressors if MAP stays below 65.",
+      "tip": "For trend items, read across each row of the table, not just the latest values.",
+      "references": ["Evans L, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021"]
+    },
+    {
+      "id": "RN-0025",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "highlight",
+      "caseStudyId": "CS-001",
+      "caseStep": 1,
+      "clientNeed": "reduction-of-risk",
+      "ncjmmStep": "recognize-cues",
+      "topic": "Heart failure",
+      "difficulty": 3,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "0700", "text": "74-year-old admitted with worsening shortness of breath over 3 days. States, \"I ran out of my water pill last week.\" Now needs 3 pillows to sleep. Weight 84.1 kg (home weight 3 days ago: 81.6 kg). Bilateral crackles to mid-lung fields. Jugular venous distention at 45 degrees. 3+ pitting edema of both lower legs. Alert and oriented x4. Skin warm. Abdomen soft." }
+            ]
+          },
+          {
+            "title": "Vital Signs",
+            "kind": "table",
+            "columns": ["Time", "T", "HR", "RR", "BP", "SpO2"],
+            "rows": [["0700", "36.8°C", "112", "28", "158/92", "89% RA"]]
+          },
+          {
+            "title": "Laboratory Results",
+            "kind": "table",
+            "columns": ["Test", "Result", "Reference range"],
+            "rows": [
+              ["BNP", "1,450 pg/mL", "< 100 pg/mL"],
+              ["Potassium", "4.1 mEq/L", "3.5–5.0 mEq/L"],
+              ["Sodium", "134 mEq/L", "135–145 mEq/L"],
+              ["Creatinine", "1.3 mg/dL", "0.6–1.2 mg/dL"],
+              ["Glucose", "162 mg/dL", "70–140 mg/dL (random)"]
+            ]
+          }
+        ]
+      },
+      "stem": "Click to highlight the findings that require immediate follow-up.",
+      "passageTitle": "Assessment findings – 0700",
+      "segments": [
+        { "id": "s1", "text": "Needs 3 pillows to sleep.", "correct": true, "rationale": "Orthopnea indicates pulmonary congestion." },
+        { "id": "s2", "text": "Weight gain of 2.5 kg in 3 days.", "correct": true, "rationale": "A gain of more than 1–1.5 kg in 1–2 days (or 2.5 kg in a week) suggests fluid retention." },
+        { "id": "s3", "text": "Bilateral crackles to mid-lung fields.", "correct": true, "rationale": "Fluid in the alveoli. Pulmonary edema risk." },
+        { "id": "s4", "text": "Jugular venous distention at 45 degrees.", "correct": true, "rationale": "Indicates elevated central venous pressure and volume overload." },
+        { "id": "s5", "text": "SpO2 89% on room air.", "correct": true, "rationale": "Hypoxemia from impaired gas exchange." },
+        { "id": "s6", "text": "Alert and oriented x4.", "correct": false, "rationale": "Normal mental status." },
+        { "id": "s7", "text": "Temperature 36.8°C.", "correct": false, "rationale": "Afebrile." },
+        { "id": "s8", "text": "Abdomen soft.", "correct": false, "rationale": "Expected finding." }
+      ],
+      "rationale": "Recognizing cues means picking out the relevant abnormal data. The highlighted findings point to fluid volume overload and impaired gas exchange from decompensated heart failure, likely triggered by running out of the diuretic.",
+      "references": ["Heidenreich PA, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure"]
+    },
+    {
+      "id": "RN-0026",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "matrix",
+      "mode": "single",
+      "caseStudyId": "CS-001",
+      "caseStep": 2,
+      "clientNeed": "physiological-adaptation",
+      "ncjmmStep": "analyze-cues",
+      "topic": "Heart failure",
+      "difficulty": 3,
+      "stem": "For each assessment finding, indicate whether it is more consistent with left-sided heart failure or right-sided heart failure.",
+      "columns": [
+        { "id": "l", "label": "Left-sided HF" },
+        { "id": "r", "label": "Right-sided HF" }
+      ],
+      "rows": [
+        { "id": "r1", "text": "Bilateral crackles", "correct": "l", "rationale": "The left ventricle fails, so blood backs up into the pulmonary circulation." },
+        { "id": "r2", "text": "Orthopnea", "correct": "l", "rationale": "Lying flat increases pulmonary congestion." },
+        { "id": "r3", "text": "Jugular venous distention", "correct": "r", "rationale": "Backup into the systemic venous circulation." },
+        { "id": "r4", "text": "Dependent pitting edema", "correct": "r", "rationale": "Systemic venous congestion causes fluid to move into the tissues." },
+        { "id": "r5", "text": "SpO2 89%", "correct": "l", "rationale": "Impaired gas exchange from pulmonary congestion." }
+      ],
+      "rationale": "Left-sided HF → Lungs (crackles, dyspnea, orthopnea, hypoxemia, pink frothy sputum). Right-sided HF → Rest of the body (JVD, peripheral edema, hepatomegaly, ascites, weight gain). This client has signs of both (biventricular failure).",
+      "tip": "Left = Lungs; Right = Rest of the body.",
+      "references": ["Heidenreich PA, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure"]
+    },
+    {
+      "id": "RN-0027",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "cloze",
+      "caseStudyId": "CS-001",
+      "caseStep": 3,
+      "clientNeed": "physiological-adaptation",
+      "ncjmmStep": "prioritize-hypotheses",
+      "topic": "Heart failure",
+      "difficulty": 3,
+      "stem": "Complete the following sentence by choosing from the lists of options.",
+      "template": "The client is at highest risk for developing {{b1}} as evidenced by the client's {{b2}}.",
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            { "id": "a", "text": "acute pulmonary edema" },
+            { "id": "b", "text": "hypovolemic shock" },
+            { "id": "c", "text": "diabetic ketoacidosis" },
+            { "id": "d", "text": "pulmonary embolism" }
+          ],
+          "correct": "a",
+          "rationale": "Worsening fluid overload and pulmonary congestion can progress to acute pulmonary edema, which threatens breathing and oxygenation."
+        },
+        {
+          "id": "b2",
+          "options": [
+            { "id": "a", "text": "crackles to mid-lung fields and SpO2 of 89%" },
+            { "id": "b", "text": "glucose of 162 mg/dL" },
+            { "id": "c", "text": "temperature of 36.8°C" },
+            { "id": "d", "text": "potassium of 4.1 mEq/L" }
+          ],
+          "correct": "a",
+          "rationale": "These findings show fluid in the lungs and impaired oxygenation."
+        }
+      ],
+      "rationale": "Prioritizing hypotheses means deciding which problem is the most urgent threat. Breathing and oxygenation come first, so pulmonary edema is the priority risk.",
+      "references": ["Heidenreich PA, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure"]
+    },
+    {
+      "id": "RN-0028",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "caseStudyId": "CS-001",
+      "caseStep": 4,
+      "clientNeed": "physiological-adaptation",
+      "ncjmmStep": "generate-solutions",
+      "topic": "Heart failure",
+      "difficulty": 3,
+      "stem": "Which interventions should the nurse anticipate for this client? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "IV furosemide", "rationale": "Correct. IV loop diuretics are first-line treatment for congestion in acute decompensated HF." },
+        { "id": "b", "text": "Supplemental oxygen titrated to the prescribed SpO2 goal", "rationale": "Correct. Treats hypoxemia." },
+        { "id": "c", "text": "Daily weight at the same time, on the same scale, in similar clothing", "rationale": "Correct. Daily weight is the best indicator of fluid balance." },
+        { "id": "d", "text": "Strict intake and output measurement", "rationale": "Correct. Monitors the response to diuresis." },
+        { "id": "e", "text": "0.9% sodium chloride 1,000 mL IV bolus", "rationale": "A fluid bolus would worsen volume overload." },
+        { "id": "f", "text": "Encourage oral fluid intake of 3 L per day", "rationale": "Clients with volume overload often need fluid restriction, not extra fluids." }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "rationale": "Generating solutions means identifying interventions that address the priority problem: remove excess fluid (diuretics), support oxygenation, and monitor fluid balance closely (daily weights, I&O, electrolytes).",
+      "references": ["Heidenreich PA, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure"]
+    },
+    {
+      "id": "RN-0029",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "caseStudyId": "CS-001",
+      "caseStep": 5,
+      "clientNeed": "basic-care-comfort",
+      "ncjmmStep": "take-action",
+      "topic": "Heart failure",
+      "difficulty": 2,
+      "stem": "The client reports increasing difficulty breathing while lying with the head of the bed at 20 degrees. Which action should the nurse take first?",
+      "options": [
+        { "id": "a", "text": "Place the client in high-Fowler's position", "rationale": "Correct. Sitting upright reduces venous return and pulmonary congestion and improves lung expansion. It is immediate, independent, and addresses breathing." },
+        { "id": "b", "text": "Obtain the client's weight", "rationale": "Important for monitoring, but it does not relieve the current respiratory distress." },
+        { "id": "c", "text": "Teach the client about a low-sodium diet", "rationale": "Teaching is not appropriate during acute distress." },
+        { "id": "d", "text": "Insert an indwelling urinary catheter", "rationale": "Requires a prescription and does not address the immediate breathing problem." }
+      ],
+      "correct": "a",
+      "rationale": "When a client is in respiratory distress, the nurse first takes quick, independent actions that improve breathing (positioning, applying prescribed oxygen), then carries out prescribed treatments such as IV diuretics.",
+      "references": ["Heidenreich PA, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure"]
+    },
+    {
+      "id": "RN-0030",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "matrix",
+      "mode": "single",
+      "caseStudyId": "CS-001",
+      "caseStep": 6,
+      "clientNeed": "pharmacological-therapies",
+      "ncjmmStep": "evaluate-outcomes",
+      "topic": "Heart failure",
+      "difficulty": 3,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "0800", "text": "Furosemide 40 mg IV given. High-Fowler's position. Oxygen 2 L/min via nasal cannula." },
+              { "time": "1200", "text": "Breathing easier. Crackles in bilateral bases only. Urine output 1,350 mL since 0800. Weight 83.0 kg." }
+            ]
+          },
+          {
+            "title": "Vital Signs",
+            "kind": "table",
+            "columns": ["Time", "HR", "RR", "BP", "SpO2"],
+            "rows": [
+              ["0700", "112", "28", "158/92", "89% RA"],
+              ["1200", "92", "20", "132/80", "95% on 2 L/min"]
+            ]
+          },
+          {
+            "title": "Laboratory Results",
+            "kind": "table",
+            "columns": ["Test", "0700", "1200", "Reference range"],
+            "rows": [["Potassium", "4.1 mEq/L", "3.2 mEq/L", "3.5–5.0 mEq/L"]]
+          }
+        ]
+      },
+      "stem": "Four hours after treatment began, the nurse reassesses the client. For each finding, indicate whether it shows the client has improved or requires further follow-up.",
+      "columns": [
+        { "id": "i", "label": "Improved" },
+        { "id": "f", "label": "Requires follow-up" }
+      ],
+      "rows": [
+        { "id": "r1", "text": "SpO2 95% on 2 L/min", "correct": "i", "rationale": "Oxygenation has improved from 89%." },
+        { "id": "r2", "text": "Crackles in bilateral bases only", "correct": "i", "rationale": "Pulmonary congestion has decreased from mid-lung fields." },
+        { "id": "r3", "text": "Urine output 1,350 mL in 4 hours", "correct": "i", "rationale": "Effective diuresis." },
+        { "id": "r4", "text": "Potassium 3.2 mEq/L", "correct": "f", "rationale": "Hypokalemia is an adverse effect of loop diuretics and increases the risk of dysrhythmias. It needs follow-up (e.g., replacement as prescribed)." },
+        { "id": "r5", "text": "Heart rate 92/min", "correct": "i", "rationale": "Decreased from 112/min as cardiac workload improves." }
+      ],
+      "rationale": "Evaluating outcomes means comparing new data with baseline to judge whether interventions worked, and watching for adverse effects. Diuresis improved oxygenation and congestion but caused hypokalemia, which needs follow-up.",
+      "references": ["Heidenreich PA, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure", "FDA prescribing information: Furosemide"]
+    }
+  ]
+}
