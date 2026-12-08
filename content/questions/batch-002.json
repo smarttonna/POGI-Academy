@@ -1,0 +1,1376 @@
+{
+  "batch": "batch-002",
+  "createdAt": "2026-12-08",
+  "caseStudies": [
+    {
+      "id": "CS-002",
+      "title": "Preeclampsia with severe features",
+      "intro": "A 29-year-old primigravida at 35 weeks' gestation arrives at labor and delivery reporting a severe frontal headache that has not improved with acetaminophen, blurred vision, and right upper quadrant pain. Use the client's medical record to answer the six questions in this case."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RN-0031",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "management-of-care",
+      "topic": "Delegation to LPN/LVN",
+      "difficulty": 3,
+      "stem": "The registered nurse (RN) is making assignments on a medical-surgical unit. Which client is most appropriate to assign to a licensed practical/vocational nurse (LPN/LVN)?",
+      "options": [
+        { "id": "a", "text": "A client newly admitted with chest pain awaiting an initial nursing assessment", "rationale": "Initial comprehensive assessments and unstable clients require an RN." },
+        { "id": "b", "text": "A client receiving a unit of packed red blood cells that was started 10 minutes ago", "rationale": "Blood product administration and early reaction monitoring require RN oversight." },
+        { "id": "c", "text": "A stable client 3 days post-appendectomy who needs a sterile dressing change and scheduled oral antibiotics", "rationale": "Correct. Stable clients with predictable outcomes needing routine wound care and oral medications are appropriate for an LPN/LVN." },
+        { "id": "d", "text": "A client with newly diagnosed type 1 diabetes who needs initial discharge teaching on insulin self-injection", "rationale": "Initial client teaching is an RN responsibility; the LPN/LVN may reinforce previously taught information." }
+      ],
+      "correct": "c",
+      "rationale": "LPN/LVNs care for stable clients with predictable outcomes, administer routine medications (PO, IM, SC, and facility-approved IV tasks), perform wound care, and reinforce teaching. Initial assessments, IV push medications, blood transfusions, and initial teaching stay with the RN.",
+      "tip": "Assign LPN/LVNs to stable, chronic, or predictable clients.",
+      "references": ["NCSBN & ANA. National Guidelines for Nursing Delegation (2019)"]
+    },
+    {
+      "id": "RN-0032",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "management-of-care",
+      "topic": "Mass casualty triage",
+      "difficulty": 3,
+      "stem": "During a mass casualty incident, the nurse uses the START triage system. Which client should receive a RED (immediate) tag?",
+      "options": [
+        { "id": "a", "text": "A client with a respiratory rate of 36/min who is responsive and bleeding from a thigh laceration", "rationale": "Correct. A respiratory rate above 30/min places the client in the RED (immediate) category because they have a life-threatening but treatable condition." },
+        { "id": "b", "text": "A client who is walking around the scene with minor forearm abrasions", "rationale": "The 'walking wounded' receive a GREEN (minor) tag." },
+        { "id": "c", "text": "A client with an open femur fracture, respiratory rate 20/min, capillary refill under 2 seconds, and ability to follow commands", "rationale": "Stable respirations, perfusion, and mental status with a serious non-immediate injury receive a YELLOW (delayed) tag." },
+        { "id": "d", "text": "A client who is apneic even after the airway is repositioned", "rationale": "In mass casualty triage, a client who remains apneic after airway opening receives a BLACK (expectant/deceased) tag." }
+      ],
+      "correct": "a",
+      "rationale": "In START triage, assess RPM: Respirations (>30/min = Red; apneic after positioning = Black), Perfusion (capillary refill >2 sec or absent radial pulse = Red), and Mental status (unable to follow simple commands = Red). Walking clients are Green; others with stable RPM are Yellow.",
+      "tip": "START memory aid: '30-2-Can Do' (RR > 30, cap refill > 2 sec, can't do commands → Red).",
+      "references": ["US Department of Health and Human Services (HHS) – CHEMM START Adult Triage Algorithm"]
+    },
+    {
+      "id": "RN-0033",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "management-of-care",
+      "topic": "Confidentiality (HIPAA)",
+      "difficulty": 2,
+      "stem": "A nurse's neighbor is admitted to another unit in the same hospital. The neighbor's spouse asks the nurse in the hallway to look up the neighbor's lab results. Which action should the nurse take?",
+      "options": [
+        { "id": "a", "text": "Check the chart quickly since the spouse is a family member", "rationale": "Accessing records of clients not under your care violates HIPAA." },
+        { "id": "b", "text": "Politely explain that you cannot access the chart and direct the spouse to the assigned nurse", "rationale": "Correct. Nurses may access only the records of clients they are directly caring for and cannot disclose protected health information without authorization." },
+        { "id": "c", "text": "Ask the assigned nurse to print the lab results for the spouse", "rationale": "The spouse should speak directly with the care team, who will verify whether the client has authorized disclosure." },
+        { "id": "d", "text": "Log in to the record to verify if the results are critical, without sharing details", "rationale": "Viewing a chart without a clinical need to know is still a HIPAA violation." }
+      ],
+      "correct": "b",
+      "rationale": "Under HIPAA, health care workers may only access protected health information for clients in their direct care ('minimum necessary' standard). Direct family questions to the client's assigned care team.",
+      "references": ["HHS Office for Civil Rights. Summary of the HIPAA Privacy Rule"]
+    },
+    {
+      "id": "RN-0034",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "management-of-care",
+      "topic": "Advance directives",
+      "difficulty": 2,
+      "stem": "A competent adult client with terminal cancer has a signed Do-Not-Resuscitate (DNR) order in the medical record. The client's adult child tells the nurse, \"If my parent's heart stops, I want you to do everything to save them.\" What is the nurse's best response?",
+      "options": [
+        { "id": "a", "text": "\"Because you are next of kin, we will follow your wishes if an emergency occurs.\"", "rationale": "Family members cannot override a competent client's documented wishes or a valid DNR order." },
+        { "id": "b", "text": "\"I understand this is very difficult, and we must honor your parent's documented DNR wishes. Let's talk with the provider together if you have questions.\"", "rationale": "Correct. This acknowledges the family member's distress while upholding the client's autonomy and legal DNR order." },
+        { "id": "c", "text": "\"I will remove the DNR order until the family agrees.\"", "rationale": "Only the client (if competent) or the provider after appropriate discussion can change a DNR order." },
+        { "id": "d", "text": "\"You should not bring this up because it will upset your parent.\"", "rationale": "This dismisses the family member's feelings and blocks therapeutic communication." }
+      ],
+      "correct": "b",
+      "rationale": "A competent adult's advance directive and valid DNR order take precedence over family preferences. The nurse advocates for the client's autonomy while offering empathy and facilitating communication with the provider.",
+      "references": ["Patient Self-Determination Act (PSDA)", "ANA Code of Ethics for Nurses – Provision 1 (Autonomy)"]
+    },
+    {
+      "id": "RN-0035",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "safety-infection-control",
+      "topic": "Blood transfusion reaction",
+      "difficulty": 3,
+      "stem": "Fifteen minutes after starting a packed red blood cell (PRBC) transfusion, the client develops chills, low back pain, fever of 38.9°C (102°F), and hypotension. Which action should the nurse take first?",
+      "options": [
+        { "id": "a", "text": "Slow the transfusion rate and give acetaminophen", "rationale": "Low back pain, chills, fever, and hypotension point to an acute hemolytic transfusion reaction. The transfusion must be stopped completely." },
+        { "id": "b", "text": "Stop the transfusion immediately and keep the IV line open with 0.9% sodium chloride using new tubing", "rationale": "Correct. Stopping the infusion immediately limits the amount of incompatible blood entering circulation. Flushing through the existing blood tubing would push remaining blood into the client, so new saline tubing is used." },
+        { "id": "c", "text": "Flush the existing blood tubing with 0.9% sodium chloride", "rationale": "Never flush blood-filled tubing; that infuses the blood still sitting in the line." },
+        { "id": "d", "text": "Send a urine specimen to the lab before touching the infusion", "rationale": "Stopping the blood comes before lab collection." }
+      ],
+      "correct": "b",
+      "rationale": "For any suspected acute transfusion reaction: (1) stop the transfusion immediately, (2) disconnect blood tubing and maintain IV access with 0.9% NaCl using new tubing, (3) assess vital signs and notify the provider and blood bank, (4) return the blood bag/tubing and send required blood/urine samples.",
+      "tip": "Always STOP the transfusion first and use NEW saline tubing.",
+      "references": ["AABB Technical Manual – Management of Suspected Transfusion Reactions"]
+    },
+    {
+      "id": "RN-0036",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "safety-infection-control",
+      "topic": "Physical restraints",
+      "difficulty": 2,
+      "stem": "An older adult client has soft wrist restraints applied after repeatedly pulling at an endotracheal tube despite less restrictive measures. Which nursing action is appropriate?",
+      "options": [
+        { "id": "a", "text": "Tie the restraint straps to the movable side rails", "rationale": "Straps must be tied to the non-movable bed frame, never to side rails, to prevent injury when rails are lowered." },
+        { "id": "b", "text": "Use a quick-release knot tied to the bed frame and leave enough slack for two fingers under the cuff", "rationale": "Correct. A quick-release knot on the immovable bed frame allows rapid removal, and two-finger slack preserves circulation." },
+        { "id": "c", "text": "Obtain a PRN prescription for restraints so they can be reapplied as needed", "rationale": "PRN restraint orders are not permitted under CMS and Joint Commission standards." },
+        { "id": "d", "text": "Assess skin integrity and circulation once per shift", "rationale": "Restrained clients require frequent monitoring (at least every 1–2 hours per facility policy, and every 15 minutes for behavioral restraints)." }
+      ],
+      "correct": "b",
+      "rationale": "Restraints are a last resort. Tie to the immovable bed frame with a quick-release knot, ensure two-finger space, assess circulation/skin/toileting/comfort frequently, and never use PRN orders.",
+      "references": ["CMS Conditions of Participation: Patients' Rights – Restraint and Seclusion (42 CFR §482.13)", "The Joint Commission Restraint Standards"]
+    },
+    {
+      "id": "RN-0037",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "safety-infection-control",
+      "topic": "Fall prevention",
+      "difficulty": 2,
+      "stem": "An older adult with orthostatic hypotension and nocturia is admitted to a medical unit. Which intervention is most effective for reducing this client's fall risk?",
+      "options": [
+        { "id": "a", "text": "Raise all four bed side rails at night", "rationale": "Raising all four side rails acts as a restraint and increases the risk of entrapment or climbing over the rails." },
+        { "id": "b", "text": "Keep the bed in the lowest locked position, provide a bedside commode, and use a bed exit alarm", "rationale": "Correct. Low locked bed, nearby toileting, non-skid footwear, adequate lighting, and a bed alarm reduce falls without restricting mobility." },
+        { "id": "c", "text": "Restrict all fluids after 1200", "rationale": "Severe fluid restriction causes dehydration and worsens orthostatic hypotension." },
+        { "id": "d", "text": "Keep the room completely dark at night so the client sleeps better", "rationale": "A nightlight helps clients orient and navigate safely during nighttime toileting." }
+      ],
+      "correct": "b",
+      "rationale": "Effective fall prevention addresses specific risks: low locked bed, call light within reach, non-skid socks, bedside commode for nocturia, nightlight, bed alarm, and teaching the client to dangle legs before standing.",
+      "references": ["AHRQ. Preventing Falls in Hospitals: A Toolkit for Improving Quality of Care"]
+    },
+    {
+      "id": "RN-0038",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "health-promotion",
+      "topic": "Childhood immunizations",
+      "difficulty": 3,
+      "stem": "A parent brings a 12-month-old child for a well-child visit. Which vaccines are routinely recommended at 12 months of age?",
+      "options": [
+        { "id": "a", "text": "MMR, varicella, and hepatitis A", "rationale": "Correct. The first doses of MMR, varicella, and hepatitis A are routinely given at 12–15 months (along with Hib/PCV boosters)." },
+        { "id": "b", "text": "HPV and meningococcal (MenACWY)", "rationale": "HPV and MenACWY are routinely started at ages 11–12 years." },
+        { "id": "c", "text": "Tdap and zoster", "rationale": "Tdap is given at 11–12 years (DTaP is used for young children); recombinant zoster is for adults 50+." },
+        { "id": "d", "text": "Rotavirus first dose", "rationale": "Rotavirus is given in early infancy (2, 4, and optionally 6 months) and is not started after 15 weeks of age." }
+      ],
+      "correct": "a",
+      "rationale": "Live attenuated MMR and varicella vaccines are started at 12–15 months because maternal antibodies interfere earlier. Hepatitis A is also initiated at 12–23 months.",
+      "tip": "At 12 months, remember '1st birthday = MMR + Varicella + Hep A'.",
+      "references": ["CDC. Child and Adolescent Immunization Schedule by Age"]
+    },
+    {
+      "id": "RN-0039",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "health-promotion",
+      "topic": "Prenatal nutrition",
+      "difficulty": 2,
+      "stem": "A client who is planning to become pregnant asks the nurse why daily folic acid supplementation is recommended before conception. Which explanation is best?",
+      "options": [
+        { "id": "a", "text": "\"It prevents gestational diabetes during the third trimester.\"", "rationale": "Folic acid does not prevent gestational diabetes." },
+        { "id": "b", "text": "\"It significantly reduces the risk of neural tube defects, which develop in the first few weeks of pregnancy.\"", "rationale": "Correct. The neural tube closes around 28 days after conception, often before a person knows they are pregnant. Daily folic acid (400–800 mcg) reduces spina bifida and anencephaly risk." },
+        { "id": "c", "text": "\"It increases breast milk production after delivery.\"", "rationale": "Folic acid is not taken to stimulate lactation." },
+        { "id": "d", "text": "\"It prevents Rh isoimmunization.\"", "rationale": "Rho(D) immune globulin prevents Rh isoimmunization." }
+      ],
+      "correct": "b",
+      "rationale": "USPSTF and ACOG recommend 400–800 mcg of folic acid daily for all individuals capable of becoming pregnant, starting at least 1 month before conception, to prevent neural tube defects.",
+      "references": ["USPSTF Recommendation Statement: Folic Acid Supplementation to Prevent Neural Tube Defects (2023)"]
+    },
+    {
+      "id": "RN-0040",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "health-promotion",
+      "topic": "Cancer screening",
+      "difficulty": 2,
+      "stem": "A 46-year-old adult with average risk asks when to begin routine colorectal cancer screening. Based on current USPSTF guidelines, what should the nurse tell the client?",
+      "options": [
+        { "id": "a", "text": "\"Average-risk adults should start colorectal cancer screening at age 45.\"", "rationale": "Correct. USPSTF recommends starting routine colorectal cancer screening at age 45 through age 75 for average-risk adults." },
+        { "id": "b", "text": "\"Screening is not needed until age 55 unless you have symptoms.\"", "rationale": "Waiting until 55 or until symptoms appear misses early, treatable lesions." },
+        { "id": "c", "text": "\"Colonoscopy is the only acceptable screening test.\"", "rationale": "Acceptable options include stool-based tests (FIT, stool DNA) and direct visualization (colonoscopy, CT colonography)." },
+        { "id": "d", "text": "\"Screening is only recommended for people with a family history of colon cancer.\"", "rationale": "Average-risk adults without family history still need routine screening starting at age 45." }
+      ],
+      "correct": "a",
+      "rationale": "Routine colorectal cancer screening begins at age 45 for average-risk adults (earlier for those with strong family history or inflammatory bowel disease).",
+      "references": ["USPSTF. Screening for Colorectal Cancer: Recommendation Statement (2021)"]
+    },
+    {
+      "id": "RN-0041",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "psychosocial-integrity",
+      "topic": "Alcohol withdrawal",
+      "difficulty": 3,
+      "stem": "A client admitted for pneumonia has a history of heavy daily alcohol use. Forty-eight hours after admission, the client is agitated, diaphoretic, has a coarse hand tremor, HR 122/min, and BP 164/96 mm Hg. Which medication should the nurse expect to administer?",
+      "options": [
+        { "id": "a", "text": "Lorazepam", "rationale": "Correct. Benzodiazepines (such as lorazepam, chlordiazepoxide, or diazepam) are first-line treatment for alcohol withdrawal to prevent seizures and delirium tremens." },
+        { "id": "b", "text": "Naloxone", "rationale": "Naloxone reverses opioid overdose, not alcohol withdrawal." },
+        { "id": "c", "text": "Disulfiram", "rationale": "Disulfiram is an aversion therapy for maintenance abstinence, never for acute withdrawal." },
+        { "id": "d", "text": "Haloperidol as monotherapy", "rationale": "Antipsychotics lower the seizure threshold and are not first-line for alcohol withdrawal." }
+      ],
+      "correct": "a",
+      "rationale": "Alcohol withdrawal causes CNS hyperactivity (tremors, tachycardia, hypertension, agitation, hallucinations, seizures, delirium tremens). Benzodiazepines (guided by CIWA-Ar scores) plus thiamine (to prevent Wernicke encephalopathy) are the cornerstones of care.",
+      "references": ["ASAM Clinical Practice Guideline on Alcohol Withdrawal Management (2020)"]
+    },
+    {
+      "id": "RN-0042",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "psychosocial-integrity",
+      "topic": "Auditory hallucinations",
+      "difficulty": 3,
+      "stem": "A client with schizophrenia looks toward an empty corner of the room and says, \"The voices are telling me that I'm worthless.\" Which response by the nurse is most therapeutic?",
+      "options": [
+        { "id": "a", "text": "\"There is nobody in the corner; those voices aren't real.\"", "rationale": "Directly arguing about the hallucination can increase anxiety and distrust." },
+        { "id": "b", "text": "\"What else are the voices saying about you?\"", "rationale": "Probing extensively into the content can reinforce the hallucination (though the nurse should briefly check for command hallucinations to self-harm or harm others)." },
+        { "id": "c", "text": "\"I don't hear the voices, but it sounds distressing to hear that. Let's walk to the dayroom together.\"", "rationale": "Correct. This presents reality calmly without arguing, validates the client's feelings, and redirects to a reality-based activity." },
+        { "id": "d", "text": "\"Just ignore them and they will go away.\"", "rationale": "Minimizing the experience is nontherapeutic." }
+      ],
+      "correct": "c",
+      "rationale": "With hallucinations: present reality gently without arguing, acknowledge the emotion, assess safety (whether voices command harm), and redirect toward concrete activities.",
+      "references": ["APA Practice Guideline for the Treatment of Patients with Schizophrenia"]
+    },
+    {
+      "id": "RN-0043",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "psychosocial-integrity",
+      "topic": "Intimate partner violence",
+      "difficulty": 3,
+      "stem": "A client presents to the emergency department with facial bruising in different stages of healing. The client's partner insists on staying in the exam room and answers every question. Which action should the nurse take?",
+      "options": [
+        { "id": "a", "text": "Ask the client in front of the partner if they feel safe at home", "rationale": "Never screen for abuse in front of a suspected abuser; it puts the client in immediate danger." },
+        { "id": "b", "text": "Find a routine reason to interview the client privately and screen directly for safety", "rationale": "Correct. Private screening (for example, during a urine specimen or exam step) ensures safety and allows the client to speak freely." },
+        { "id": "c", "text": "Confront the partner about the inconsistent injury story", "rationale": "Confronting the partner can escalate violence against the client." },
+        { "id": "d", "text": "Tell the client they must leave the partner before discharge", "rationale": "Leaving can be the highest-risk time; the nurse supports autonomy and helps with safety planning and resources." }
+      ],
+      "correct": "b",
+      "rationale": "Always screen for intimate partner violence in private, document injuries objectively (including quotes and body diagrams), and offer safety planning and local shelter/hotline resources.",
+      "references": ["USPSTF. Intimate Partner Violence Screening Recommendation", "The Joint Commission Sentinel Event / Abuse Assessment Standards"]
+    },
+    {
+      "id": "RN-0044",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "basic-care-comfort",
+      "topic": "NG tube verification",
+      "difficulty": 2,
+      "stem": "The nurse inserts a nasogastric (NG) tube for enteral nutrition. Which method is the most reliable way to confirm initial tube placement before starting feedings?",
+      "options": [
+        { "id": "a", "text": "Injecting 30 mL of air while auscultating over the epigastrium", "rationale": "Auscultation is unreliable because sounds from a tube in the lungs or esophagus can mimic gastric sounds." },
+        { "id": "b", "text": "Obtaining an abdominal/chest X-ray as prescribed", "rationale": "Correct. Radiographic (X-ray) confirmation is the gold standard for verifying initial enteral feeding tube placement." },
+        { "id": "c", "text": "Submerging the end of the tube in water to check for bubbling", "rationale": "The water-bubble test is unreliable and carries an aspiration risk." },
+        { "id": "d", "text": "Asking the client to speak a full sentence", "rationale": "A client may still be able to speak with a small-bore tube in the airway." }
+      ],
+      "correct": "b",
+      "rationale": "Always confirm initial NG/enteral feeding tube placement by X-ray. Before subsequent feedings, check external tube length at the nare and gastric aspirate pH (typically ≤5.5).",
+      "references": ["ASPEN Safe Practices for Enteral Nutrition Therapy"]
+    },
+    {
+      "id": "RN-0045",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "basic-care-comfort",
+      "topic": "Crutch walking",
+      "difficulty": 2,
+      "stem": "The nurse teaches a client with a right ankle fracture how to walk down stairs using axillary crutches (non-weight-bearing on the right leg). Which sequence should the client use?",
+      "options": [
+        { "id": "a", "text": "Move the unaffected left leg down first, followed by the crutches and affected right leg", "rationale": "Leading with the good leg is used when going UP stairs, not down." },
+        { "id": "b", "text": "Move the crutches and affected right leg down to the lower step first, then bring the unaffected left leg down", "rationale": "Correct. Going down stairs: crutches + bad leg first, then good leg ('Up with the good, down with the bad')." },
+        { "id": "c", "text": "Support body weight on the axillary pads while swinging both legs down", "rationale": "Weight must be borne on the hands/handgrips, never the axillae, to prevent brachial plexus nerve injury." },
+        { "id": "d", "text": "Hop down backward using both crutches on the higher step", "rationale": "Unsafe and increases fall risk." }
+      ],
+      "correct": "b",
+      "rationale": "Remember 'Up with the good, down with the bad': going up stairs, lead with the unaffected leg; going down stairs, lead with the crutches and affected leg. Keep 2–3 fingerbreadths between the axilla and crutch pad.",
+      "tip": "Up with the good, down with the bad!",
+      "references": ["AAOS – How to Use Crutches, Canes, and Walkers"]
+    },
+    {
+      "id": "RN-0046",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "basic-care-comfort",
+      "topic": "Dysphagia & aspiration precautions",
+      "difficulty": 2,
+      "stem": "A client recovering from an ischemic stroke has mild dysphagia and is cleared for a pureed diet with nectar-thick liquids. Which nursing intervention best prevents aspiration during meals?",
+      "options": [
+        { "id": "a", "text": "Provide a straw so the client can drink liquids more easily", "rationale": "Straws deliver liquid quickly to the back of the throat and increase aspiration risk in dysphagia." },
+        { "id": "b", "text": "Position the client upright at 90 degrees and teach a chin-tuck posture while swallowing", "rationale": "Correct. Upright positioning (kept for at least 30 minutes after meals), chin-tuck, small bites, and placing food on the unaffected side reduce aspiration." },
+        { "id": "c", "text": "Place the client in a semi-Fowler's (30-degree) position during meals", "rationale": "30 degrees is too flat for safe swallowing." },
+        { "id": "d", "text": "Alternate thin water sips between bites to clear the throat", "rationale": "Thin liquids are unsafe for clients prescribed thickened liquids." }
+      ],
+      "correct": "b",
+      "rationale": "Aspiration precautions after stroke: keep NPO until swallow screen passes, sit upright at 90 degrees during and 30–60 min after eating, use prescribed thickened liquids, avoid straws, place food on the strong side, and check for pocketing.",
+      "references": ["AHA/ASA Guidelines for Adult Stroke Rehabilitation and Recovery"]
+    },
+    {
+      "id": "RN-0047",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "pharmacological-therapies",
+      "topic": "Vancomycin infusion reaction",
+      "difficulty": 3,
+      "stem": "Twenty minutes after starting an IV vancomycin infusion, the client develops intense flushing and itching of the face, neck, and upper chest. Vital signs are stable and lungs are clear. Which action should the nurse take first?",
+      "options": [
+        { "id": "a", "text": "Pause the infusion, assess the client, and prepare to resume at a slower rate (over at least 1–2 hours) after notifying the provider", "rationale": "Correct. Flushing and pruritus of the upper body during vancomycin infusion is vancomycin flushing syndrome (histamine-mediated, rate-related). Pause the infusion, assess for anaphylaxis, notify the provider, and give antihistamines/slower infusion as ordered." },
+        { "id": "b", "text": "Continue the infusion at the same rate because flushing is harmless", "rationale": "Continuing at a fast rate worsens histamine release and can cause hypotension." },
+        { "id": "c", "text": "Increase the infusion rate to finish the dose quickly", "rationale": "Faster infusion worsens the reaction." },
+        { "id": "d", "text": "Document a permanent anaphylactic allergy and discard the IV line", "rationale": "Vancomycin flushing syndrome is not a true IgE-mediated allergy; with slower infusion rates (and premedication if ordered), most clients tolerate vancomycin." }
+      ],
+      "correct": "a",
+      "rationale": "Infuse IV vancomycin slowly (typically over at least 60 minutes, or 10 mg/min max) to prevent vancomycin flushing syndrome. Also monitor renal function and serum trough/AUC levels for nephrotoxicity and ototoxicity.",
+      "references": ["FDA prescribing information: Vancomycin hydrochloride for injection", "ASHP/IDSA Vancomycin Monitoring Guidelines (2020)"]
+    },
+    {
+      "id": "RN-0048",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "pharmacological-therapies",
+      "topic": "Opioid toxicity",
+      "difficulty": 2,
+      "stem": "A postoperative client receiving IV morphine via PCA is difficult to arouse, has pinpoint pupils, and has a respiratory rate of 6/min with SpO2 86%. After calling for help and supporting oxygenation, which medication should the nurse prepare to administer?",
+      "options": [
+        { "id": "a", "text": "Naloxone", "rationale": "Correct. Naloxone is an opioid antagonist that rapidly reverses opioid-induced respiratory depression." },
+        { "id": "b", "text": "Flumazenil", "rationale": "Flumazenil reverses benzodiazepines, not opioids." },
+        { "id": "c", "text": "Acetylcysteine", "rationale": "N-acetylcysteine is the antidote for acetaminophen overdose." },
+        { "id": "d", "text": "Atropine", "rationale": "Atropine treats symptomatic bradycardia and cholinergic toxicity." }
+      ],
+      "correct": "a",
+      "rationale": "Pinpoint pupils, sedation, and respiratory depression (<8–10/min) signal opioid toxicity. Stop the opioid, support airway/oxygenation, administer naloxone, and monitor closely—naloxone has a shorter half-life than many opioids, so respiratory depression can recur.",
+      "references": ["FDA prescribing information: Naloxone hydrochloride"]
+    },
+    {
+      "id": "RN-0049",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "pharmacological-therapies",
+      "topic": "ACE inhibitor adverse effects",
+      "difficulty": 3,
+      "stem": "A client who started lisinopril 2 weeks ago calls the clinic reporting swelling of the lips and tongue. Which instruction should the nurse give immediately?",
+      "options": [
+        { "id": "a", "text": "\"Take an over-the-counter antihistamine and see us at your next visit.\"", "rationale": "ACE inhibitor angioedema is bradykinin-mediated and can rapidly obstruct the airway; antihistamines alone are insufficient." },
+        { "id": "b", "text": "\"Stop taking lisinopril and seek emergency medical care immediately (call 911).\"", "rationale": "Correct. Lip and tongue swelling indicate angioedema, a life-threatening airway emergency associated with ACE inhibitors." },
+        { "id": "c", "text": "\"This is a common, temporary side effect like the dry cough.\"", "rationale": "Dry cough is common and non-emergent; angioedema is a medical emergency." },
+        { "id": "d", "text": "\"Cut your lisinopril tablet in half starting tomorrow.\"", "rationale": "The medication must be discontinued permanently and the airway evaluated immediately." }
+      ],
+      "correct": "b",
+      "rationale": "ACE inhibitors (ending in '-pril') can cause angioedema (airway emergency), hyperkalemia, hypotension, dry cough, and fetal toxicity (contraindicated in pregnancy).",
+      "tip": "ACE inhibitor side effects: Angioedema (emergency), Cough, Elevated potassium.",
+      "references": ["FDA prescribing information: Lisinopril"]
+    },
+    {
+      "id": "RN-0050",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "pharmacological-therapies",
+      "topic": "Metformin and iodinated contrast",
+      "difficulty": 3,
+      "stem": "A client with type 2 diabetes mellitus taking metformin is scheduled for an abdominal CT scan with IV iodinated contrast. Which action should the nurse anticipate?",
+      "options": [
+        { "id": "a", "text": "Double the metformin dose the morning of the scan", "rationale": "Increasing metformin raises the risk of lactic acidosis if contrast affects kidney function." },
+        { "id": "b", "text": "Verify baseline renal function (creatinine/eGFR) and hold metformin per protocol at the time of and for 48 hours after contrast until renal function is rechecked", "rationale": "Correct. Iodinated contrast can cause acute kidney injury; holding metformin and rechecking renal function before resuming prevents lactic acidosis." },
+        { "id": "c", "text": "Give the client 15 g of oral glucose right before the scan", "rationale": "Metformin rarely causes hypoglycemia by itself, and the client may need to be NPO." },
+        { "id": "d", "text": "Permanently discontinue metformin after any CT scan", "rationale": "Metformin is resumed once renal function is confirmed stable." }
+      ],
+      "correct": "b",
+      "rationale": "Because metformin is cleared by the kidneys, contrast-induced kidney injury can cause metformin accumulation and lactic acidosis. Check eGFR/creatinine and follow facility/provider orders to hold metformin for 48 hours after contrast.",
+      "references": ["FDA prescribing information: Metformin (Boxed Warning – Lactic Acidosis)", "ACR Manual on Contrast Media"]
+    },
+    {
+      "id": "RN-0051",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "reduction-of-risk",
+      "topic": "ABG interpretation",
+      "difficulty": 3,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Arterial Blood Gas",
+            "kind": "table",
+            "columns": ["Parameter", "Result", "Reference range"],
+            "rows": [
+              ["pH", "7.28", "7.35–7.45"],
+              ["PaCO₂", "58 mm Hg", "35–45 mm Hg"],
+              ["HCO₃⁻", "24 mEq/L", "22–26 mEq/L"],
+              ["PaO₂", "68 mm Hg", "80–100 mm Hg"]
+            ]
+          }
+        ]
+      },
+      "stem": "The nurse reviews the arterial blood gas (ABG) results for a client experiencing an acute COPD exacerbation. How should the nurse interpret these findings?",
+      "options": [
+        { "id": "a", "text": "Uncompensated respiratory acidosis", "rationale": "Correct. pH is low (<7.35 = acidosis), PaCO₂ is high (>45 = respiratory cause), and HCO₃⁻ is normal (22–26 = no metabolic compensation yet)." },
+        { "id": "b", "text": "Partially compensated metabolic acidosis", "rationale": "HCO₃⁻ is normal, so the primary problem is not metabolic." },
+        { "id": "c", "text": "Uncompensated respiratory alkalosis", "rationale": "pH 7.28 is acidotic, not alkalotic." },
+        { "id": "d", "text": "Fully compensated respiratory acidosis", "rationale": "In full compensation, the pH returns to the normal range (7.35–7.45)." }
+      ],
+      "correct": "a",
+      "rationale": "Use ROME (Respiratory Opposite, Metabolic Equal): low pH + high PaCO₂ move in opposite directions → respiratory acidosis. Because HCO₃⁻ is still within 22–26 mEq/L, it is uncompensated.",
+      "tip": "ROME: Respiratory Opposite (pH ↓, CO₂ ↑); Metabolic Equal (pH ↓, HCO₃⁻ ↓).",
+      "references": ["MedlinePlus (NIH): Blood Gases"]
+    },
+    {
+      "id": "RN-0052",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "reduction-of-risk",
+      "topic": "Chest tube management",
+      "difficulty": 3,
+      "stem": "A client has a chest tube connected to a water-seal drainage system for a pneumothorax. During assessment, the nurse notes continuous vigorous bubbling in the water-seal chamber. What does this finding indicate?",
+      "options": [
+        { "id": "a", "text": "Normal expected lung re-expansion", "rationale": "Intermittent bubbling with coughing or exhalation can be expected initially in a pneumothorax, but continuous vigorous bubbling indicates an air leak." },
+        { "id": "b", "text": "An air leak in the system or at the insertion site", "rationale": "Correct. Continuous bubbling in the water-seal chamber means air is continuously entering the system (loose connection, cracked chamber, or dislodged tube)." },
+        { "id": "c", "text": "The suction control chamber is working properly", "rationale": "Gentle continuous bubbling is expected in a wet suction control chamber, NOT the water-seal chamber." },
+        { "id": "d", "text": "A blocked chest tube that should be clamped immediately", "rationale": "Do not routinely clamp a chest tube (risk of tension pneumothorax). Instead, check connections and the insertion site systematically." }
+      ],
+      "correct": "b",
+      "rationale": "In a water-seal chamber, tidaling (rise and fall with breathing) is expected; continuous bubbling means an air leak. Inspect the dressing and all tubing connections, and notify the provider if the leak persists.",
+      "references": ["AACN Procedure Manual for High Acuity, Progressive, and Critical Care – Chest Tube Management"]
+    },
+    {
+      "id": "RN-0053",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "physiological-adaptation",
+      "topic": "Acute coronary syndrome",
+      "difficulty": 3,
+      "stem": "A 61-year-old client arrives at the emergency department with crushing substernal chest pain radiating to the left jaw, diaphoresis, and nausea for 40 minutes. Which action should the nurse perform within the first 10 minutes?",
+      "options": [
+        { "id": "a", "text": "Obtain a 12-lead ECG", "rationale": "Correct. AHA guidelines recommend obtaining and interpreting a 12-lead ECG within 10 minutes of arrival to identify STEMI and activate rapid reperfusion." },
+        { "id": "b", "text": "Schedule an outpatient stress test", "rationale": "Stress testing is contraindicated in acute chest pain." },
+        { "id": "c", "text": "Give 6 L/min oxygen even if SpO2 is 98%", "rationale": "Routine oxygen is not recommended when SpO2 is ≥90% without respiratory distress." },
+        { "id": "d", "text": "Wait for troponin results before giving chewable aspirin", "rationale": "Chewable aspirin (162–325 mg) should be given promptly once contraindications are ruled out, without waiting for troponin." }
+      ],
+      "correct": "a",
+      "rationale": "For suspected acute coronary syndrome: rapid 12-lead ECG within 10 minutes, IV access, cardiac monitoring, chewable aspirin, nitroglycerin/pain management as prescribed, and oxygen only if SpO2 < 90% or dyspneic.",
+      "references": ["AHA/ACC Guideline for the Management of Patients with Acute Coronary Syndromes"]
+    },
+    {
+      "id": "RN-0054",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "clientNeed": "physiological-adaptation",
+      "topic": "Sickle cell vaso-occlusive crisis",
+      "difficulty": 3,
+      "stem": "A 14-year-old with sickle cell disease is admitted with severe bilateral leg pain rated 9/10. Which combination of interventions is the priority in a vaso-occlusive crisis?",
+      "options": [
+        { "id": "a", "text": "IV hydration, scheduled opioid analgesics, and oxygen if hypoxic", "rationale": "Correct. Hydration reduces blood viscosity and sickling, prompt analgesics treat severe ischemic pain, and oxygen treats hypoxemia." },
+        { "id": "b", "text": "Ice packs to the legs and fluid restriction", "rationale": "Cold causes vasoconstriction and worsens sickling; fluid restriction increases viscosity." },
+        { "id": "c", "text": "High-dose aspirin and vigorous physical therapy", "rationale": "Aspirin is avoided in children/adolescents (Reye syndrome risk), and strenuous activity increases oxygen demand." },
+        { "id": "d", "text": "Diuretics and compression stockings", "rationale": "Diuretics cause dehydration and tight compression impairs circulation." }
+      ],
+      "correct": "a",
+      "rationale": "Remember HOP for sickle cell vaso-occlusive crisis: Hydration (oral/IV), Oxygen (if SpO2 is low), and Pain control (prompt IV/PO opioids, warm compresses, never cold).",
+      "tip": "Sickle cell crisis = H-O-P (Hydration, Oxygen, Pain control).",
+      "references": ["NHLBI. Evidence-Based Management of Sickle Cell Disease"]
+    },
+    {
+      "id": "RN-0055",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "management-of-care",
+      "topic": "Incident reporting",
+      "difficulty": 2,
+      "stem": "A client slips and falls while walking to the bathroom. After assessing the client and notifying the provider, the nurse completes an incident (occurrence) report. Which statements about incident reports are correct? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "The report should contain objective facts without blame or assumptions", "rationale": "Correct. Stick to factual observations and direct quotes." },
+        { "id": "b", "text": "A copy of the incident report should be placed in the client's medical record", "rationale": "Incident reports are internal risk-management documents and are NEVER placed in the client's chart." },
+        { "id": "c", "text": "The nurse should document in the client's chart that an incident report was filed", "rationale": "Do not mention the incident report in the chart; document only the fall, assessment, provider notification, and care given." },
+        { "id": "d", "text": "The report is used by risk management to improve safety and prevent future events", "rationale": "Correct. Incident reports help identify system hazards." },
+        { "id": "e", "text": "The nurse should complete the report as soon as possible while details are fresh (typically within 24 hours)", "rationale": "Correct. Prompt reporting ensures accuracy." },
+        { "id": "f", "text": "Incident reports are only needed when a client suffers a serious injury", "rationale": "Even near-misses and falls without injury must be reported." }
+      ],
+      "correct": ["a", "d", "e"],
+      "rationale": "Incident reports are confidential quality/risk-management tools. Document clinical facts in the medical record, and file the incident report separately without referencing it in the chart.",
+      "references": ["NCSBN 2023 NCLEX-RN Test Plan – Management of Care: Legal Rights and Responsibilities"]
+    },
+    {
+      "id": "RN-0056",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "safety-infection-control",
+      "topic": "Neutropenic precautions",
+      "difficulty": 3,
+      "stem": "A client receiving chemotherapy has an absolute neutrophil count (ANC) of 380/mm³. Which interventions should the nurse include in the plan of care? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Place the client in a private room and enforce strict hand hygiene", "rationale": "Correct. Minimizes exposure to pathogens." },
+        { "id": "b", "text": "Remove fresh flowers and potted plants from the room", "rationale": "Correct. Soil and standing water harbor bacteria and fungi (e.g., Pseudomonas, Aspergillus)." },
+        { "id": "c", "text": "Obtain rectal temperatures every 4 hours for accuracy", "rationale": "Avoid rectal temperatures, enemas, and suppositories; rectal mucosal trauma can introduce bacteria into the bloodstream." },
+        { "id": "d", "text": "Monitor closely for fever (≥38.0°C / 100.4°F) and report immediately", "rationale": "Correct. Fever may be the only sign of life-threatening sepsis in a neutropenic client." },
+        { "id": "e", "text": "Encourage raw salads and unpeeled fresh fruit at every meal", "rationale": "Wash/cook foods safely; raw unwashed produce and undercooked foods carry microbial risks." },
+        { "id": "f", "text": "Screen visitors and restrict anyone with respiratory or infectious symptoms", "rationale": "Correct. Protects the immunocompromised client from communicable illness." }
+      ],
+      "correct": ["a", "b", "d", "f"],
+      "rationale": "Severe neutropenia (ANC < 500/mm³) carries extreme infection risk. Prioritize hand hygiene, private room, no fresh flowers/plants, no rectal procedures, safe food handling, and immediate reporting of fever (febrile neutropenia is an emergency).",
+      "references": ["IDSA Clinical Practice Guideline for the Use of Antimicrobial Agents in Neutropenic Patients with Cancer"]
+    },
+    {
+      "id": "RN-0057",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "pharmacological-therapies",
+      "topic": "Gentamicin toxicity",
+      "difficulty": 3,
+      "stem": "A client is receiving IV gentamicin for a severe gram-negative infection. Which findings should alert the nurse to potential drug toxicity? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Tinnitus (ringing in the ears)", "rationale": "Correct. Signals ototoxicity (CN VIII damage)." },
+        { "id": "b", "text": "Rising serum creatinine and decreasing urine output", "rationale": "Correct. Indicates nephrotoxicity." },
+        { "id": "c", "text": "Vertigo or unsteady balance", "rationale": "Correct. Vestibular ototoxicity." },
+        { "id": "d", "text": "Elevated trough gentamicin level", "rationale": "Correct. A high trough means the drug is not clearing adequately and increases toxicity risk." },
+        { "id": "e", "text": "Mild constipation", "rationale": "Not a sign of aminoglycoside toxicity." },
+        { "id": "f", "text": "Yellow-orange discoloration of urine", "rationale": "Associated with rifampin or phenazopyridine, not gentamicin." }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "rationale": "Aminoglycosides (gentamicin, tobramycin, amikacin) cause nephrotoxicity and ototoxicity (cochlear and vestibular). Monitor BUN/creatinine, urine output, hearing/balance, and peak/trough levels.",
+      "references": ["FDA prescribing information: Gentamicin sulfate injection"]
+    },
+    {
+      "id": "RN-0058",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "pharmacological-therapies",
+      "topic": "Prednisone teaching",
+      "difficulty": 2,
+      "stem": "A client is prescribed long-term oral prednisone for systemic lupus erythematosus. Which teaching points should the nurse include? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Do not stop taking prednisone abruptly; taper as prescribed", "rationale": "Correct. Sudden discontinuation can precipitate life-threatening adrenal crisis." },
+        { "id": "b", "text": "Take the dose with food or milk", "rationale": "Correct. Reduces gastric irritation and peptic ulcer risk." },
+        { "id": "c", "text": "Monitor blood glucose and report signs of infection promptly", "rationale": "Correct. Corticosteroids cause hyperglycemia and mask/increase infection risk." },
+        { "id": "d", "text": "Ensure adequate calcium, vitamin D, and weight-bearing exercise", "rationale": "Correct. Long-term steroids accelerate bone loss (osteoporosis)." },
+        { "id": "e", "text": "Take the daily dose right at bedtime", "rationale": "Morning dosing mimics natural cortisol rhythm and reduces insomnia." },
+        { "id": "f", "text": "Receive live attenuated vaccines whenever due without consulting your provider", "rationale": "Live vaccines are generally avoided during high-dose systemic corticosteroid therapy." }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "rationale": "Systemic corticosteroids require tapering, taking with food (ideally in the morning), monitoring for hyperglycemia, infection, GI bleeding, fluid retention, and osteoporosis prevention.",
+      "references": ["FDA prescribing information: Prednisone tablets"]
+    },
+    {
+      "id": "RN-0059",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "health-promotion",
+      "topic": "Newborn of a diabetic mother",
+      "difficulty": 3,
+      "stem": "The nurse is caring for a large-for-gestational-age (LGA) newborn whose mother had poorly controlled gestational diabetes. Which findings indicate neonatal hypoglycemia? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Jitteriness or tremors", "rationale": "Correct. Classic neurologic sign of newborn hypoglycemia." },
+        { "id": "b", "text": "Poor feeding and lethargy", "rationale": "Correct. Low glucose impairs newborn alertness and feeding." },
+        { "id": "c", "text": "High-pitched or weak cry", "rationale": "Correct. Signals CNS stress from hypoglycemia." },
+        { "id": "d", "text": "Hypothermia (temperature instability)", "rationale": "Correct. Hypoglycemia and hypothermia frequently occur together in newborns." },
+        { "id": "e", "text": "Pink skin with vigorous crying and flexed extremities", "rationale": "Expected healthy newborn findings." },
+        { "id": "f", "text": "Apnea or irregular respirations", "rationale": "Correct. Severe neonatal hypoglycemia can cause apneic episodes and seizures." }
+      ],
+      "correct": ["a", "b", "c", "d", "f"],
+      "rationale": "Infants of diabetic mothers have hyperinsulinemia after birth once the maternal glucose supply stops, placing them at high risk for hypoglycemia in the first hours of life. Check heel-stick glucose per protocol and feed early.",
+      "references": ["American Academy of Pediatrics. Postnatal Glucose Homeostasis in Late-Preterm and Term Infants"]
+    },
+    {
+      "id": "RN-0060",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "basic-care-comfort",
+      "topic": "Ileostomy care",
+      "difficulty": 3,
+      "stem": "The nurse is teaching a client with a new ileostomy about home care. Which statements by the client indicate correct understanding? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "\"I will empty the pouch when it is one-third to one-half full.\"", "rationale": "Correct. Prevents weight from pulling the wafer off and causing leaks." },
+        { "id": "b", "text": "\"I should cut the wafer opening about 1/8 inch (2–3 mm) larger than my stoma.\"", "rationale": "Correct. Protects peristomal skin from caustic liquid ileostomy drainage without constricting the stoma." },
+        { "id": "c", "text": "\"I will drink plenty of fluids because ileostomy output is liquid.\"", "rationale": "Correct. Clients with ileostomies lose significant water and electrolytes and are at high risk for dehydration." },
+        { "id": "d", "text": "\"If the stoma turns dark purple or black, I will call my provider right away.\"", "rationale": "Correct. A healthy stoma is beefy red and moist; dusky, purple, or black indicates ischemia/necrosis." },
+        { "id": "e", "text": "\"I will irrigate my ileostomy daily to regulate bowel movements.\"", "rationale": "Never irrigate an ileostomy (irrigation is only for selected descending/sigmoid colostomies)." },
+        { "id": "f", "text": "\"I can take enteric-coated and extended-release tablets as usual.\"", "rationale": "Enteric-coated and sustained-release pills may pass through unabsorbed with an ileostomy." }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "rationale": "Ileostomy drainage is continuous, liquid, and enzyme-rich. Key teaching: protect peristomal skin, empty at 1/3–1/2 full, stay hydrated, avoid high-fiber blockage foods initially, never irrigate, and report dusky stoma color or absent output with cramping.",
+      "references": ["WOCN Society Clinical Guideline: Management of the Adult Patient with a Fecal or Urinary Ostomy"]
+    },
+    {
+      "id": "RN-0061",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "reduction-of-risk",
+      "topic": "DVT prevention",
+      "difficulty": 2,
+      "stem": "The nurse is caring for a client who just had total knee arthroplasty. Which interventions help prevent deep vein thrombosis (DVT)? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Early ambulation as soon as cleared by the provider", "rationale": "Correct. Leg muscle contraction promotes venous return." },
+        { "id": "b", "text": "Intermittent pneumatic compression (IPC) devices while in bed", "rationale": "Correct. Mechanical prophylaxis prevents venous stasis." },
+        { "id": "c", "text": "Administering prescribed prophylactic anticoagulants (e.g., enoxaparin)", "rationale": "Correct. Pharmacologic VTE prophylaxis is standard after major orthopedic surgery." },
+        { "id": "d", "text": "Ankle pump exercises every hour while awake", "rationale": "Correct. Activates the calf muscle pump." },
+        { "id": "e", "text": "Placing pillows directly under the knees to keep them flexed", "rationale": "Pillows under the knees compress popliteal vessels and promote venous stasis." },
+        { "id": "f", "text": "Massaging the calves daily to improve circulation", "rationale": "Never massage calves; if a thrombus is present, massage can dislodge it and cause a pulmonary embolism." }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "rationale": "VTE prevention after orthopedic surgery combines mechanical prophylaxis (IPC, early ambulation, ankle pumps), pharmacologic prophylaxis, hydration, and avoiding knee-gatch compression or calf massage.",
+      "references": ["ASH 2019 Guidelines for Management of Venous Thromboembolism: Prevention in Surgical Hospitalized Patients"]
+    },
+    {
+      "id": "RN-0062",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "clientNeed": "physiological-adaptation",
+      "topic": "Addisonian crisis",
+      "difficulty": 4,
+      "stem": "A client with Addison disease (primary adrenal insufficiency) arrives at the emergency department after 2 days of viral gastroenteritis. Which findings are consistent with an acute adrenal (Addisonian) crisis? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Severe hypotension (BP 76/44 mm Hg)", "rationale": "Correct. Lack of aldosterone and cortisol causes profound volume depletion and vascular collapse." },
+        { "id": "b", "text": "Hyponatremia (Na⁺ 126 mEq/L)", "rationale": "Correct. Aldosterone deficiency leads to renal sodium loss." },
+        { "id": "c", "text": "Hyperkalemia (K⁺ 6.1 mEq/L)", "rationale": "Correct. Aldosterone deficiency causes potassium retention." },
+        { "id": "d", "text": "Hypoglycemia (glucose 52 mg/dL)", "rationale": "Correct. Cortisol deficiency impairs gluconeogenesis." },
+        { "id": "e", "text": "Hypertension and fluid overload", "rationale": "Those findings are typical of Cushing syndrome, the opposite of Addison disease." },
+        { "id": "f", "text": "Hypernatremia and hypokalemia", "rationale": "Also associated with excess aldosterone/cortisol (Cushing), not Addisonian crisis." }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "rationale": "Addisonian crisis is a life-threatening emergency triggered by illness, trauma, or abrupt steroid cessation. Look for shock/hypotension, low Na⁺, high K⁺, and low glucose. Priority treatment: IV hydrocortisone and rapid IV 0.9% NaCl (with dextrose if hypoglycemic).",
+      "tip": "Addison's = everything is LOW (BP, Na⁺, glucose) except K⁺ (HIGH).",
+      "references": ["Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Primary Adrenal Insufficiency"]
+    },
+    {
+      "id": "RN-0063",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "ordered",
+      "clientNeed": "safety-infection-control",
+      "topic": "Doffing PPE",
+      "difficulty": 2,
+      "stem": "The nurse is preparing to leave the room of a client on contact and droplet precautions. Place the steps for removing (doffing) personal protective equipment in the correct CDC sequence (ending with hand hygiene).",
+      "items": [
+        { "id": "a", "text": "Remove mask or respirator by the ties/straps without touching the front", "rationale": "The mask/respirator is removed last (outside the room for airborne precautions)." },
+        { "id": "b", "text": "Remove gloves", "rationale": "Gloves are the most contaminated item and are removed first." },
+        { "id": "c", "text": "Perform hand hygiene", "rationale": "Always wash or sanitize hands after removing all PPE." },
+        { "id": "d", "text": "Remove goggles or face shield from the back", "rationale": "Eye protection comes off after gloves so gloved hands do not touch the face." },
+        { "id": "e", "text": "Remove gown, turning it inside out", "rationale": "The gown is removed after eye protection (or together with gloves in the glove-and-gown technique)." }
+      ],
+      "correctOrder": ["b", "d", "e", "a", "c"],
+      "rationale": "Standard CDC doffing sequence removes the most contaminated items first: gloves → goggles/face shield → gown → mask/respirator → hand hygiene.",
+      "tip": "Doffing alphabetical-ish aid: Gloves, Goggles, Gown, Mask, Wash.",
+      "references": ["CDC. Sequence for Removing Personal Protective Equipment (PPE)"]
+    },
+    {
+      "id": "RN-0064",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "ordered",
+      "clientNeed": "pharmacological-therapies",
+      "topic": "Metered-dose inhaler (MDI)",
+      "difficulty": 2,
+      "stem": "The nurse is teaching a client with asthma how to use an albuterol metered-dose inhaler (MDI) with a spacer. Place the steps in the correct order.",
+      "items": [
+        { "id": "a", "text": "Press the canister once and inhale slowly and deeply over 3–5 seconds", "rationale": "Slow, deep inhalation pulls medication deep into the lower airways." },
+        { "id": "b", "text": "Shake the inhaler well and attach it to the spacer", "rationale": "Shaking mixes the propellant and medication evenly." },
+        { "id": "c", "text": "Hold the breath for about 10 seconds, then exhale slowly", "rationale": "Breath-holding allows medication particles to settle in the airways." },
+        { "id": "d", "text": "Exhale completely away from the spacer, then seal lips around the mouthpiece", "rationale": "Emptying the lungs first allows a full inhalation of the dose." }
+      ],
+      "correctOrder": ["b", "d", "a", "c"],
+      "rationale": "Correct MDI + spacer technique: shake and attach → exhale fully → seal lips, actuate once, breathe in slowly → hold breath ~10 seconds → wait ~1 minute before a second puff if prescribed. Rinse mouth after inhaled corticosteroids.",
+      "references": ["GINA Global Strategy for Asthma Management and Prevention"]
+    },
+    {
+      "id": "RN-0065",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "ordered",
+      "clientNeed": "basic-care-comfort",
+      "topic": "Indwelling urinary catheter insertion",
+      "difficulty": 3,
+      "stem": "The nurse is inserting a sterile indwelling urinary catheter for a female client. After setting up the sterile field and donning sterile gloves, place the remaining steps in the correct order.",
+      "items": [
+        { "id": "a", "text": "Inflate the retention balloon with the prescribed volume of sterile water", "rationale": "Inflate only after urine flows AND the catheter is advanced an additional 2.5–5 cm (1–2 inches)." },
+        { "id": "b", "text": "Cleanse the labia and urinary meatus from front to back with antiseptic swabs", "rationale": "Cleansing front-to-back prevents transferring perianal bacteria into the urethra." },
+        { "id": "c", "text": "Advance the catheter until urine flows, then advance another 2.5–5 cm (1–2 in)", "rationale": "Advancing further ensures the balloon sits inside the bladder rather than the urethra." },
+        { "id": "d", "text": "Gently pull back until slight resistance is felt and secure the catheter to the thigh", "rationale": "Confirms the balloon rests at the bladder neck and prevents urethral traction." }
+      ],
+      "correctOrder": ["b", "c", "a", "d"],
+      "rationale": "Keep the non-dominant hand holding the labia open throughout cleansing and insertion to avoid contamination. Never inflate the balloon if the client reports pain—that suggests the balloon is still in the urethra.",
+      "references": ["CDC Guideline for Prevention of Catheter-Associated Urinary Tract Infections (CAUTI)"]
+    },
+    {
+      "id": "RN-0066",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "matrix",
+      "mode": "single",
+      "clientNeed": "physiological-adaptation",
+      "topic": "Thyroid disorders",
+      "difficulty": 2,
+      "stem": "For each clinical finding, indicate whether it is more consistent with hypothyroidism or hyperthyroidism.",
+      "columns": [
+        { "id": "hypo", "label": "Hypothyroidism" },
+        { "id": "hyper", "label": "Hyperthyroidism" }
+      ],
+      "rows": [
+        { "id": "r1", "text": "Cold intolerance and weight gain", "correct": "hypo", "rationale": "Low metabolic rate slows thermogenesis and calorie expenditure." },
+        { "id": "r2", "text": "Exophthalmos and heat intolerance", "correct": "hyper", "rationale": "Classic for Graves disease (hyperthyroidism)." },
+        { "id": "r3", "text": "Heart rate 52/min and constipation", "correct": "hypo", "rationale": "Decreased thyroid hormone slows cardiac and GI activity." },
+        { "id": "r4", "text": "Heart rate 118/min, fine tremors, and diarrhea", "correct": "hyper", "rationale": "Excess thyroid hormone increases sympathetic stimulation and GI motility." },
+        { "id": "r5", "text": "High TSH with low free T4", "correct": "hypo", "rationale": "In primary hypothyroidism, the pituitary secretes more TSH to stimulate a failing thyroid." }
+      ],
+      "rationale": "Hypothyroidism slows everything down (low HR, cold intolerance, weight gain, constipation, myxedema coma risk). Hyperthyroidism speeds everything up (tachycardia, heat intolerance, weight loss, tremors, thyroid storm risk).",
+      "references": ["American Thyroid Association Guidelines for Hypothyroidism and Hyperthyroidism"]
+    },
+    {
+      "id": "RN-0067",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "matrix",
+      "mode": "single",
+      "clientNeed": "reduction-of-risk",
+      "topic": "Peripheral vascular disease",
+      "difficulty": 3,
+      "stem": "The nurse assesses lower extremity ulcers on two clients. For each finding, indicate whether it is characteristic of peripheral arterial disease (PAD) or chronic venous insufficiency.",
+      "columns": [
+        { "id": "pad", "label": "Arterial (PAD)" },
+        { "id": "ven", "label": "Venous insufficiency" }
+      ],
+      "rows": [
+        { "id": "r1", "text": "Ulcers on toes or lateral malleolus with pale, 'punched-out' edges", "correct": "pad", "rationale": "Distal ischemic ulcers have well-defined borders and minimal drainage." },
+        { "id": "r2", "text": "Brownish (hemosiderin) skin discoloration around the medial ankle with edema", "correct": "ven", "rationale": "Venous stasis causes RBC breakdown, staining the gaiter area brown." },
+        { "id": "r3", "text": "Pain worsens when legs are elevated and improves when legs dangle", "correct": "pad", "rationale": "Gravity helps arterial blood reach ischemic feet." },
+        { "id": "r4", "text": "Diminished or absent pedal pulses and cool, shiny, hairless skin", "correct": "pad", "rationale": "Poor arterial inflow reduces pulses and skin nourishment." },
+        { "id": "r5", "text": "Irregular, shallow, heavily draining ulcer improved by leg elevation and compression", "correct": "ven", "rationale": "Venous ulcers respond to elevation and compression therapy (after ruling out PAD)." }
+      ],
+      "rationale": "Arterial = 'Dangle' (poor inflow, pale/cool, absent pulses, punched-out toe ulcers). Venous = 'Elevate' (poor outflow, warm/edematous, brown staining, medial ankle weeping ulcers).",
+      "tip": "PAD: legs Down. Venous: legs Up (elevate).",
+      "references": ["AHA/ACC Guideline on the Management of Patients with Lower Extremity Peripheral Artery Disease"]
+    },
+    {
+      "id": "RN-0068",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "matrix",
+      "mode": "single",
+      "clientNeed": "physiological-adaptation",
+      "topic": "Acute pancreatitis",
+      "difficulty": 3,
+      "stem": "A client is admitted with acute pancreatitis, severe epigastric pain radiating to the back, nausea, vomiting, and elevated serum lipase. For each provider prescription, indicate whether it is anticipated or contraindicated.",
+      "columns": [
+        { "id": "ant", "label": "Anticipated" },
+        { "id": "con", "label": "Contraindicated" }
+      ],
+      "rows": [
+        { "id": "r1", "text": "NPO status initially", "correct": "ant", "rationale": "Resting the GI tract decreases pancreatic enzyme stimulation during acute pain and vomiting." },
+        { "id": "r2", "text": "IV crystalloid fluid resuscitation (e.g., Lactated Ringer's)", "correct": "ant", "rationale": "Third-spacing and vomiting cause severe hypovolemia; fluid resuscitation is essential." },
+        { "id": "r3", "text": "IV opioid analgesics for severe pain", "correct": "ant", "rationale": "Effective pain control reduces sympathetic stress." },
+        { "id": "r4", "text": "High-fat oral diet as soon as nausea subsides", "correct": "con", "rationale": "Fat strongly stimulates pancreatic enzyme secretion; resume with low-fat, bland foods when tolerated." },
+        { "id": "r5", "text": "Monitor serum calcium and blood glucose", "correct": "ant", "rationale": "Acute pancreatitis can cause hypocalcemia (fat saponification) and hyperglycemia." }
+      ],
+      "rationale": "Acute pancreatitis care: NPO initially, aggressive IV fluids, pain and nausea management, and monitoring for hypocalcemia, hyperglycemia, hypovolemic shock, and respiratory distress.",
+      "references": ["ACG Clinical Guideline: Management of Acute Pancreatitis (2024)"]
+    },
+    {
+      "id": "RN-0069",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "cloze",
+      "clientNeed": "physiological-adaptation",
+      "ncjmmStep": "prioritize-hypotheses",
+      "topic": "Pulmonary embolism",
+      "difficulty": 4,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "1315", "text": "58-year-old client 3 days post–total hip arthroplasty reports sudden onset of sharp chest pain worse on deep inspiration and severe shortness of breath. Appears anxious and restless." }
+            ]
+          },
+          {
+            "title": "Vital Signs",
+            "kind": "table",
+            "columns": ["Time", "T", "HR", "RR", "BP", "SpO2"],
+            "rows": [["1315", "37.3°C", "124", "30", "104/66", "86% RA"]]
+          }
+        ]
+      },
+      "stem": "Complete the following sentence by choosing from the lists of options.",
+      "template": "The client is most likely experiencing {{b1}} as evidenced by {{b2}}. The nurse should first {{b3}}.",
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            { "id": "a", "text": "a pulmonary embolism (PE)" },
+            { "id": "b", "text": "atelectasis" },
+            { "id": "c", "text": "gastroesophageal reflux" },
+            { "id": "d", "text": "urinary retention" }
+          ],
+          "correct": "a",
+          "rationale": "Sudden pleuritic chest pain, dyspnea, tachycardia, and hypoxemia after hip arthroplasty are classic for pulmonary embolism."
+        },
+        {
+          "id": "b2",
+          "options": [
+            { "id": "a", "text": "sudden pleuritic chest pain, tachycardia, and SpO2 of 86%" },
+            { "id": "b", "text": "a temperature of 37.3°C" },
+            { "id": "c", "text": "postoperative incisional soreness" },
+            { "id": "d", "text": "bradycardia and bradypnea" }
+          ],
+          "correct": "a",
+          "rationale": "Impaired pulmonary perfusion causes sudden hypoxemia, tachypnea, tachycardia, and pleuritic pain."
+        },
+        {
+          "id": "b3",
+          "options": [
+            { "id": "a", "text": "elevate the head of the bed and apply supplemental oxygen" },
+            { "id": "b", "text": "assist the client to ambulate in the hallway" },
+            { "id": "c", "text": "massage the client's lower legs" },
+            { "id": "d", "text": "reassure the client and reassess in 1 hour" }
+          ],
+          "correct": "a",
+          "rationale": "Address airway/breathing immediately with high-Fowler's positioning and oxygen, then notify the provider/rapid response for diagnostic imaging (CT pulmonary angiography) and anticoagulation."
+        }
+      ],
+      "rationale": "Pulmonary embolism is a life-threatening postoperative emergency. Priorities: high-Fowler's position, supplemental oxygen, rapid provider notification, continuous monitoring, and anticoagulation/thrombolytics as prescribed.",
+      "references": ["ESC/ERS Guidelines for the Diagnosis and Management of Acute Pulmonary Embolism"]
+    },
+    {
+      "id": "RN-0070",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "cloze",
+      "clientNeed": "physiological-adaptation",
+      "ncjmmStep": "take-action",
+      "topic": "Pediatric epiglottitis",
+      "difficulty": 4,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "1940", "text": "Unimmunized 4-year-old brought to ED with sudden high fever (39.6°C), muffled 'hot potato' voice, drooling, and inability to swallow. Child is sitting upright leaning forward with chin thrust out (tripod position) and appears very anxious." }
+            ]
+          }
+        ]
+      },
+      "stem": "Complete the following sentence by choosing from the lists of options.",
+      "template": "The child's presentation is most consistent with {{b1}}. To protect the airway, the nurse must avoid {{b2}} and keep {{b3}} readily available.",
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            { "id": "a", "text": "acute epiglottitis" },
+            { "id": "b", "text": "viral croup (laryngotracheobronchitis)" },
+            { "id": "c", "text": "bronchiolitis" },
+            { "id": "d", "text": "allergic rhinitis" }
+          ],
+          "correct": "a",
+          "rationale": "The 4 Ds—Drooling, Dysphagia, Dysphonia (muffled voice), and Distress (tripod position)—with sudden high fever indicate acute epiglottitis."
+        },
+        {
+          "id": "b2",
+          "options": [
+            { "id": "a", "text": "inspecting the throat with a tongue depressor or obtaining a throat swab" },
+            { "id": "b", "text": "allowing the child to stay upright in the parent's lap" },
+            { "id": "c", "text": "notifying the pediatric anesthesia/airway team" },
+            { "id": "d", "text": "monitoring pulse oximetry" }
+          ],
+          "correct": "a",
+          "rationale": "Agitating the child or touching the posterior pharynx can trigger immediate laryngospasm and complete airway obstruction."
+        },
+        {
+          "id": "b3",
+          "options": [
+            { "id": "a", "text": "emergency intubation and tracheostomy equipment" },
+            { "id": "b", "text": "a throat culture swab kit" },
+            { "id": "c", "text": "oral acetaminophen tablets" },
+            { "id": "d", "text": "a supine restraint board" }
+          ],
+          "correct": "a",
+          "rationale": "Emergency airway equipment must be immediately at hand while keeping the child calm and upright."
+        }
+      ],
+      "rationale": "Acute epiglottitis is a medical emergency. Never examine the throat, force the child to lie flat, or perform painful procedures that cause crying until the airway is secured.",
+      "tip": "Epiglottitis: '4 Ds' + Tripod position → Hands OFF the throat!",
+      "references": ["American Academy of Pediatrics – Red Book: Haemophilus influenzae Infections"]
+    },
+    {
+      "id": "RN-0071",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "highlight",
+      "clientNeed": "reduction-of-risk",
+      "ncjmmStep": "recognize-cues",
+      "topic": "Compartment syndrome",
+      "difficulty": 4,
+      "stem": "The nurse assesses a client 6 hours after application of a full-leg plaster cast for a tibial fracture. Click to highlight the findings that indicate possible acute compartment syndrome.",
+      "passageTitle": "Neurovascular Assessment – 2000",
+      "segments": [
+        { "id": "s1", "text": "Client reports severe, throbbing leg pain rated 10/10 that is not relieved by IV morphine.", "correct": true, "rationale": "Pain out of proportion to injury and unrelieved by opioids is the earliest hallmark of compartment syndrome." },
+        { "id": "s2", "text": "Cast edges are petaled with tape.", "correct": false, "rationale": "Normal cast care to prevent skin irritation." },
+        { "id": "s3", "text": "Passive stretching of the toes causes excruciating pain.", "correct": true, "rationale": "Pain with passive stretch is a classic early sign of rising intracompartmental pressure." },
+        { "id": "s4", "text": "Client reports numbness and tingling ('pins and needles') in the toes.", "correct": true, "rationale": "Paresthesia indicates nerve ischemia." },
+        { "id": "s5", "text": "Temperature is 37.0°C (98.6°F).", "correct": false, "rationale": "Normal vital sign." },
+        { "id": "s6", "text": "Toes appear pale and feel cool with capillary refill of 5 seconds.", "correct": true, "rationale": "Pallor and delayed capillary refill indicate compromised perfusion." },
+        { "id": "s7", "text": "Client ate 80% of dinner.", "correct": false, "rationale": "Not relevant to compartment syndrome." }
+      ],
+      "rationale": "Acute compartment syndrome is a limb-threatening emergency (the 6 Ps: Pain unrelieved by opioids/on passive stretch, Paresthesia, Pallor, Pressure/tense swelling, Paralysis, Pulselessness [late]). Keep the limb at heart level (do NOT elevate above heart or apply ice) and notify the provider immediately for cast bivalving or fasciotomy.",
+      "references": ["AAOS Clinical Practice Guideline: Management of Acute Compartment Syndrome"]
+    },
+    {
+      "id": "RN-0072",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "bowtie",
+      "clientNeed": "physiological-adaptation",
+      "ncjmmStep": "take-action",
+      "topic": "Acute ischemic stroke",
+      "difficulty": 4,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "0910", "text": "68-year-old brought to ED by spouse. Last known well at 0815. Sudden right-sided facial droop, slurred speech, and weakness of the right arm and leg. Blood glucose 112 mg/dL." }
+            ]
+          },
+          {
+            "title": "Vital Signs",
+            "kind": "table",
+            "columns": ["Time", "HR", "RR", "BP", "SpO2"],
+            "rows": [["0910", "86", "18", "174/96", "97% RA"]]
+          }
+        ]
+      },
+      "stem": "Complete the diagram by choosing the condition the client is most likely experiencing, 2 actions the nurse should take right away, and 2 parameters the nurse should monitor.",
+      "condition": {
+        "options": [
+          { "id": "c1", "text": "Acute stroke (CVA)", "rationale": "Sudden focal neurologic deficits (facial droop, slurred speech, hemiparesis) with normal glucose strongly indicate acute stroke." },
+          { "id": "c2", "text": "Hypoglycemic episode", "rationale": "Blood glucose is normal at 112 mg/dL." },
+          { "id": "c3", "text": "Bell palsy", "rationale": "Bell palsy affects facial nerve only, not arm/leg strength or speech." },
+          { "id": "c4", "text": "Migraine aura", "rationale": "Sudden dense hemiparesis must always be treated as an acute stroke emergency first." }
+        ],
+        "correct": ["c1"]
+      },
+      "actions": {
+        "options": [
+          { "id": "a1", "text": "Expedite a STAT non-contrast head CT scan", "rationale": "Required immediately to distinguish ischemic from hemorrhagic stroke before any thrombolytic." },
+          { "id": "a2", "text": "Keep the client NPO until a formal dysphagia screen is completed", "rationale": "Prevents aspiration in clients with acute stroke." },
+          { "id": "a3", "text": "Give oral aspirin 325 mg immediately before the CT scan", "rationale": "Never give antiplatelets or anticoagulants before CT rules out hemorrhage, and never give PO meds before swallow screening." },
+          { "id": "a4", "text": "Rapidly lower BP to 110/70 mm Hg with IV nitroprusside", "rationale": "Permissive hypertension preserves cerebral perfusion; BP is only lowered cautiously per stroke thresholds." },
+          { "id": "a5", "text": "Give 50% dextrose IV push", "rationale": "Glucose is normal." }
+        ],
+        "correct": ["a1", "a2"]
+      },
+      "parameters": {
+        "options": [
+          { "id": "p1", "text": "Neurologic status (NIH Stroke Scale) and level of consciousness", "rationale": "Detects progression, cerebral edema, or hemorrhagic transformation." },
+          { "id": "p2", "text": "Blood pressure and airway/breathing status", "rationale": "BP must meet strict targets (<185/110 before IV thrombolysis) and airway protection is vital." },
+          { "id": "p3", "text": "Bowel sounds every 15 minutes", "rationale": "Not a priority in acute stroke." },
+          { "id": "p4", "text": "Serum amylase", "rationale": "Not relevant to stroke." },
+          { "id": "p5", "text": "Skin turgor over the sternum", "rationale": "Not a priority parameter." }
+        ],
+        "correct": ["p1", "p2"]
+      },
+      "rationale": "Time is brain: verify last-known-well time, check fingerstick glucose (to rule out stroke mimic), obtain STAT non-contrast head CT, keep NPO, and monitor neuro status and BP closely for thrombolytic eligibility (typically within 4.5 hours of onset).",
+      "references": ["AHA/ASA Guidelines for the Early Management of Patients With Acute Ischemic Stroke"]
+    },
+    {
+      "id": "RN-0073",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "bowtie",
+      "clientNeed": "safety-infection-control",
+      "ncjmmStep": "take-action",
+      "topic": "Bacterial meningitis",
+      "difficulty": 4,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "2100", "text": "19-year-old college student living in a dormitory arrives with severe headache, photophobia, stiff neck (nuchal rigidity), fever, and confusion. Positive Kernig and Brudzinski signs. Petechial rash noted on trunk." }
+            ]
+          },
+          {
+            "title": "Vital Signs",
+            "kind": "table",
+            "columns": ["Time", "T", "HR", "RR", "BP", "SpO2"],
+            "rows": [["2100", "39.4°C", "118", "24", "102/62", "96% RA"]]
+          }
+        ]
+      },
+      "stem": "Complete the diagram by choosing the condition the client is most likely experiencing, 2 priority actions the nurse should take, and 2 parameters the nurse should monitor.",
+      "condition": {
+        "options": [
+          { "id": "c1", "text": "Bacterial (meningococcal) meningitis", "rationale": "Fever, severe headache, nuchal rigidity, photophobia, positive Kernig/Brudzinski signs, and petechial rash in a dorm resident are classic." },
+          { "id": "c2", "text": "Tension headache", "rationale": "Does not cause fever, nuchal rigidity, confusion, or petechiae." },
+          { "id": "c3", "text": "Infectious mononucleosis", "rationale": "Presents with sore throat, fatigue, and lymphadenopathy, not meningeal signs." },
+          { "id": "c4", "text": "Heat exhaustion", "rationale": "Does not explain nuchal rigidity or petechial rash." }
+        ],
+        "correct": ["c1"]
+      },
+      "actions": {
+        "options": [
+          { "id": "a1", "text": "Initiate droplet precautions immediately", "rationale": "Neisseria meningitidis spreads via respiratory droplets; maintain droplet precautions until 24 hours of effective antibiotics." },
+          { "id": "a2", "text": "Obtain blood cultures and administer prescribed IV antibiotics promptly", "rationale": "Early empiric IV antibiotics reduce mortality in bacterial meningitis." },
+          { "id": "a3", "text": "Place the client in a brightly lit multi-bed room", "rationale": "Clients need a private room (droplet precautions) with dimmed lighting for photophobia." },
+          { "id": "a4", "text": "Place the client in Trendelenburg position", "rationale": "Head-down positioning increases intracranial pressure; keep HOB elevated ~30 degrees." },
+          { "id": "a5", "text": "Wait 24 hours for CSF culture results before starting antibiotics", "rationale": "Never delay empiric antibiotics in suspected bacterial meningitis." }
+        ],
+        "correct": ["a1", "a2"]
+      },
+      "parameters": {
+        "options": [
+          { "id": "p1", "text": "Neurologic status, level of consciousness, and seizure activity", "rationale": "Meningitis can rapidly cause increased ICP, herniation, and seizures." },
+          { "id": "p2", "text": "Vital signs and spread of petechial rash (signs of septic shock/DIC)", "rationale": "Meningococcemia can progress quickly to septic shock and DIC." },
+          { "id": "p3", "text": "Serum PSA", "rationale": "Not relevant." },
+          { "id": "p4", "text": "Fasting lipid panel", "rationale": "Not relevant." },
+          { "id": "p5", "text": "Visual acuity with a Snellen chart", "rationale": "Not appropriate in an acutely ill, confused client." }
+        ],
+        "correct": ["p1", "p2"]
+      },
+      "rationale": "Suspected bacterial meningitis requires immediate droplet precautions (until 24 hours of effective antibiotic therapy), rapid empiric IV antibiotics (after blood cultures), seizure precautions, dim quiet environment, and close monitoring for increased ICP and septic shock.",
+      "references": ["CDC. Meningococcal Disease – Clinical Information & Infection Control", "IDSA Practice Guidelines for Bacterial Meningitis"]
+    },
+    {
+      "id": "RN-0074",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "label": "Trend",
+      "clientNeed": "reduction-of-risk",
+      "ncjmmStep": "evaluate-outcomes",
+      "topic": "Postoperative hemorrhage",
+      "difficulty": 4,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Vital Signs & Output",
+            "kind": "table",
+            "columns": ["Time", "HR", "RR", "BP", "SpO2", "Drain output", "Urine output"],
+            "rows": [
+              ["1400", "82", "16", "126/78", "98% RA", "25 mL/hr", "55 mL/hr"],
+              ["1500", "104", "20", "112/70", "97% RA", "90 mL/hr", "35 mL/hr"],
+              ["1600", "124", "26", "90/56", "94% RA", "160 mL/hr (bright red)", "15 mL/hr"]
+            ]
+          },
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "1400", "text": "Arrived from PACU after open abdominal surgery. Alert, oriented, skin warm and dry." },
+              { "time": "1600", "text": "Restless and anxious. Skin cool, pale, and clammy. Abdominal dressing saturated with bright red blood." }
+            ]
+          }
+        ]
+      },
+      "stem": "Review the client's postoperative trend from 1400 to 1600. Which actions should the nurse take right away? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Notify the surgeon immediately of suspected postoperative hemorrhage", "rationale": "Correct. Tachycardia, falling BP, bright red drainage >100 mL/hr, oliguria, and cool clammy skin signal hypovolemic shock from active bleeding." },
+        { "id": "b", "text": "Ensure patent large-bore IV access and anticipate isotonic fluid resuscitation and blood products", "rationale": "Correct. Restoring circulating volume and oxygen-carrying capacity is urgent." },
+        { "id": "c", "text": "Apply supplemental oxygen and monitor vital signs frequently", "rationale": "Correct. Supports tissue oxygenation during acute blood loss." },
+        { "id": "d", "text": "Verify a current type and crossmatch is on file", "rationale": "Correct. Needed for rapid blood transfusion." },
+        { "id": "e", "text": "Administer IV furosemide for the low urine output", "rationale": "Oliguria here is caused by hypovolemia, not fluid overload; diuretics would worsen shock." },
+        { "id": "f", "text": "Remove the surgical dressing completely and leave the wound open to air", "rationale": "Reinforce the dressing with sterile pressure dressings rather than disturbing clots, and prepare for surgical evaluation." }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "rationale": "Rising HR and RR, falling BP and urine output, increasing bright red surgical drainage, and cool clammy skin indicate progressive hypovolemic shock. Notify the surgeon immediately, support oxygenation, maintain large-bore IV access, and prepare for fluids, blood products, and possible return to the OR.",
+      "references": ["ATLS Student Course Manual – Hemorrhagic Shock", "Standard postoperative nursing care"]
+    },
+    {
+      "id": "RN-0075",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "highlight",
+      "caseStudyId": "CS-002",
+      "caseStep": 1,
+      "clientNeed": "reduction-of-risk",
+      "ncjmmStep": "recognize-cues",
+      "topic": "Preeclampsia with severe features",
+      "difficulty": 3,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "1000", "text": "29-year-old G1P0 at 35 weeks' gestation. Reports persistent severe frontal headache, seeing spots/blurred vision, and epigastric/RUQ pain. Facial and hand edema noted. Deep tendon reflexes 3+ with 2 beats of ankle clonus. Fetal heart rate baseline 140/min with moderate variability. Urine output 20 mL in the past hour." }
+            ]
+          },
+          {
+            "title": "Vital Signs",
+            "kind": "table",
+            "columns": ["Time", "T", "HR", "RR", "BP", "SpO2"],
+            "rows": [
+              ["1000", "36.9°C", "92", "18", "168/112", "98% RA"],
+              ["1020", "36.9°C", "94", "18", "170/110", "98% RA"]
+            ]
+          },
+          {
+            "title": "Laboratory Results",
+            "kind": "table",
+            "columns": ["Test", "Result", "Reference range"],
+            "rows": [
+              ["Platelets", "88,000/mm³", "150,000–400,000/mm³"],
+              ["AST", "112 U/L", "10–40 U/L"],
+              ["ALT", "104 U/L", "7–56 U/L"],
+              ["Serum creatinine", "1.3 mg/dL", "0.5–1.0 mg/dL (pregnancy)"],
+              ["Urine protein/creatinine ratio", "0.6", "< 0.3"]
+            ]
+          }
+        ]
+      },
+      "stem": "Click to highlight the assessment findings that indicate severe features of preeclampsia requiring immediate intervention.",
+      "passageTitle": "Admission Findings – 1000",
+      "segments": [
+        { "id": "s1", "text": "BP 168/112 and 170/110 mm Hg.", "correct": true, "rationale": "Severe-range hypertension (≥160/110) carries a high risk of maternal stroke." },
+        { "id": "s2", "text": "Persistent severe headache and blurred vision.", "correct": true, "rationale": "Cerebral irritation/edema; warning signs of impending eclampsia (seizures)." },
+        { "id": "s3", "text": "Epigastric and right upper quadrant pain.", "correct": true, "rationale": "Indicates hepatic capsule stretching/ischemia (possible HELLP syndrome)." },
+        { "id": "s4", "text": "Deep tendon reflexes 3+ with ankle clonus.", "correct": true, "rationale": "Hyperreflexia and clonus indicate CNS irritability and high seizure risk." },
+        { "id": "s5", "text": "Platelets 88,000/mm³ and elevated AST/ALT.", "correct": true, "rationale": "Thrombocytopenia (<100,000) and elevated liver enzymes are severe features (and part of HELLP)." },
+        { "id": "s6", "text": "Fetal heart rate baseline 140/min with moderate variability.", "correct": false, "rationale": "Reassuring Category I fetal heart rate tracing." },
+        { "id": "s7", "text": "Temperature 36.9°C.", "correct": false, "rationale": "Normal temperature." }
+      ],
+      "rationale": "Severe features of preeclampsia include BP ≥160/110, thrombocytopenia (<100,000), impaired liver function (≥2× normal), renal insufficiency, pulmonary edema, new-onset unresponsive headache, or visual disturbances.",
+      "references": ["ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia (2020)"]
+    },
+    {
+      "id": "RN-0076",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "matrix",
+      "mode": "single",
+      "caseStudyId": "CS-002",
+      "caseStep": 2,
+      "clientNeed": "physiological-adaptation",
+      "ncjmmStep": "analyze-cues",
+      "topic": "Preeclampsia with severe features",
+      "difficulty": 3,
+      "stem": "Based on the client's record, match each finding with the organ system complication it represents.",
+      "columns": [
+        { "id": "cns", "label": "CNS / Seizure risk" },
+        { "id": "hep", "label": "Hepatic / Hematologic (HELLP)" },
+        { "id": "ren", "label": "Renal dysfunction" }
+      ],
+      "rows": [
+        { "id": "r1", "text": "Severe headache, visual spots, and ankle clonus", "correct": "cns", "rationale": "Cerebral vasospasm and CNS irritability." },
+        { "id": "r2", "text": "RUQ pain, AST 112 U/L, and platelets 88,000/mm³", "correct": "hep", "rationale": "Liver involvement and platelet consumption." },
+        { "id": "r3", "text": "Urine output 20 mL/hr and creatinine 1.3 mg/dL", "correct": "ren", "rationale": "Decreased renal perfusion and glomerular injury." },
+        { "id": "r4", "text": "BP 170/110 mm Hg", "correct": "cns", "rationale": "Severe hypertension markedly increases risk of hemorrhagic stroke." }
+      ],
+      "rationale": "Preeclampsia is a multisystem vascular disorder affecting the brain, liver, kidneys, coagulation system, and uteroplacental circulation.",
+      "references": ["ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia (2020)"]
+    },
+    {
+      "id": "RN-0077",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "cloze",
+      "caseStudyId": "CS-002",
+      "caseStep": 3,
+      "clientNeed": "physiological-adaptation",
+      "ncjmmStep": "prioritize-hypotheses",
+      "topic": "Preeclampsia with severe features",
+      "difficulty": 3,
+      "stem": "Complete the following sentence by choosing from the lists of options.",
+      "template": "The client is at highest immediate risk for {{b1}} and {{b2}}, so the priority medication for seizure prophylaxis is {{b3}}.",
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            { "id": "a", "text": "eclamptic seizures" },
+            { "id": "b", "text": "gestational diabetes" },
+            { "id": "c", "text": "placenta previa" },
+            { "id": "d", "text": "hyperemesis gravidarum" }
+          ],
+          "correct": "a",
+          "rationale": "Headache, visual changes, and hyperreflexia with clonus signal imminent eclampsia."
+        },
+        {
+          "id": "b2",
+          "options": [
+            { "id": "a", "text": "hemorrhagic stroke" },
+            { "id": "b", "text": "hypoglycemia" },
+            { "id": "c", "text": "hypothermia" },
+            { "id": "d", "text": "post-term labor" }
+          ],
+          "correct": "a",
+          "rationale": "Sustained BP ≥160/110 puts the client at immediate risk of stroke; antihypertensives are given within 30–60 minutes."
+        },
+        {
+          "id": "b3",
+          "options": [
+            { "id": "a", "text": "IV magnesium sulfate" },
+            { "id": "b", "text": "oral phenytoin" },
+            { "id": "c", "text": "IV oxytocin" },
+            { "id": "d", "text": "IM betamethasone alone" }
+          ],
+          "correct": "a",
+          "rationale": "IV magnesium sulfate is the drug of choice to prevent eclamptic seizures (note: it does not serve as a primary antihypertensive)."
+        }
+      ],
+      "rationale": "Priorities in preeclampsia with severe features: prevent seizures (IV magnesium sulfate), treat severe hypertension promptly (IV labetalol, IV hydralazine, or oral nifedipine), and prepare for delivery (the only definitive cure).",
+      "references": ["ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia (2020)"]
+    },
+    {
+      "id": "RN-0078",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "sata",
+      "caseStudyId": "CS-002",
+      "caseStep": 4,
+      "clientNeed": "pharmacological-therapies",
+      "ncjmmStep": "generate-solutions",
+      "topic": "Preeclampsia with severe features",
+      "difficulty": 3,
+      "stem": "Which interventions should the nurse anticipate for this client? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Administer IV magnesium sulfate via an infusion pump (loading dose followed by maintenance)", "rationale": "Correct. Prevents eclamptic seizures; always use a smart pump." },
+        { "id": "b", "text": "Administer prescribed IV labetalol or hydralazine for severe hypertension", "rationale": "Correct. Rapidly lowers severe BP (≥160/110) within 30–60 minutes to prevent stroke." },
+        { "id": "c", "text": "Keep calcium gluconate at the bedside", "rationale": "Correct. Calcium gluconate is the antidote for magnesium sulfate toxicity." },
+        { "id": "d", "text": "Implement seizure precautions (padded side rails, suction, oxygen) and reduce stimulation", "rationale": "Correct. Protects the client if a seizure occurs and lowers CNS stimulation." },
+        { "id": "e", "text": "Monitor hourly urine output, respiratory rate, and deep tendon reflexes", "rationale": "Correct. Magnesium is excreted renally; oliguria (<30 mL/hr) increases toxicity risk." },
+        { "id": "f", "text": "Encourage ambulation in the hallway to reduce edema", "rationale": "Client should be on bed rest in left-lateral position to improve uteroplacental perfusion and ensure safety." }
+      ],
+      "correct": ["a", "b", "c", "d", "e"],
+      "rationale": "Because magnesium is cleared by the kidneys and this client already has low urine output (20 mL/hr), close monitoring for magnesium toxicity is critical alongside BP control and seizure precautions.",
+      "references": ["ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia (2020)"]
+    },
+    {
+      "id": "RN-0079",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "mcq",
+      "caseStudyId": "CS-002",
+      "caseStep": 5,
+      "clientNeed": "pharmacological-therapies",
+      "ncjmmStep": "take-action",
+      "topic": "Magnesium sulfate toxicity",
+      "difficulty": 3,
+      "stem": "Two hours after starting the IV magnesium sulfate infusion, the nurse assesses the client and finds: respiratory rate 10/min, absent deep tendon reflexes (0), slurred speech, and urine output 15 mL over the past hour. Which action should the nurse take first?",
+      "options": [
+        { "id": "a", "text": "Stop the magnesium sulfate infusion immediately", "rationale": "Correct. Absent DTRs and respiratory depression (<12/min) indicate magnesium toxicity. Stop the infusion first, support airway/oxygenation, notify the provider, and prepare IV calcium gluconate." },
+        { "id": "b", "text": "Increase the magnesium sulfate rate because the client is drowsy", "rationale": "Increasing the infusion could cause respiratory arrest and cardiac arrest." },
+        { "id": "c", "text": "Recheck deep tendon reflexes in 1 hour", "rationale": "Delaying action risks respiratory and cardiac arrest." },
+        { "id": "d", "text": "Give a bolus of IV oxytocin", "rationale": "Does not treat magnesium toxicity." }
+      ],
+      "correct": "a",
+      "rationale": "Signs of magnesium toxicity: loss of DTRs (earliest), respiratory rate <12/min, oliguria (<30 mL/hr), slurred speech, and cardiac dysrhythmias. First stop the infusion, then notify the provider and administer the antidote (IV calcium gluconate).",
+      "tip": "Magnesium toxicity antidote = Calcium gluconate. Always STOP the infusion first.",
+      "references": ["ISMP High-Alert Medications in Acute Care Settings – Magnesium Sulfate", "ACOG Practice Bulletin No. 222"]
+    },
+    {
+      "id": "RN-0080",
+      "version": 1,
+      "status": "draft",
+      "access": "free",
+      "type": "matrix",
+      "mode": "single",
+      "caseStudyId": "CS-002",
+      "caseStep": 6,
+      "clientNeed": "physiological-adaptation",
+      "ncjmmStep": "evaluate-outcomes",
+      "topic": "Preeclampsia recovery",
+      "difficulty": 3,
+      "exhibit": {
+        "tabs": [
+          {
+            "title": "Nurses' Notes",
+            "kind": "notes",
+            "entries": [
+              { "time": "1400", "text": "Magnesium infusion was stopped at 1200 and IV calcium gluconate 1 g was given. Client is now alert and oriented, reports headache is much improved. Respirations 16/min, SpO2 98% RA. Deep tendon reflexes 2+ bilaterally without clonus. BP 142/88 mm Hg after IV labetalol. Urine output 45 mL in the past hour. FHR baseline 135/min with moderate variability." }
+            ]
+          }
+        ]
+      },
+      "stem": "Following treatment for magnesium toxicity and severe hypertension, evaluate each finding as indicating an effective response or requiring immediate follow-up.",
+      "columns": [
+        { "id": "eff", "label": "Effective response" },
+        { "id": "fu", "label": "Requires immediate follow-up" }
+      ],
+      "rows": [
+        { "id": "r1", "text": "Respiratory rate 16/min and SpO2 98%", "correct": "eff", "rationale": "Respiratory depression has resolved after stopping magnesium and giving calcium gluconate." },
+        { "id": "r2", "text": "Deep tendon reflexes 2+ without clonus", "correct": "eff", "rationale": "Normal reflexes show both toxicity and severe CNS irritability have improved." },
+        { "id": "r3", "text": "BP 142/88 mm Hg", "correct": "eff", "rationale": "Safely below severe range (<160/110) without dropping too low to compromise placental perfusion." },
+        { "id": "r4", "text": "Urine output 45 mL/hr", "correct": "eff", "rationale": "Improved above the 30 mL/hr minimum threshold." },
+        { "id": "r5", "text": "Fetal heart rate 135/min with moderate variability", "correct": "eff", "rationale": "Reassuring fetal well-being." }
+      ],
+      "rationale": "All five findings demonstrate stabilization after calcium gluconate and antihypertensive therapy. Continue close maternal-fetal surveillance while preparing for delivery, as delivery is the definitive treatment for preeclampsia with severe features.",
+      "references": ["ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia (2020)"]
+    }
+  ]
+}

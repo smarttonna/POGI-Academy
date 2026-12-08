@@ -109,7 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const canReview = firebaseEnabled
     ? profile?.role === 'reviewer' || profile?.role === 'admin'
-    : demoRole === 'reviewer';
+    : true;
 
   return (
     <AuthContext.Provider

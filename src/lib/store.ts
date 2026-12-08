@@ -1,4 +1,3 @@
-import batch001 from '@content/questions/batch-001.json';
 import {
   addDoc,
   collection,
@@ -17,7 +16,19 @@ import type { Attempt, CaseStudy, Question, QuestionBatch, ReviewStatus } from '
 const LOCAL_ATTEMPTS_KEY = 'pogi_academy_attempts_v1';
 const LOCAL_OVERRIDES_KEY = 'pogi_academy_review_overrides_v1';
 
-const bundledBatch = batch001 as unknown as QuestionBatch;
+const batchModules = import.meta.glob<QuestionBatch>('../../content/questions/*.json', {
+  eager: true,
+  import: 'default',
+});
+
+const bundledBatches: QuestionBatch[] = Object.entries(batchModules)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, mod]) => mod);
+
+const allBundledCaseStudies: CaseStudy[] = bundledBatches.flatMap((b) => b.caseStudies ?? []);
+const allBundledQuestions: Question[] = bundledBatches
+  .flatMap((b) => b.questions ?? [])
+  .sort((a, b) => a.id.localeCompare(b.id));
 
 type ReviewOverride = {
   status: ReviewStatus;
@@ -39,12 +50,12 @@ function writeLocalOverrides(overrides: Record<string, ReviewOverride>) {
 }
 
 export function getBundledCaseStudies(): CaseStudy[] {
-  return bundledBatch.caseStudies;
+  return allBundledCaseStudies;
 }
 
 export function getBundledQuestions(includeDrafts = true): Question[] {
   const overrides = readLocalOverrides();
-  const list = bundledBatch.questions.map((q) => {
+  const list = allBundledQuestions.map((q) => {
     const ov = overrides[q.id];
     return ov ? { ...q, ...ov } : q;
   });

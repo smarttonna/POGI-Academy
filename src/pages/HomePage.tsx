@@ -1,17 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { loadQuestions } from '../lib/store';
-import { useAuth } from '../contexts/AuthContext';
-import type { Question } from '../types';
 
 export function HomePage() {
-  const { canReview } = useAuth();
-  const [stats, setStats] = useState({ total: 30, published: 0, caseStudies: 1 });
+  const [stats, setStats] = useState({ total: 80, categories: 8, caseStudies: 2 });
 
   useEffect(() => {
     loadQuestions({ includeAllStatuses: true }).then(({ questions, caseStudies }) => {
-      const published = questions.filter((q: Question) => q.status === 'published').length;
-      setStats({ total: questions.length, published, caseStudies: caseStudies.length });
+      const categories = new Set(questions.map((q) => q.clientNeed)).size;
+      setStats({ total: questions.length, categories, caseStudies: caseStudies.length });
     });
   }, []);
 
@@ -33,24 +30,19 @@ export function HomePage() {
             <Link to="/practice?mode=exam" className="btn btn-secondary btn-lg">
               Take timed mock exam
             </Link>
-            {canReview && (
-              <Link to="/review" className="btn btn-ghost btn-lg">
-                Open RN Review Panel
-              </Link>
-            )}
           </div>
         </div>
 
         <div className="hero-card" aria-label="Question bank summary">
-          <h2>Pilot Question Bank</h2>
+          <h2>Question Bank</h2>
           <dl className="stat-grid">
             <div>
-              <dt>Total items</dt>
+              <dt>Practice items</dt>
               <dd>{stats.total}</dd>
             </div>
             <div>
-              <dt>Published</dt>
-              <dd>{stats.published}</dd>
+              <dt>Client Needs</dt>
+              <dd>{stats.categories}</dd>
             </div>
             <div>
               <dt>NGN item types</dt>
@@ -62,8 +54,8 @@ export function HomePage() {
             </div>
           </dl>
           <p className="muted small">
-            All 30 pilot questions start as <strong>Draft</strong> until approved by the RN reviewer
-            in the Review Panel. In demo mode you can practice them immediately.
+            Free to practice right away—no sign-up required. Your scores and Client Needs progress
+            are saved automatically in your browser.
           </p>
         </div>
       </section>

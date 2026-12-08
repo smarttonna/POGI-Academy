@@ -3,7 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
 export function Layout({ children }: { children: ReactNode }) {
-  const { user, profile, demoMode, demoRole, setDemoRole, canReview, logOut } = useAuth();
+  const { user, profile, demoMode, canReview, logOut } = useAuth();
   const navigate = useNavigate();
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('pogi_theme');
@@ -27,31 +27,6 @@ export function Layout({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
 
-      {demoMode && (
-        <div className="demo-bar" role="region" aria-label="Demo mode notice">
-          <span>
-            <strong>Local Demo Mode</strong> — Firebase is not connected yet. Progress and RN review
-            changes save in this browser.
-          </span>
-          <div className="demo-role-switch" role="group" aria-label="Switch preview role">
-            <button
-              type="button"
-              className={`pill-btn ${demoRole === 'student' ? 'active' : ''}`}
-              onClick={() => setDemoRole('student')}
-            >
-              Student view
-            </button>
-            <button
-              type="button"
-              className={`pill-btn ${demoRole === 'reviewer' ? 'active' : ''}`}
-              onClick={() => setDemoRole('reviewer')}
-            >
-              RN Reviewer view
-            </button>
-          </div>
-        </div>
-      )}
-
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="brand">
@@ -67,7 +42,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <nav aria-label="Primary" className="main-nav">
             <NavLink to="/practice">Practice</NavLink>
             <NavLink to="/analytics">Progress</NavLink>
-            {canReview && <NavLink to="/review">RN Review</NavLink>}
+            {!demoMode && canReview && <NavLink to="/review">RN Review</NavLink>}
           </nav>
 
           <div className="header-actions">
@@ -103,9 +78,16 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <div>
-            <strong>POGI Academy</strong> — Original NCLEX-RN® practice questions reviewed by a
-            Registered Nurse.
+          <div className="footer-top">
+            <span>
+              <strong>POGI Academy</strong> — Original NCLEX-RN® practice questions reviewed by a
+              Registered Nurse.
+            </span>
+            {canReview && (
+              <Link to="/review" className="footer-review-link">
+                RN Review Panel
+              </Link>
+            )}
           </div>
           <p className="disclaimer">
             <strong>Disclaimer:</strong> NCLEX® and NCLEX-RN® are registered trademarks of the

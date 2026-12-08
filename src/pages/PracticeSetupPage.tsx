@@ -2,39 +2,40 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CLIENT_NEEDS, ITEM_TYPES } from '../lib/meta';
 import { loadQuestions } from '../lib/store';
-import type { ClientNeed, ItemType, Question } from '../types';
+import type { CaseStudy, ClientNeed, ItemType, Question } from '../types';
 
 export function PracticeSetupPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const [allQuestions, setAllQuestions] = useState<Question[]>([]);
+  const [caseStudies, setCaseStudies] = useState<CaseStudy[]>([]);
   const [loading, setLoading] = useState(true);
   const [mode, setMode] = useState<'practice' | 'exam'>(
     searchParams.get('mode') === 'exam' ? 'exam' : 'practice'
   );
   const [selectedNeeds, setSelectedNeeds] = useState<ClientNeed[]>([]);
   const [selectedTypes, setSelectedTypes] = useState<ItemType[]>([]);
-  const [onlyCaseStudy, setOnlyCaseStudy] = useState(false);
-  const [count, setCount] = useState(10);
+  const [selectedCaseId, setSelectedCaseId] = useState<string>('');
+  const [count, setCount] = useState(15);
 
   useEffect(() => {
-    loadQuestions({ includeAllStatuses: true }).then(({ questions }) => {
-      // If any questions are published in live mode, prefer published; otherwise show all drafts in pilot mode.
+    loadQuestions({ includeAllStatuses: true }).then(({ questions, caseStudies: cs }) => {
       const published = questions.filter((q) => q.status === 'published');
       setAllQuestions(published.length > 0 ? published : questions.filter((q) => q.status !== 'rejected'));
+      setCaseStudies(cs);
       setLoading(false);
     });
   }, []);
 
   const filtered = useMemo(() => {
     return allQuestions.filter((q) => {
-      if (onlyCaseStudy && !q.caseStudyId) return false;
+      if (selectedCaseId) return q.caseStudyId === selectedCaseId;
       if (selectedNeeds.length > 0 && !selectedNeeds.includes(q.clientNeed)) return false;
       if (selectedTypes.length > 0 && !selectedTypes.includes(q.type)) return false;
       return true;
     });
-  }, [allQuestions, selectedNeeds, selectedTypes, onlyCaseStudy]);
+  }, [allQuestions, selectedNeeds, selectedTypes, selectedCaseId]);
 
   const toggleNeed = (id: ClientNeed) =>
     setSelectedNeeds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -46,8 +47,7 @@ export function PracticeSetupPage() {
     e.preventDefault();
     if (filtered.length === 0) return;
 
-    // Keep unfolding case studies together in order if selected, otherwise slice to count.
-    const pool = onlyCaseStudy
+    const pool = selectedCaseId
       ? [...filtered].sort((a, b) => (a.caseStep ?? 0) - (b.caseStep ?? 0))
       : filtered.slice(0, Math.min(count, filtered.length));
 
@@ -108,21 +108,26 @@ export function PracticeSetupPage() {
             </div>
           </fieldset>
 
-          <div className="field-group">
-            <label className="checkbox-inline">
-              <input
-                type="checkbox"
-                checked={onlyCaseStudy}
-                onChange={(e) => setOnlyCaseStudy(e.target.checked)}
-              />
-              <span>
-                <strong>Unfolding Case Study only</strong> (6-question Heart Failure case, all 6
-                NCJMM steps)
-              </span>
-            </label>
-          </div>
+          {caseStudies.length > 0 && (
+            <div className="field">
+              <label htmlFor="case-select">Unfolding Case Study (optional)</label>
+              <select
+                id="case-select"
+                className="cloze-select"
+                value={selectedCaseId}
+                onChange={(e) => setSelectedCaseId(e.target.value)}
+              >
+                <option value="">All questions (custom mix)</option>
+                {caseStudies.map((cs) => (
+                  <option key={cs.id} value={cs.id}>
+                    {cs.id}: {cs.title} (6-step NGN case)
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
-          {!onlyCaseStudy && (
+          {!selectedCaseId && (
             <>
               <fieldset className="field-group">
                 <legend>
@@ -192,16 +197,16 @@ export function PracticeSetupPage() {
 
           <div className="form-actions">
             <button type="submit" className="btn btn-primary btn-lg" disabled={filtered.length === 0}>
-              Start {mode === 'exam' ? 'Exam' : 'Practice'} ({onlyCaseStudy ? filtered.length : Math.min(count, filtered.length)} questions)
+              Start {mode === 'exam' ? 'Exam' : 'Practice'} ({selectedCaseId ? filtered.length : Math.min(count, filtered.length)} questions)
             </button>
-            {(selectedNeeds.length > 0 || selectedTypes.length > 0 || onlyCaseStudy) && (
+            {(selectedNeeds.length > 0 || selectedTypes.length > 0 || selectedCaseId) && (
               <button
                 type="button"
                 className="btn btn-ghost"
                 onClick={() => {
                   setSelectedNeeds([]);
                   setSelectedTypes([]);
-                  setOnlyCaseStudy(false);
+                  setSelectedCaseId('');
                 }}
               >
                 Reset filters
