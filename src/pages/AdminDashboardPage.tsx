@@ -28,13 +28,17 @@ type AdminTab = 'alerts' | 'payments' | 'students' | 'inquiries';
 
 export function AdminDashboardPage() {
   const { profile } = useAuth();
-  const [tab, setTab] = useState<AdminTab>('alerts');
+  const [tab, setTab] = useState<AdminTab>('students');
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [payments, setPayments] = useState<PaymentSubmission[]>([]);
   const [alerts, setAlerts] = useState<SecurityAlert[]>([]);
   const [inquiries, setInquiries] = useState<ServiceInquiry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [toast, setToast] = useState('');
+  const [busyUid, setBusyUid] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const [studentFilter, setStudentFilter] = useState<'all' | 'pending_payment' | 'active' | 'on_hold' | 'blocked'>('all');
+  const [studentQuery, setStudentQuery] = useState('');
+  const [planSelection, setPlanSelection] = useState<Record<string, PlanId>>({});
 
   const reviewerEmail = profile?.email ?? 'admin';
 
@@ -57,14 +61,25 @@ export function AdminDashboardPage() {
     loadAll();
   }, []);
 
-  const notify = (msg: string) => {
-    setToast(msg);
-    window.setTimeout(() => setToast(''), 4000);
+  const notify = (text: string, kind: 'ok' | 'err' = 'ok') => {
+    setToast({ kind, text });
+    window.setTimeout(() => setToast(null), 5000);
   };
 
   const openAlerts = alerts.filter((a) => a.status === 'open').length;
   const pendingPayments = payments.filter((p) => p.status === 'pending').length;
+  const pendingStudents = users.filter((u) => u.accountStatus === 'pending_payment').length;
   const newInquiries = inquiries.filter((i) => i.status === 'new').length;
+
+  const filteredUsers = users.filter((u) => {
+    if (studentFilter !== 'all' && u.accountStatus !== studentFilter) return false;
+    if (studentQuery.trim()) {
+      const q = studentQuery.toLowerCase();
+      const hay = `${u.displayName} ${u.email} ${u.phone ?? ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
 
   const handleAlertAction = async (
     alert: SecurityAlert,
@@ -100,9 +115,16 @@ export function AdminDashboardPage() {
   const handleManualActivate = async (u: UserProfile, planId: PlanId) => {
     const plan = SUBSCRIPTION_PLANS.find((p) => p.id === planId);
     if (!plan) return;
-    await adminActivateSubscription(u.uid, plan.id, plan.durationDays);
-    notify(`Activated ${plan.name} (${plan.durationDays} days) for ${u.displayName}.`);
-    await loadAll();
+    setBusyUid(u.uid);
+    try {
+      await adminActivateSubscription(u.uid, plan.id, plan.durationDays);
+      notify(`Approved & activated ${plan.name} (${plan.durationDays} days) for ${u.displayName}.`);
+      await loadAll();
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'Could not activate student.', 'err');
+    } finally {
+      setBusyUid(null);
+    }
   };
 
   const handleManualWarn = async (u: UserProfile) => {
@@ -111,9 +133,34 @@ export function AdminDashboardPage() {
       'Unusual account activity detected. Please do not share your login details.'
     );
     if (!msg?.trim()) return;
-    await adminSendWarning(u.uid, msg.trim());
-    notify(`Warning sent to ${u.displayName}.`);
-    await loadAll();
+    setBusyUid(u.uid);
+    try {
+      await adminSendWarning(u.uid, msg.trim());
+      notify(`Warning sent to ${u.displayName}.`);
+      await loadAll();
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'Could not send warning.', 'err');
+    } finally {
+      setBusyUid(null);
+    }
+  };
+
+  const handleStatusChange = async (
+    u: UserProfile,
+    nextStatus: UserProfile['accountStatus'],
+    label: string,
+    clearWarning = false
+  ) => {
+    setBusyUid(u.uid);
+    try {
+      await adminSetAccountStatus(u.uid, nextStatus, clearWarning ? '' : undefined);
+      notify(`${u.displayName} ${label}.`);
+      await loadAll();
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'Could not update status.', 'err');
+    } finally {
+      setBusyUid(null);
+    }
   };
 
   return (
@@ -135,16 +182,18 @@ export function AdminDashboardPage() {
 
       <section className="stat-strip">
         <div className="card stat-tile">
-          <span className="muted small">Open IP Trespass Alerts</span>
-          <strong style={{ color: openAlerts > 0 ? 'var(--bad)' : undefined }}>{openAlerts}</strong>
+          <span className="muted small">Pending Student Approvals</span>
+          <strong style={{ color: pendingStudents > 0 ? 'var(--brand)' : undefined }}>
+            {pendingStudents}
+          </strong>
         </div>
         <div className="card stat-tile">
           <span className="muted small">Pending Payments</span>
           <strong>{pendingPayments}</strong>
         </div>
         <div className="card stat-tile">
-          <span className="muted small">Total Users</span>
-          <strong>{users.length}</strong>
+          <span className="muted small">Open IP Trespass Alerts</span>
+          <strong style={{ color: openAlerts > 0 ? 'var(--bad)' : undefined }}>{openAlerts}</strong>
         </div>
         <div className="card stat-tile">
           <span className="muted small">New Service Inquiries</span>
@@ -153,8 +202,8 @@ export function AdminDashboardPage() {
       </section>
 
       {toast && (
-        <div className="alert-good" role="status">
-          {toast}
+        <div className={toast.kind === 'err' ? 'alert-error' : 'alert-good'} role="status">
+          {toast.text}
         </div>
       )}
 
@@ -162,11 +211,12 @@ export function AdminDashboardPage() {
         <button
           type="button"
           role="tab"
-          aria-selected={tab === 'alerts'}
-          className={`pill-btn ${tab === 'alerts' ? 'active' : ''}`}
-          onClick={() => setTab('alerts')}
+          aria-selected={tab === 'students'}
+          className={`pill-btn ${tab === 'students' ? 'active' : ''}`}
+          onClick={() => setTab('students')}
         >
-          IP Trespass Alerts ({openAlerts} open)
+          Students &amp; Subscriptions ({users.length}
+          {pendingStudents > 0 ? ` · ${pendingStudents} pending` : ''})
         </button>
         <button
           type="button"
@@ -180,11 +230,11 @@ export function AdminDashboardPage() {
         <button
           type="button"
           role="tab"
-          aria-selected={tab === 'students'}
-          className={`pill-btn ${tab === 'students' ? 'active' : ''}`}
-          onClick={() => setTab('students')}
+          aria-selected={tab === 'alerts'}
+          className={`pill-btn ${tab === 'alerts' ? 'active' : ''}`}
+          onClick={() => setTab('alerts')}
         >
-          Students & Subscriptions ({users.length})
+          IP Trespass Alerts ({openAlerts} open)
         </button>
         <button
           type="button"
@@ -386,72 +436,145 @@ export function AdminDashboardPage() {
           )}
 
           {tab === 'students' && (
-            <section className="card stack-sm">
-              <h2>Students & Subscriptions</h2>
-              <div className="table-scroll">
-                <table className="clinical-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">User</th>
-                      <th scope="col">Role / Status</th>
-                      <th scope="col">Plan / Days Left</th>
-                      <th scope="col">Region / Trespasses</th>
-                      <th scope="col">Quick Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {users.map((u) => (
-                      <tr key={u.uid}>
-                        <td>
-                          <strong>{u.displayName}</strong>
-                          <div className="muted small">{u.email}</div>
-                          {u.phone && <div className="muted small">{u.phone}</div>}
-                        </td>
-                        <td>
-                          <span className="tag">{u.role}</span>{' '}
-                          <span
-                            className={`badge ${
-                              u.accountStatus === 'active'
-                                ? 'badge-good'
-                                : u.accountStatus === 'blocked'
-                                  ? 'badge-bad'
-                                  : 'badge-warn'
-                            }`}
-                          >
-                            {u.accountStatus}
-                          </span>
-                        </td>
-                        <td>
-                          {u.subscriptionPlanId ? u.subscriptionPlanId.toUpperCase() : 'None'}
-                          <div className="muted small">
-                            {u.subscriptionExpiresAt ? `${daysRemaining(u)}d left` : 'Inactive'}
+            <section className="card stack-md">
+              <div className="section-head">
+                <div>
+                  <h2 style={{ margin: 0 }}>Students &amp; Subscriptions</h2>
+                  <p className="muted small" style={{ margin: '0.2rem 0 0' }}>
+                    Approve any registered student by choosing their subscription duration and
+                    clicking Approve &amp; Activate.
+                  </p>
+                </div>
+                <input
+                  type="search"
+                  className="admin-search"
+                  aria-label="Search students by name, email, or phone"
+                  placeholder="Search name, email, or phone…"
+                  value={studentQuery}
+                  onChange={(e) => setStudentQuery(e.target.value)}
+                />
+              </div>
+
+              <div className="filter-pills" role="group" aria-label="Filter students by status">
+                {(
+                  [
+                    ['all', `All (${users.length})`],
+                    ['pending_payment', `Pending Approval (${pendingStudents})`],
+                    ['active', `Active (${users.filter((u) => u.accountStatus === 'active').length})`],
+                    ['on_hold', `On Hold (${users.filter((u) => u.accountStatus === 'on_hold').length})`],
+                    ['blocked', `Blocked (${users.filter((u) => u.accountStatus === 'blocked').length})`],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`pill-btn ${studentFilter === key ? 'active' : ''}`}
+                    onClick={() => setStudentFilter(key)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              {filteredUsers.length === 0 ? (
+                <p className="muted">No students match the current filter.</p>
+              ) : (
+                <div className="student-card-list">
+                  {filteredUsers.map((u) => {
+                    const selectedPlan = planSelection[u.uid] ?? u.subscriptionPlanId ?? '30d';
+                    const isBusy = busyUid === u.uid;
+                    const rem = daysRemaining(u);
+                    const isPending = u.accountStatus === 'pending_payment';
+                    const isExpired = u.accountStatus === 'active' && rem === 0;
+
+                    return (
+                      <article
+                        key={u.uid}
+                        className={`student-row-card ${isPending ? 'student-row-pending' : ''}`}
+                      >
+                        <div className="student-row-main">
+                          <div className="student-row-head">
+                            <strong>{u.displayName}</strong>
+                            <span className="tag">{u.role}</span>
+                            <span
+                              className={`badge ${
+                                u.accountStatus === 'active' && !isExpired
+                                  ? 'badge-good'
+                                  : u.accountStatus === 'blocked'
+                                    ? 'badge-bad'
+                                    : 'badge-warn'
+                              }`}
+                            >
+                              {isPending
+                                ? 'Pending Approval'
+                                : isExpired
+                                  ? 'Expired'
+                                  : u.accountStatus.replace('_', ' ')}
+                            </span>
                           </div>
-                        </td>
-                        <td>
-                          {u.lastLoginRegionLabel || '—'}
-                          <div className="muted small">
-                            Trespasses: <strong>{u.trespassCount ?? 0}</strong>
+
+                          <div className="student-row-meta">
+                            <span>{u.email}</span>
+                            {u.phone && <span>· {u.phone}</span>}
+                            <span>
+                              · Joined {new Date(u.createdAt).toLocaleDateString()}
+                            </span>
                           </div>
-                        </td>
-                        <td>
+
+                          <div className="student-row-stats">
+                            <span>
+                              <strong>Plan:</strong>{' '}
+                              {u.subscriptionPlanId ? u.subscriptionPlanId.toUpperCase() : 'None'}
+                              {u.subscriptionExpiresAt ? ` (${rem}d left)` : ''}
+                            </span>
+                            <span>
+                              <strong>Region:</strong> {u.lastLoginRegionLabel || 'Not recorded'}
+                            </span>
+                            <span>
+                              <strong>IP Trespasses:</strong> {u.trespassCount ?? 0}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="student-row-controls">
+                          <div className="approve-bar">
+                            <select
+                              aria-label={`Subscription plan for ${u.displayName}`}
+                              className="admin-plan-select"
+                              value={selectedPlan}
+                              disabled={isBusy}
+                              onChange={(e) =>
+                                setPlanSelection((prev) => ({
+                                  ...prev,
+                                  [u.uid]: e.target.value as PlanId,
+                                }))
+                              }
+                            >
+                              {SUBSCRIPTION_PLANS.map((p) => (
+                                <option key={p.id} value={p.id}>
+                                  {p.name} ({p.durationDays}d)
+                                </option>
+                              ))}
+                            </select>
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-pill btn-sm"
+                              disabled={isBusy}
+                              onClick={() => handleManualActivate(u, selectedPlan)}
+                            >
+                              {isBusy
+                                ? 'Saving…'
+                                : isPending
+                                  ? 'Approve & Activate'
+                                  : 'Activate / Renew'}
+                            </button>
+                          </div>
+
                           <div className="action-row">
                             <button
                               type="button"
-                              className="btn btn-primary btn-sm"
-                              onClick={() => handleManualActivate(u, '30d')}
-                            >
-                              +30d
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-secondary btn-sm"
-                              onClick={() => handleManualActivate(u, '60d')}
-                            >
-                              +60d
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-warn btn-sm"
+                              className="btn btn-warn btn-pill btn-sm"
+                              disabled={isBusy}
                               onClick={() => handleManualWarn(u)}
                             >
                               Warn
@@ -459,24 +582,20 @@ export function AdminDashboardPage() {
                             {u.accountStatus !== 'on_hold' ? (
                               <button
                                 type="button"
-                                className="btn btn-ghost btn-sm"
-                                onClick={async () => {
-                                  await adminSetAccountStatus(u.uid, 'on_hold');
-                                  notify(`${u.displayName} put on hold.`);
-                                  await loadAll();
-                                }}
+                                className="btn btn-ghost btn-pill btn-sm"
+                                disabled={isBusy}
+                                onClick={() => handleStatusChange(u, 'on_hold', 'put on hold')}
                               >
                                 Hold
                               </button>
                             ) : (
                               <button
                                 type="button"
-                                className="btn btn-ghost btn-sm"
-                                onClick={async () => {
-                                  await adminSetAccountStatus(u.uid, 'active', '');
-                                  notify(`${u.displayName} reactivated.`);
-                                  await loadAll();
-                                }}
+                                className="btn btn-secondary btn-pill btn-sm"
+                                disabled={isBusy}
+                                onClick={() =>
+                                  handleStatusChange(u, 'active', 'reactivated', true)
+                                }
                               >
                                 Reactivate
                               </button>
@@ -484,35 +603,31 @@ export function AdminDashboardPage() {
                             {u.accountStatus !== 'blocked' ? (
                               <button
                                 type="button"
-                                className="btn btn-danger btn-sm"
-                                onClick={async () => {
-                                  await adminSetAccountStatus(u.uid, 'blocked');
-                                  notify(`${u.displayName} blocked.`);
-                                  await loadAll();
-                                }}
+                                className="btn btn-danger btn-pill btn-sm"
+                                disabled={isBusy}
+                                onClick={() => handleStatusChange(u, 'blocked', 'blocked')}
                               >
                                 Block
                               </button>
                             ) : (
                               <button
                                 type="button"
-                                className="btn btn-secondary btn-sm"
-                                onClick={async () => {
-                                  await adminSetAccountStatus(u.uid, 'active', '');
-                                  notify(`${u.displayName} unblocked.`);
-                                  await loadAll();
-                                }}
+                                className="btn btn-secondary btn-pill btn-sm"
+                                disabled={isBusy}
+                                onClick={() =>
+                                  handleStatusChange(u, 'active', 'unblocked', true)
+                                }
                               >
                                 Unblock
                               </button>
                             )}
                           </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
             </section>
           )}
 

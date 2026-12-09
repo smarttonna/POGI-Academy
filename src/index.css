@@ -3645,3 +3645,100 @@ body,
     justify-content: space-between;
   }
 }
+
+/* ---------- Admin Students & Subscriptions Cards ---------- */
+.admin-search {
+  min-width: 240px;
+  max-width: 340px;
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #ffffff;
+  min-height: 42px;
+}
+
+.student-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.student-row-card {
+  display: grid;
+  grid-template-columns: 1.25fr auto;
+  gap: 1rem 1.25rem;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.student-row-pending {
+  border-left: 4px solid var(--brand);
+}
+
+.student-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.student-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.student-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.student-row-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  margin-top: 0.15rem;
+}
+
+.student-row-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.approve-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.admin-plan-select {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.88rem;
+  min-height: 36px;
+}
+
+@media (max-width: 880px) {
+  .student-row-card {
+    grid-template-columns: 1fr;
+  }
+
+  .student-row-controls {
+    align-items: flex-start;
+  }
+}
