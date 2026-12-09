@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef5e7"/>
+      <stop offset="100%" stop-color="#e6f3f5"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7c86a"/>
+      <stop offset="100%" stop-color="#d98218"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="20" fill="url(#g2)"/>
+  <circle cx="120" cy="90" r="105" fill="#0b4f5c" opacity="0.1"/>
+  <circle cx="540" cy="330" r="120" fill="#f2a541" opacity="0.18"/>
+  <!-- License certificate card -->
+  <rect x="110" y="54" width="330" height="270" rx="18" fill="#ffffff" stroke="#d5dfe3" stroke-width="2"/>
+  <rect x="136" y="84" width="160" height="14" rx="7" fill="#0b4f5c"/>
+  <rect x="136" y="110" width="240" height="10" rx="5" fill="#d5e5e8"/>
+  <rect x="136" y="132" width="190" height="10" rx="5" fill="#d5e5e8"/>
+  <!-- Verified checklist -->
+  <g transform="translate(136 164)">
+    <circle cx="12" cy="12" r="10" fill="#eaf7f0"/>
+    <path d="M8 12 l3 3 l5 -6" stroke="#16794c" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="32" y="16" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#142227">College of Nurses (Canada)</text>
+    <circle cx="12" cy="48" r="10" fill="#eaf7f0"/>
+    <path d="M8 48 l3 3 l5 -6" stroke="#16794c" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="32" y="52" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#142227">US State Board of Nursing</text>
+    <circle cx="12" cy="84" r="10" fill="#eaf7f0"/>
+    <path d="M8 84 l3 3 l5 -6" stroke="#16794c" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="32" y="88" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#142227">CGFNS &amp; VisaScreen®</text>
+  </g>
+  <!-- Gold seal -->
+  <circle cx="480" cy="240" r="64" fill="#0b4f5c"/>
+  <circle cx="480" cy="240" r="50" fill="url(#gold2)"/>
+  <path d="M462 240 l12 12 l24 -26" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

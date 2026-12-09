@@ -73,12 +73,36 @@ export function EnrollPage() {
     <div className="container stack-lg">
       <div className="page-head">
         <span className="eyebrow">Paid Subscriptions Only · No Free Tier</span>
-        <h1>NCLEX-RN Subscription Plans & Payment Details</h1>
+        <h1>NCLEX-RN Subscription Plans &amp; Payment Details</h1>
         <p className="muted">
           Choose the access window that matches your exam date—modeled on global NCLEX prep
           standards. Make your bank transfer using the Nigerian or International account details
           below, then submit your payment reference for fast Admin activation.
         </p>
+      </div>
+
+      <div className="steps-strip" aria-label="How activation works">
+        <div className="step-pill">
+          <span className="step-num">1</span>
+          <div>
+            <strong>Choose a Plan</strong>
+            <small>30, 60, 90, or 180-day window</small>
+          </div>
+        </div>
+        <div className="step-pill">
+          <span className="step-num">2</span>
+          <div>
+            <strong>Bank Transfer</strong>
+            <small>Nigerian (NGN) or International (USD/GBP)</small>
+          </div>
+        </div>
+        <div className="step-pill">
+          <span className="step-num">3</span>
+          <div>
+            <strong>Portal Activated</strong>
+            <small>Submit reference for Admin verification</small>
+          </div>
+        </div>
       </div>
 
       <div className="currency-toggle" role="tablist" aria-label="Student payment region">

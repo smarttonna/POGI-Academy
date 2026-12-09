@@ -18,9 +18,53 @@ export interface TeamMember {
   credentials: string;
   role: string;
   initials: string;
+  photo: string;
   specialty: string;
   bio: string;
 }
+
+export interface PathwayStage {
+  step: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  ctaLabel: string;
+  ctaTo: string;
+}
+
+export const PATHWAY_STAGES: PathwayStage[] = [
+  {
+    step: '01',
+    title: 'Pass NCLEX-RN & IELTS',
+    description:
+      'Master Next Generation NCLEX clinical judgment with unfolding case studies and Band 7.0+ IELTS coaching built for nurses.',
+    image: '/images/pathway-exam.svg',
+    imageAlt: 'Nursing study desk with laptop, IELTS notes, and stethoscope',
+    ctaLabel: 'View NCLEX Plans',
+    ctaTo: '/enroll',
+  },
+  {
+    step: '02',
+    title: 'Complete Global Board Registration',
+    description:
+      'Error-free filings for College of Nurses of Ontario (CNO/NNAS), US State Boards of Nursing, and CGFNS VisaScreen.',
+    image: '/images/pathway-licensure.svg',
+    imageAlt: 'Stethoscope beside passport and nursing licensure documents',
+    ctaLabel: 'Explore Registrations',
+    ctaTo: '/services',
+  },
+  {
+    step: '03',
+    title: 'Visas, Flights & Relocation',
+    description:
+      'Seamless South Africa & international visa applications, exam-center travel bookings, flexible flights, and immigration pathways.',
+    image: '/images/pathway-travel.svg',
+    imageAlt: 'Sunlit airport departure lounge overlooking an airplane at golden hour',
+    ctaLabel: 'Book Consultation',
+    ctaTo: '/services#service-inquiry',
+  },
+];
 
 export interface SubscriptionPlan {
   id: '30d' | '60d' | '90d' | '180d';
@@ -157,6 +201,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     credentials: 'RN, BSN, MSN',
     role: 'Founder & Lead NCLEX-RN Educator',
     initials: 'CO',
+    photo: '/images/team-1.jpg',
     specialty: 'Clinical Judgment & Medical-Surgical Nursing',
     bio: 'A licensed Registered Nurse with over 10 years of acute-care bedside and nursing education experience. She founded POGI Academy to bridge the gap for internationally educated nurses preparing for the Next Generation NCLEX-RN and global licensure.',
   },
@@ -166,6 +211,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     credentials: 'RN, PhD (Nursing)',
     role: 'Director of Curriculum & Pharmacology',
     initials: 'TA',
+    photo: '/images/team-2.svg',
     specialty: 'Pharmacology & Critical Care',
     bio: 'Specializes in clinical pharmacology, test-taking strategy, and NGN unfolding case studies. He oversees question quality assurance and aligns POGI Academy’s question bank with the latest NCSBN test plan.',
   },
@@ -175,6 +221,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     credentials: 'BA, CELTA',
     role: 'Head of IELTS & English Coaching',
     initials: 'AB',
+    photo: '/images/team-3.jpg',
     specialty: 'Academic IELTS for Healthcare Professionals',
     bio: 'Certified English language instructor with 8+ years coaching nurses and doctors to achieve Band 7.0–8.5 scores on their first attempt through structured writing clinics and mock speaking interviews.',
   },
@@ -184,6 +231,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     credentials: 'MSc, Global Mobility Advisor',
     role: 'Licensing, Visa & Travel Operations Lead',
     initials: 'DM',
+    photo: '/images/team-4.jpg',
     specialty: 'CNO, US BON, CGFNS & Travel Logistics',
     bio: 'Guides nurses through CGFNS, NNAS/CNO, and US State Board filings, and coordinates South Africa exam visas, flight bookings, and relocation travel pathways.',
   },

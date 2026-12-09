@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#083d47"/>
+      <stop offset="100%" stop-color="#147384"/>
+    </linearGradient>
+    <linearGradient id="gold3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7c86a"/>
+      <stop offset="100%" stop-color="#d98218"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="20" fill="url(#g3)"/>
+  <!-- Stylized globe -->
+  <circle cx="240" cy="210" r="135" stroke="#6ccad8" stroke-width="2" opacity="0.35" fill="#0b4f5c"/>
+  <ellipse cx="240" cy="210" rx="70" ry="135" stroke="#6ccad8" stroke-width="1.5" opacity="0.35" fill="none"/>
+  <path d="M105 210 H375 M122 150 H358 M122 270 H358" stroke="#6ccad8" stroke-width="1.5" opacity="0.35"/>
+  <!-- Golden flight arcs -->
+  <path d="M175 265 Q 255 110 390 120" stroke="url(#gold3)" stroke-width="3.5" stroke-dasharray="7 6" fill="none"/>
+  <path d="M175 265 Q 260 295 340 285" stroke="#4cd295" stroke-width="2.5" stroke-dasharray="5 5" fill="none"/>
+  <circle cx="175" cy="265" r="7" fill="#f7c86a"/>
+  <circle cx="340" cy="285" r="6" fill="#4cd295"/>
+  <!-- Airplane icon -->
+  <g transform="translate(382 104) rotate(12)">
+    <path d="M22 14 L2 4 L6 14 L2 24 Z" fill="#f7c86a"/>
+  </g>
+  <!-- Boarding pass / Visa card -->
+  <rect x="374" y="168" width="212" height="164" rx="18" fill="#ffffff"/>
+  <rect x="374" y="168" width="212" height="42" rx="18" fill="#f2a541"/>
+  <rect x="374" y="192" width="212" height="18" fill="#f2a541"/>
+  <text x="396" y="195" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="800" fill="#ffffff">VISA &amp; FLIGHT READY</text>
+  <text x="396" y="236" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="20" font-weight="800" fill="#0b4f5c">LOS → JNB / YYZ</text>
+  <text x="396" y="262" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#52646b">South Africa · Canada · US</text>
+  <rect x="396" y="282" width="166" height="30" rx="8" fill="#eaf7f0"/>
+  <text x="479" y="302" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#16794c">Approved Pathway ✓</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <radialGradient id="t4bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#e8eff2"/>
+      <stop offset="100%" stop-color="#c6d7de"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="320" fill="url(#t4bg)"/>
+  <!-- Dark teal blazer & white shirt + gold tie -->
+  <path d="M54 320 C62 246 106 226 160 226 C214 226 258 246 266 320 Z" fill="#083d47"/>
+  <path d="M134 226 L160 296 L186 226 Z" fill="#ffffff"/>
+  <path d="M155 244 L165 244 L168 296 L160 306 L152 296 Z" fill="#d98218"/>
+  <!-- Neck & Head -->
+  <rect x="142" y="186" width="36" height="46" rx="14" fill="#6f3f24"/>
+  <circle cx="160" cy="136" r="54" fill="#824c2c"/>
+  <!-- Hair -->
+  <path d="M106 128 C106 80 130 68 160 68 C190 68 214 80 214 128 C202 104 184 96 160 96 C136 96 118 104 106 128 Z" fill="#1a1716"/>
+  <circle cx="141" cy="136" r="4.2" fill="#1a1716"/>
+  <circle cx="179" cy="136" r="4.2" fill="#1a1716"/>
+  <path d="M144 160 Q160 172 176 160" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+</svg>

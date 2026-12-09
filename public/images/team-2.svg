@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <radialGradient id="t2bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#f6efe4"/>
+      <stop offset="100%" stop-color="#dfd2be"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="320" fill="url(#t2bg)"/>
+  <!-- White lab coat & navy shirt -->
+  <path d="M54 320 C62 246 106 226 160 226 C214 226 258 246 266 320 Z" fill="#ffffff"/>
+  <path d="M132 226 L160 302 L188 226 Z" fill="#0b4f5c"/>
+  <path d="M126 228 L148 286 L132 292 L114 244 Z" fill="#e6eef0"/>
+  <path d="M194 228 L172 286 L188 292 L206 244 Z" fill="#e6eef0"/>
+  <!-- Neck & Head -->
+  <rect x="142" y="186" width="36" height="46" rx="14" fill="#6b3b20"/>
+  <circle cx="160" cy="136" r="54" fill="#7a4526"/>
+  <!-- Short cropped hair -->
+  <path d="M108 124 C108 82 132 72 160 72 C188 72 212 82 212 124 C202 104 184 96 160 96 C136 96 118 104 108 124 Z" fill="#1a1716"/>
+  <!-- Glasses -->
+  <rect x="122" y="124" width="32" height="22" rx="7" stroke="#1a272b" stroke-width="3.5" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="166" y="124" width="32" height="22" rx="7" stroke="#1a272b" stroke-width="3.5" fill="#ffffff" fill-opacity="0.2"/>
+  <line x1="154" y1="134" x2="166" y2="134" stroke="#1a272b" stroke-width="3.5"/>
+  <circle cx="138" cy="135" r="3.8" fill="#1a1716"/>
+  <circle cx="182" cy="135" r="3.8" fill="#1a1716"/>
+  <path d="M145 162 Q160 173 175 162" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+</svg>

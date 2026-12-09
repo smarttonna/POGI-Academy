@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <radialGradient id="t3bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#e3f1f3"/>
+      <stop offset="100%" stop-color="#c3dde2"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="320" fill="url(#t3bg)"/>
+  <!-- Cream blazer & teal blouse -->
+  <path d="M58 320 C66 248 108 228 160 228 C212 228 254 248 262 320 Z" fill="#f7efe2"/>
+  <path d="M136 228 L160 284 L184 228 Z" fill="#0b4f5c"/>
+  <!-- Neck & Head -->
+  <rect x="143" y="186" width="34" height="44" rx="14" fill="#9a603a"/>
+  <circle cx="160" cy="136" r="54" fill="#aa6c43"/>
+  <!-- Flowing headscarf / hair drape -->
+  <path d="M98 150 C98 84 126 68 160 68 C194 68 222 84 222 150 C222 192 204 228 204 228 L184 228 C194 198 202 168 202 140 C196 108 180 96 160 96 C140 96 124 108 118 140 C118 168 126 198 136 228 L116 228 C116 228 98 192 98 150 Z" fill="#0b4f5c"/>
+  <!-- Gold earrings -->
+  <circle cx="107" cy="156" r="5" fill="#f2a541"/>
+  <circle cx="213" cy="156" r="5" fill="#f2a541"/>
+  <circle cx="141" cy="136" r="4.2" fill="#1d1715"/>
+  <circle cx="179" cy="136" r="4.2" fill="#1d1715"/>
+  <path d="M145 160 Q160 172 175 160" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+</svg>

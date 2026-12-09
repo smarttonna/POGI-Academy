@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#073b45"/>
+      <stop offset="55%" stop-color="#0b5563"/>
+      <stop offset="100%" stop-color="#137180"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7c86a"/>
+      <stop offset="100%" stop-color="#d98218"/>
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#eef6f7" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#042228" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="560" rx="28" fill="url(#bg)"/>
+  <!-- Soft ambient light orbs -->
+  <circle cx="690" cy="95" r="170" fill="#f5b841" opacity="0.14"/>
+  <circle cx="110" cy="480" r="190" fill="#46c2d4" opacity="0.16"/>
+  <!-- Subtle grid dots -->
+  <g fill="#ffffff" opacity="0.12">
+    <circle cx="60" cy="60" r="2.5"/><circle cx="90" cy="60" r="2.5"/><circle cx="120" cy="60" r="2.5"/>
+    <circle cx="60" cy="90" r="2.5"/><circle cx="90" cy="90" r="2.5"/><circle cx="120" cy="90" r="2.5"/>
+    <circle cx="680" cy="460" r="2.5"/><circle cx="710" cy="460" r="2.5"/><circle cx="740" cy="460" r="2.5"/>
+    <circle cx="680" cy="490" r="2.5"/><circle cx="710" cy="490" r="2.5"/><circle cx="740" cy="490" r="2.5"/>
+  </g>
+
+  <!-- Flight / global pathway arc -->
+  <path d="M55 430 Q 320 90 745 140" stroke="#f5b841" stroke-width="2" stroke-dasharray="6 6" opacity="0.45"/>
+  <circle cx="745" cy="140" r="5" fill="#f5b841"/>
+
+  <!-- Main Clinical Dashboard Card -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="92" width="470" height="350" rx="20" fill="url(#cardGlass)"/>
+    <!-- Window bar -->
+    <rect x="64" y="92" width="470" height="44" rx="20" fill="#083d47"/>
+    <rect x="64" y="116" width="470" height="20" fill="#083d47"/>
+    <circle cx="92" cy="114" r="5.5" fill="#f97066"/>
+    <circle cx="110" cy="114" r="5.5" fill="#f5b841"/>
+    <circle cx="128" cy="114" r="5.5" fill="#4cd295"/>
+    <text x="150" y="119" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff" opacity="0.92">POGI Academy · NGN Clinical Judgment Portal</text>
+
+    <!-- ECG / Vitals bar -->
+    <rect x="88" y="154" width="422" height="68" rx="12" fill="#0b4f5c"/>
+    <path d="M104 188 L152 188 L164 176 L176 202 L190 164 L204 208 L216 188 L266 188 L278 178 L290 198 L302 166 L316 206 L328 188 L390 188"
+          stroke="#4cd295" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="415" y="182" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#9ee5ec" font-weight="600">SP02 · HR</text>
+    <text x="415" y="204" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="18" fill="#ffffff" font-weight="800">98% · 74</text>
+
+    <!-- NGN Case Study Progress -->
+    <text x="88" y="250" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0b4f5c">Unfolding Case Study · 6 NCJMM Steps</text>
+    <rect x="88" y="264" width="422" height="10" rx="5" fill="#d8e7ea"/>
+    <rect x="88" y="264" width="335" height="10" rx="5" fill="url(#gold)"/>
+
+    <!-- Option cards preview -->
+    <rect x="88" y="290" width="204" height="58" rx="12" fill="#eaf7f0" stroke="#16794c" stroke-width="1.5"/>
+    <circle cx="110" cy="319" r="10" fill="#16794c"/>
+    <path d="M106 319 l3 3 l5 -6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="128" y="314" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#142227">Recognize Cues</text>
+    <text x="128" y="331" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#16794c" font-weight="600">RN Rationale Verified</text>
+
+    <rect x="306" y="290" width="204" height="58" rx="12" fill="#ffffff" stroke="#cfe0e4" stroke-width="1.5"/>
+    <circle cx="328" cy="319" r="10" fill="#0b4f5c"/>
+    <text x="324" y="323" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#fff">+</text>
+    <text x="346" y="314" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#142227">Bow-Tie &amp; Matrix</text>
+    <text x="346" y="331" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#52646b">Partial Credit Scoring</text>
+
+    <!-- Bottom tags -->
+    <rect x="88" y="366" width="112" height="32" rx="16" fill="#e6f3f5"/>
+    <text x="144" y="387" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0b4f5c">NCLEX-RN</text>
+    <rect x="210" y="366" width="96" height="32" rx="16" fill="#fef5e7"/>
+    <text x="258" y="387" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#9a5b00">IELTS 7.5+</text>
+    <rect x="316" y="366" width="194" height="32" rx="16" fill="#e6f3f5"/>
+    <text x="413" y="387" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0b4f5c">CNO · US BON · CGFNS</text>
+  </g>
+
+  <!-- Floating Readiness Ring Card (Top Right) -->
+  <g filter="url(#shadow)">
+    <rect x="556" y="128" width="188" height="176" rx="20" fill="#ffffff"/>
+    <text x="650" y="158" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#52646b">EXAM READINESS</text>
+    <circle cx="650" cy="222" r="44" stroke="#e6f3f5" stroke-width="10" fill="none"/>
+    <circle cx="650" cy="222" r="44" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="242 276" transform="rotate(-90 650 222)" fill="none"/>
+    <text x="650" y="229" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="24" font-weight="800" fill="#0b4f5c">92%</text>
+    <text x="650" y="286" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#16794c">Very High Pass Chance</text>
+  </g>
+
+  <!-- Floating Global Pathways Card (Bottom Right) -->
+  <g filter="url(#shadow)">
+    <rect x="500" y="340" width="248" height="132" rx="18" fill="#083d47" stroke="#2d7b89" stroke-width="1.5"/>
+    <text x="524" y="370" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="700" fill="#f7c86a">GLOBAL LICENSURE &amp; TRAVEL</text>
+    <text x="524" y="396" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#ffffff">• Canada (CNO) &amp; US BON</text>
+    <text x="524" y="420" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#ffffff">• CGFNS &amp; South Africa Visas</text>
+    <text x="524" y="444" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#9ee5ec">• Flights, Hotels &amp; Pathways</text>
+  </g>
+</svg>

@@ -9,7 +9,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('pogi_theme');
     if (saved === 'dark' || saved === 'light') return saved;
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'light';
   });
 
   useEffect(() => {
@@ -48,9 +48,12 @@ export function Layout({ children }: { children: ReactNode }) {
           </Link>
 
           <nav aria-label="Primary" className="main-nav">
+            <NavLink to="/" end>
+              Home
+            </NavLink>
             <NavLink to="/services">Services</NavLink>
             <NavLink to="/team">Team</NavLink>
-            <NavLink to="/enroll">Plans & Pay</NavLink>
+            <NavLink to="/enroll">Plans &amp; Pay</NavLink>
             {hasActiveAccess ? (
               <>
                 <NavLink to="/practice">NCLEX Portal</NavLink>
@@ -66,7 +69,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="header-actions">
             <button
               type="button"
-              className="btn btn-ghost btn-sm"
+              className="btn btn-ghost btn-pill btn-sm"
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
               onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
             >
@@ -78,13 +81,13 @@ export function Layout({ children }: { children: ReactNode }) {
                 <Link to="/account" className="user-name">
                   {profile?.displayName || user.email}
                 </Link>
-                <button type="button" className="btn btn-ghost btn-sm" onClick={handleSignOut}>
+                <button type="button" className="btn btn-ghost btn-pill btn-sm" onClick={handleSignOut}>
                   Sign out
                 </button>
               </div>
             ) : (
-              <Link to="/auth" className="btn btn-primary btn-sm">
-                Sign in
+              <Link to="/auth" className="btn btn-primary btn-pill btn-sm">
+                Log in
               </Link>
             )}
           </div>
@@ -95,25 +98,54 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <div className="footer-top">
-            <span>
-              <strong>{SITE_CONTACT.brandName}</strong> — {SITE_CONTACT.tagline} ·{' '}
-              {SITE_CONTACT.email} · {SITE_CONTACT.whatsappDisplay}
-            </span>
-            <div className="footer-links">
-              <Link to="/services">Services</Link>
-              <Link to="/team">Team</Link>
-              <Link to="/enroll">Plans & Payment</Link>
-              <Link to="/auth">Login</Link>
-            </div>
+      <footer className="site-footer fd-navy-footer">
+        <div className="container fd-footer-grid">
+          <div className="stack-sm">
+            <div className="fd-footer-brand">POGI Academy</div>
+            <p className="fd-footer-desc">
+              Your trusted partner for Next Generation NCLEX-RN prep, IELTS coaching, international
+              nursing board registrations, visas, and travel bookings.
+            </p>
           </div>
+
+          <div>
+            <h3>Explore</h3>
+            <ul className="fd-footer-list">
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/services">Services</Link></li>
+              <li><Link to="/team">Our Team</Link></li>
+              <li><Link to="/enroll">Subscription Plans</Link></li>
+              <li><Link to="/auth">Student / Admin Login</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Key Services</h3>
+            <ul className="fd-footer-list">
+              <li><Link to="/services">IELTS Coaching</Link></li>
+              <li><Link to="/services">College of Nurses (Canada)</Link></li>
+              <li><Link to="/services">US Board of Nurses &amp; CGFNS</Link></li>
+              <li><Link to="/services">South Africa &amp; Global Visas</Link></li>
+              <li><Link to="/services">Travel &amp; Flight Bookings</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Contact Us</h3>
+            <ul className="fd-footer-list">
+              <li>{SITE_CONTACT.whatsappDisplay}</li>
+              <li>{SITE_CONTACT.email}</li>
+              <li>{SITE_CONTACT.officeLocation}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="container fd-footer-bottom">
           <p className="disclaimer">
-            <strong>Disclaimer:</strong> NCLEX® and NCLEX-RN® are registered trademarks of the
-            National Council of State Boards of Nursing, Inc. (NCSBN). POGI Academy is not
-            affiliated with, endorsed by, or sponsored by NCSBN. All practice questions are original
-            educational study materials and do not constitute clinical or legal immigration advice.
+            © {new Date().getFullYear()} {SITE_CONTACT.brandName}. NCLEX® and NCLEX-RN® are
+            registered trademarks of NCSBN. POGI Academy is not affiliated with or endorsed by
+            NCSBN. All practice questions are original educational materials and not clinical or
+            legal immigration advice.
           </p>
         </div>
       </footer>
