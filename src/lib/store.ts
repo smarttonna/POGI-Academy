@@ -478,6 +478,22 @@ export async function adminSetAccountStatus(
   await updateDoc(doc(db, 'users', uid), patch);
 }
 
+export async function adminSetUserRole(
+  uid: string,
+  role: UserProfile['role']
+): Promise<void> {
+  if (!firebaseEnabled || !db) return;
+  const now = new Date().toISOString();
+  const patch: Record<string, unknown> = {
+    role,
+    updatedAt: now,
+  };
+  if (role === 'admin' || role === 'reviewer') {
+    patch.accountStatus = 'active';
+  }
+  await updateDoc(doc(db, 'users', uid), patch);
+}
+
 export async function adminSendWarning(uid: string, message: string): Promise<void> {
   if (!firebaseEnabled || !db) return;
   const now = new Date().toISOString();

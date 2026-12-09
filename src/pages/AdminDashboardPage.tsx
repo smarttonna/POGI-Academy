@@ -13,6 +13,7 @@ import {
   adminResolveSecurityAlert,
   adminSendWarning,
   adminSetAccountStatus,
+  adminSetUserRole,
   adminUpdateInquiryStatus,
   daysRemaining,
 } from '../lib/store';
@@ -22,39 +23,43 @@ import type {
   SecurityAlert,
   ServiceInquiry,
   UserProfile,
+  UserRole,
 } from '../types';
 
-type AdminTab = 'alerts' | 'payments' | 'students' | 'inquiries';
+type AdminSection = 'pending' | 'users' | 'payments' | 'alerts' | 'inquiries';
 
 export function AdminDashboardPage() {
-  const { profile } = useAuth();
-  const [tab, setTab] = useState<AdminTab>('students');
+  const { user, profile } = useAuth();
+  const [section, setSection] = useState<AdminSection>('pending');
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [payments, setPayments] = useState<PaymentSubmission[]>([]);
   const [alerts, setAlerts] = useState<SecurityAlert[]>([]);
   const [inquiries, setInquiries] = useState<ServiceInquiry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [busyUid, setBusyUid] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
-  const [studentFilter, setStudentFilter] = useState<'all' | 'pending_payment' | 'active' | 'on_hold' | 'blocked'>('all');
-  const [studentQuery, setStudentQuery] = useState('');
-  const [planSelection, setPlanSelection] = useState<Record<string, PlanId>>({});
+  const [queryText, setQueryText] = useState('');
+  const [roleFilter, setRoleFilter] = useState<'all' | UserRole>('all');
+  const [planPick, setPlanPick] = useState<Record<string, PlanId>>({});
 
   const reviewerEmail = profile?.email ?? 'admin';
 
   const loadAll = async () => {
     setLoading(true);
-    const [u, p, a, i] = await Promise.all([
-      adminLoadAllUsers(),
-      adminLoadPayments(),
-      adminLoadSecurityAlerts(),
-      adminLoadInquiries(),
-    ]);
-    setUsers(u);
-    setPayments(p);
-    setAlerts(a);
-    setInquiries(i);
-    setLoading(false);
+    try {
+      const [u, p, a, i] = await Promise.all([
+        adminLoadAllUsers(),
+        adminLoadPayments(),
+        adminLoadSecurityAlerts(),
+        adminLoadInquiries(),
+      ]);
+      setUsers(u);
+      setPayments(p);
+      setAlerts(a);
+      setInquiries(i);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -63,143 +68,267 @@ export function AdminDashboardPage() {
 
   const notify = (text: string, kind: 'ok' | 'err' = 'ok') => {
     setToast({ kind, text });
-    window.setTimeout(() => setToast(null), 5000);
+    window.setTimeout(() => setToast(null), 4500);
   };
 
+  const pendingUsers = users.filter((u) => u.accountStatus === 'pending_payment');
   const openAlerts = alerts.filter((a) => a.status === 'open').length;
   const pendingPayments = payments.filter((p) => p.status === 'pending').length;
-  const pendingStudents = users.filter((u) => u.accountStatus === 'pending_payment').length;
   const newInquiries = inquiries.filter((i) => i.status === 'new').length;
 
-  const filteredUsers = users.filter((u) => {
-    if (studentFilter !== 'all' && u.accountStatus !== studentFilter) return false;
-    if (studentQuery.trim()) {
-      const q = studentQuery.toLowerCase();
-      const hay = `${u.displayName} ${u.email} ${u.phone ?? ''}`.toLowerCase();
-      if (!hay.includes(q)) return false;
+  const visibleUsers = (section === 'pending' ? pendingUsers : users).filter((u) => {
+    if (section === 'users' && roleFilter !== 'all' && u.role !== roleFilter) return false;
+    if (queryText.trim()) {
+      const q = queryText.toLowerCase();
+      if (!`${u.displayName} ${u.email} ${u.phone ?? ''}`.toLowerCase().includes(q)) return false;
     }
     return true;
   });
 
-  const handleAlertAction = async (
-    alert: SecurityAlert,
-    action: 'warn' | 'hold' | 'block' | 'dismiss'
-  ) => {
-    if (action === 'warn') {
-      const msg =
-        window.prompt(
-          'Warning message to send to the student:',
-          `Unusual login detected from ${alert.newRegionLabel} (IP: ${alert.newIp}). Sharing accounts is prohibited. Repeated cross-region logins will result in account suspension.`
-        ) ?? '';
-      if (!msg.trim()) return;
-      await adminSendWarning(alert.uid, msg.trim());
-      await adminResolveSecurityAlert(alert.id, 'warned', reviewerEmail, msg.trim());
-      notify(`Warning sent to ${alert.studentName}.`);
-    } else if (action === 'hold') {
-      const reason = `Account placed ON HOLD due to cross-region login from ${alert.newRegionLabel} (previous: ${alert.previousRegionLabel}). Contact POGI Academy Admin.`;
-      await adminSetAccountStatus(alert.uid, 'on_hold', reason);
-      await adminResolveSecurityAlert(alert.id, 'held', reviewerEmail, reason);
-      notify(`${alert.studentName}'s account is now ON HOLD.`);
-    } else if (action === 'block') {
-      const reason = `Account BLOCKED due to IP/region trespass from ${alert.newRegionLabel}.`;
-      await adminSetAccountStatus(alert.uid, 'blocked', reason);
-      await adminResolveSecurityAlert(alert.id, 'blocked', reviewerEmail, reason);
-      notify(`${alert.studentName}'s account has been BLOCKED.`);
-    } else {
-      await adminResolveSecurityAlert(alert.id, 'dismissed', reviewerEmail, 'Verified legitimate');
-      notify('Alert dismissed.');
+  const run = async (id: string, fn: () => Promise<void>, successMsg: string) => {
+    setBusyId(id);
+    try {
+      await fn();
+      notify(successMsg);
+      await loadAll();
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'Action failed.', 'err');
+    } finally {
+      setBusyId(null);
     }
-    await loadAll();
   };
 
-  const handleManualActivate = async (u: UserProfile, planId: PlanId) => {
+  const handleActivate = (u: UserProfile, planId: PlanId) => {
     const plan = SUBSCRIPTION_PLANS.find((p) => p.id === planId);
     if (!plan) return;
-    setBusyUid(u.uid);
-    try {
-      await adminActivateSubscription(u.uid, plan.id, plan.durationDays);
-      notify(`Approved & activated ${plan.name} (${plan.durationDays} days) for ${u.displayName}.`);
-      await loadAll();
-    } catch (err) {
-      notify(err instanceof Error ? err.message : 'Could not activate student.', 'err');
-    } finally {
-      setBusyUid(null);
-    }
+    run(
+      u.uid,
+      () => adminActivateSubscription(u.uid, plan.id, plan.durationDays),
+      `${u.displayName} activated (${plan.name}).`
+    );
   };
 
-  const handleManualWarn = async (u: UserProfile) => {
+  const handleRoleChange = (u: UserProfile, nextRole: UserRole) => {
+    if (u.uid === user?.uid && nextRole !== 'admin') {
+      notify('You cannot remove your own Admin role.', 'err');
+      return;
+    }
+    if (nextRole === 'admin' && !window.confirm(`Make ${u.displayName} (${u.email}) an Admin?`)) {
+      return;
+    }
+    run(u.uid, () => adminSetUserRole(u.uid, nextRole), `${u.displayName} is now ${nextRole}.`);
+  };
+
+  const handleWarn = (u: UserProfile) => {
     const msg = window.prompt(
-      `Send warning to ${u.displayName}:`,
-      'Unusual account activity detected. Please do not share your login details.'
+      `Warning for ${u.displayName}:`,
+      'Unusual login activity detected. Do not share your account.'
     );
     if (!msg?.trim()) return;
-    setBusyUid(u.uid);
-    try {
-      await adminSendWarning(u.uid, msg.trim());
-      notify(`Warning sent to ${u.displayName}.`);
-      await loadAll();
-    } catch (err) {
-      notify(err instanceof Error ? err.message : 'Could not send warning.', 'err');
-    } finally {
-      setBusyUid(null);
+    run(u.uid, () => adminSendWarning(u.uid, msg.trim()), `Warning sent to ${u.displayName}.`);
+  };
+
+  const handleAlertAction = (a: SecurityAlert, action: 'warn' | 'hold' | 'block' | 'dismiss') => {
+    if (action === 'warn') {
+      const msg = window.prompt(
+        'Warning message:',
+        `Login detected from ${a.newRegionLabel} (${a.newIp}). Sharing accounts is prohibited.`
+      );
+      if (!msg?.trim()) return;
+      run(
+        a.id,
+        async () => {
+          await adminSendWarning(a.uid, msg.trim());
+          await adminResolveSecurityAlert(a.id, 'warned', reviewerEmail, msg.trim());
+        },
+        `Warned ${a.studentName}.`
+      );
+    } else if (action === 'hold') {
+      run(
+        a.id,
+        async () => {
+          await adminSetAccountStatus(a.uid, 'on_hold', `On hold: login from ${a.newRegionLabel}.`);
+          await adminResolveSecurityAlert(a.id, 'held', reviewerEmail, 'On hold');
+        },
+        `${a.studentName} put on hold.`
+      );
+    } else if (action === 'block') {
+      run(
+        a.id,
+        async () => {
+          await adminSetAccountStatus(a.uid, 'blocked', `Blocked: login from ${a.newRegionLabel}.`);
+          await adminResolveSecurityAlert(a.id, 'blocked', reviewerEmail, 'Blocked');
+        },
+        `${a.studentName} blocked.`
+      );
+    } else {
+      run(
+        a.id,
+        () => adminResolveSecurityAlert(a.id, 'dismissed', reviewerEmail, 'Dismissed'),
+        'Alert dismissed.'
+      );
     }
   };
 
-  const handleStatusChange = async (
-    u: UserProfile,
-    nextStatus: UserProfile['accountStatus'],
-    label: string,
-    clearWarning = false
-  ) => {
-    setBusyUid(u.uid);
-    try {
-      await adminSetAccountStatus(u.uid, nextStatus, clearWarning ? '' : undefined);
-      notify(`${u.displayName} ${label}.`);
-      await loadAll();
-    } catch (err) {
-      notify(err instanceof Error ? err.message : 'Could not update status.', 'err');
-    } finally {
-      setBusyUid(null);
-    }
+  const renderUserRow = (u: UserProfile) => {
+    const selectedPlan = planPick[u.uid] ?? u.subscriptionPlanId ?? '30d';
+    const isBusy = busyId === u.uid;
+    const rem = daysRemaining(u);
+    const isPending = u.accountStatus === 'pending_payment';
+    const isExpired = u.accountStatus === 'active' && u.role === 'student' && rem === 0;
+
+    return (
+      <article key={u.uid} className={`student-row-card ${isPending ? 'student-row-pending' : ''}`}>
+        <div className="student-row-main">
+          <div className="student-row-head">
+            <strong>{u.displayName}</strong>
+            <span className={`badge ${u.role === 'admin' ? 'badge-good' : 'badge-neutral'}`}>
+              {u.role}
+            </span>
+            <span
+              className={`badge ${
+                u.accountStatus === 'active' && !isExpired
+                  ? 'badge-good'
+                  : u.accountStatus === 'blocked'
+                    ? 'badge-bad'
+                    : 'badge-warn'
+              }`}
+            >
+              {isPending ? 'Pending' : isExpired ? 'Expired' : u.accountStatus.replace('_', ' ')}
+            </span>
+          </div>
+
+          <div className="student-row-meta">
+            <span>{u.email}</span>
+            {u.phone && <span>· {u.phone}</span>}
+          </div>
+
+          <div className="student-row-stats">
+            <span>
+              <strong>Plan:</strong>{' '}
+              {u.subscriptionPlanId ? `${u.subscriptionPlanId.toUpperCase()} (${rem}d)` : 'None'}
+            </span>
+            <span>
+              <strong>Region:</strong> {u.lastLoginRegionLabel || '—'}
+            </span>
+            {(u.trespassCount ?? 0) > 0 && (
+              <span style={{ color: 'var(--bad)' }}>
+                <strong>Alerts:</strong> {u.trespassCount}
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div className="student-row-controls">
+          <div className="approve-bar">
+            <select
+              aria-label={`Plan for ${u.displayName}`}
+              className="admin-plan-select"
+              value={selectedPlan}
+              disabled={isBusy}
+              onChange={(e) => setPlanPick((prev) => ({ ...prev, [u.uid]: e.target.value as PlanId }))}
+            >
+              {SUBSCRIPTION_PLANS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.durationDays}d
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              className="btn btn-primary btn-pill btn-sm"
+              disabled={isBusy}
+              onClick={() => handleActivate(u, selectedPlan)}
+            >
+              {isBusy ? '…' : isPending ? 'Approve' : 'Activate'}
+            </button>
+          </div>
+
+          <div className="action-row">
+            <select
+              aria-label={`Role for ${u.displayName}`}
+              className="admin-plan-select"
+              value={u.role}
+              disabled={isBusy || u.uid === user?.uid}
+              onChange={(e) => handleRoleChange(u, e.target.value as UserRole)}
+            >
+              <option value="student">Student</option>
+              <option value="reviewer">Reviewer</option>
+              <option value="admin">Admin</option>
+            </select>
+
+            <button
+              type="button"
+              className="btn btn-warn btn-pill btn-sm"
+              disabled={isBusy}
+              onClick={() => handleWarn(u)}
+            >
+              Warn
+            </button>
+
+            {u.accountStatus !== 'on_hold' ? (
+              <button
+                type="button"
+                className="btn btn-ghost btn-pill btn-sm"
+                disabled={isBusy}
+                onClick={() =>
+                  run(u.uid, () => adminSetAccountStatus(u.uid, 'on_hold'), `${u.displayName} on hold.`)
+                }
+              >
+                Hold
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-secondary btn-pill btn-sm"
+                disabled={isBusy}
+                onClick={() =>
+                  run(u.uid, () => adminSetAccountStatus(u.uid, 'active', ''), `${u.displayName} active.`)
+                }
+              >
+                Resume
+              </button>
+            )}
+
+            {u.accountStatus !== 'blocked' ? (
+              <button
+                type="button"
+                className="btn btn-danger btn-pill btn-sm"
+                disabled={isBusy || u.uid === user?.uid}
+                onClick={() =>
+                  run(u.uid, () => adminSetAccountStatus(u.uid, 'blocked'), `${u.displayName} blocked.`)
+                }
+              >
+                Block
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-secondary btn-pill btn-sm"
+                disabled={isBusy}
+                onClick={() =>
+                  run(u.uid, () => adminSetAccountStatus(u.uid, 'active', ''), `${u.displayName} unblocked.`)
+                }
+              >
+                Unblock
+              </button>
+            )}
+          </div>
+        </div>
+      </article>
+    );
   };
 
   return (
-    <div className="container stack-lg">
+    <div className="container stack-md">
       <div className="section-head">
-        <div>
-          <span className="eyebrow">Administrator Control Center</span>
-          <h1>POGI Academy Admin Dashboard</h1>
-        </div>
-        <div className="hero-actions">
-          <Link to="/review" className="btn btn-secondary btn-sm">
-            RN Question Review
-          </Link>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={loadAll}>
-            Refresh
-          </button>
-        </div>
+        <h1 className="serif-heading" style={{ margin: 0 }}>
+          Admin <span className="aqua-text">Console</span>
+        </h1>
+        <button type="button" className="btn btn-ghost btn-pill btn-sm" onClick={loadAll}>
+          Refresh
+        </button>
       </div>
-
-      <section className="stat-strip">
-        <div className="card stat-tile">
-          <span className="muted small">Pending Student Approvals</span>
-          <strong style={{ color: pendingStudents > 0 ? 'var(--brand)' : undefined }}>
-            {pendingStudents}
-          </strong>
-        </div>
-        <div className="card stat-tile">
-          <span className="muted small">Pending Payments</span>
-          <strong>{pendingPayments}</strong>
-        </div>
-        <div className="card stat-tile">
-          <span className="muted small">Open IP Trespass Alerts</span>
-          <strong style={{ color: openAlerts > 0 ? 'var(--bad)' : undefined }}>{openAlerts}</strong>
-        </div>
-        <div className="card stat-tile">
-          <span className="muted small">New Service Inquiries</span>
-          <strong>{newInquiries}</strong>
-        </div>
-      </section>
 
       {toast && (
         <div className={toast.kind === 'err' ? 'alert-error' : 'alert-good'} role="status">
@@ -207,489 +336,354 @@ export function AdminDashboardPage() {
         </div>
       )}
 
-      <div className="filter-pills" role="tablist" aria-label="Admin sections">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'students'}
-          className={`pill-btn ${tab === 'students' ? 'active' : ''}`}
-          onClick={() => setTab('students')}
-        >
-          Students &amp; Subscriptions ({users.length}
-          {pendingStudents > 0 ? ` · ${pendingStudents} pending` : ''})
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'payments'}
-          className={`pill-btn ${tab === 'payments' ? 'active' : ''}`}
-          onClick={() => setTab('payments')}
-        >
-          Payments ({pendingPayments} pending)
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'alerts'}
-          className={`pill-btn ${tab === 'alerts' ? 'active' : ''}`}
-          onClick={() => setTab('alerts')}
-        >
-          IP Trespass Alerts ({openAlerts} open)
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'inquiries'}
-          className={`pill-btn ${tab === 'inquiries' ? 'active' : ''}`}
-          onClick={() => setTab('inquiries')}
-        >
-          Service Inquiries ({newInquiries} new)
-        </button>
+      <div className="admin-shell">
+        {/* Grouped Purpose Navigation */}
+        <aside className="card admin-sidebar" aria-label="Admin navigation">
+          <div className="admin-nav-group">
+            <span className="admin-nav-label">People</span>
+            <button
+              type="button"
+              className={`admin-nav-item ${section === 'pending' ? 'active' : ''}`}
+              onClick={() => setSection('pending')}
+            >
+              <span>Approvals</span>
+              {pendingUsers.length > 0 && <span className="nav-count">{pendingUsers.length}</span>}
+            </button>
+            <button
+              type="button"
+              className={`admin-nav-item ${section === 'users' ? 'active' : ''}`}
+              onClick={() => setSection('users')}
+            >
+              <span>Users &amp; Roles</span>
+              <span className="nav-count muted-count">{users.length}</span>
+            </button>
+          </div>
+
+          <div className="admin-nav-group">
+            <span className="admin-nav-label">Billing</span>
+            <button
+              type="button"
+              className={`admin-nav-item ${section === 'payments' ? 'active' : ''}`}
+              onClick={() => setSection('payments')}
+            >
+              <span>Payments</span>
+              {pendingPayments > 0 && <span className="nav-count">{pendingPayments}</span>}
+            </button>
+          </div>
+
+          <div className="admin-nav-group">
+            <span className="admin-nav-label">Security</span>
+            <button
+              type="button"
+              className={`admin-nav-item ${section === 'alerts' ? 'active' : ''}`}
+              onClick={() => setSection('alerts')}
+            >
+              <span>IP Trespass</span>
+              {openAlerts > 0 && <span className="nav-count danger-count">{openAlerts}</span>}
+            </button>
+          </div>
+
+          <div className="admin-nav-group">
+            <span className="admin-nav-label">Content &amp; Leads</span>
+            <button
+              type="button"
+              className={`admin-nav-item ${section === 'inquiries' ? 'active' : ''}`}
+              onClick={() => setSection('inquiries')}
+            >
+              <span>Inquiries</span>
+              {newInquiries > 0 && <span className="nav-count">{newInquiries}</span>}
+            </button>
+            <Link to="/review" className="admin-nav-item">
+              <span>RN Question Bank</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </aside>
+
+        {/* Main Workspace */}
+        <section className="card admin-main stack-md">
+          {loading ? (
+            <p className="muted">Loading…</p>
+          ) : (
+            <>
+              {(section === 'pending' || section === 'users') && (
+                <>
+                  <div className="section-head">
+                    <h2 style={{ margin: 0 }}>
+                      {section === 'pending' ? 'Pending Approvals' : 'Users & Roles'}
+                    </h2>
+                    <input
+                      type="search"
+                      className="admin-search"
+                      aria-label="Search users"
+                      placeholder="Search name or email…"
+                      value={queryText}
+                      onChange={(e) => setQueryText(e.target.value)}
+                    />
+                  </div>
+
+                  {section === 'users' && (
+                    <div className="filter-pills" role="group" aria-label="Filter by role">
+                      {(['all', 'student', 'reviewer', 'admin'] as const).map((r) => (
+                        <button
+                          key={r}
+                          type="button"
+                          className={`pill-btn ${roleFilter === r ? 'active' : ''}`}
+                          onClick={() => setRoleFilter(r)}
+                        >
+                          {r === 'all' ? 'All roles' : r}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {visibleUsers.length === 0 ? (
+                    <p className="muted">
+                      {section === 'pending' ? 'No pending approvals.' : 'No matching users.'}
+                    </p>
+                  ) : (
+                    <div className="student-card-list">{visibleUsers.map(renderUserRow)}</div>
+                  )}
+                </>
+              )}
+
+              {section === 'payments' && (
+                <>
+                  <h2 style={{ margin: 0 }}>Payments</h2>
+                  {payments.length === 0 ? (
+                    <p className="muted">No payment submissions.</p>
+                  ) : (
+                    <div className="table-scroll">
+                      <table className="clinical-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Student</th>
+                            <th scope="col">Plan &amp; Amount</th>
+                            <th scope="col">Reference</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {payments.map((p) => (
+                            <tr key={p.id}>
+                              <td>
+                                <strong>{p.studentName}</strong>
+                                <div className="muted small">{p.email}</div>
+                              </td>
+                              <td>
+                                {p.planName} ·{' '}
+                                <strong>
+                                  {p.currency} {p.amount.toLocaleString()}
+                                </strong>
+                              </td>
+                              <td>{p.reference}</td>
+                              <td>
+                                <span
+                                  className={`badge ${
+                                    p.status === 'approved'
+                                      ? 'badge-good'
+                                      : p.status === 'rejected'
+                                        ? 'badge-bad'
+                                        : 'badge-warn'
+                                  }`}
+                                >
+                                  {p.status}
+                                </span>
+                              </td>
+                              <td>
+                                {p.status === 'pending' ? (
+                                  <div className="action-row">
+                                    <button
+                                      type="button"
+                                      className="btn btn-primary btn-pill btn-sm"
+                                      disabled={busyId === p.id}
+                                      onClick={() =>
+                                        run(
+                                          p.id,
+                                          () => adminApprovePayment(p, reviewerEmail),
+                                          `Approved ${p.studentName}.`
+                                        )
+                                      }
+                                    >
+                                      Approve
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="btn btn-danger btn-pill btn-sm"
+                                      disabled={busyId === p.id}
+                                      onClick={() =>
+                                        run(
+                                          p.id,
+                                          () => adminRejectPayment(p.id, reviewerEmail),
+                                          'Rejected.'
+                                        )
+                                      }
+                                    >
+                                      Reject
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <span className="muted small">—</span>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {section === 'alerts' && (
+                <>
+                  <h2 style={{ margin: 0 }}>IP Trespass Alerts</h2>
+                  {alerts.length === 0 ? (
+                    <p className="muted">No IP alerts.</p>
+                  ) : (
+                    <div className="table-scroll">
+                      <table className="clinical-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Student</th>
+                            <th scope="col">Previous</th>
+                            <th scope="col">New Login</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {alerts.map((a) => (
+                            <tr key={a.id}>
+                              <td>
+                                <strong>{a.studentName}</strong>
+                                <div className="muted small">{a.email}</div>
+                              </td>
+                              <td>
+                                {a.previousRegionLabel}
+                                <div className="muted small">{a.previousIp}</div>
+                              </td>
+                              <td>
+                                <strong>{a.newRegionLabel}</strong>
+                                <div className="muted small">{a.newIp}</div>
+                              </td>
+                              <td>
+                                <span
+                                  className={`badge ${
+                                    a.status === 'open'
+                                      ? 'badge-bad'
+                                      : a.status === 'dismissed'
+                                        ? 'badge-good'
+                                        : 'badge-warn'
+                                  }`}
+                                >
+                                  {a.status}
+                                </span>
+                              </td>
+                              <td>
+                                <div className="action-row">
+                                  <button
+                                    type="button"
+                                    className="btn btn-warn btn-pill btn-sm"
+                                    onClick={() => handleAlertAction(a, 'warn')}
+                                  >
+                                    Warn
+                                  </button>
+                                  <button
+                                    type="button"
+                                    className="btn btn-ghost btn-pill btn-sm"
+                                    onClick={() => handleAlertAction(a, 'hold')}
+                                  >
+                                    Hold
+                                  </button>
+                                  <button
+                                    type="button"
+                                    className="btn btn-danger btn-pill btn-sm"
+                                    onClick={() => handleAlertAction(a, 'block')}
+                                  >
+                                    Block
+                                  </button>
+                                  {a.status === 'open' && (
+                                    <button
+                                      type="button"
+                                      className="btn btn-secondary btn-pill btn-sm"
+                                      onClick={() => handleAlertAction(a, 'dismiss')}
+                                    >
+                                      Dismiss
+                                    </button>
+                                  )}
+                                </div>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {section === 'inquiries' && (
+                <>
+                  <h2 style={{ margin: 0 }}>Service Inquiries</h2>
+                  {inquiries.length === 0 ? (
+                    <p className="muted">No inquiries yet.</p>
+                  ) : (
+                    <div className="table-scroll">
+                      <table className="clinical-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Client</th>
+                            <th scope="col">Service</th>
+                            <th scope="col">Message</th>
+                            <th scope="col">Status</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {inquiries.map((inq) => (
+                            <tr key={inq.id}>
+                              <td>
+                                <strong>{inq.name}</strong>
+                                <div className="muted small">{inq.phone}</div>
+                                <div className="muted small">{inq.email}</div>
+                              </td>
+                              <td>{inq.serviceTitle}</td>
+                              <td>{inq.message}</td>
+                              <td>
+                                <select
+                                  aria-label={`Status for ${inq.name}`}
+                                  className="admin-plan-select"
+                                  value={inq.status}
+                                  onChange={(e) =>
+                                    run(
+                                      inq.id,
+                                      () =>
+                                        adminUpdateInquiryStatus(
+                                          inq.id,
+                                          e.target.value as ServiceInquiry['status']
+                                        ),
+                                      'Inquiry updated.'
+                                    )
+                                  }
+                                >
+                                  <option value="new">New</option>
+                                  <option value="contacted">Contacted</option>
+                                  <option value="resolved">Resolved</option>
+                                </select>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </>
+              )}
+            </>
+          )}
+        </section>
       </div>
-
-      {loading ? (
-        <div className="card">Loading admin data…</div>
-      ) : (
-        <>
-          {tab === 'alerts' && (
-            <section className="card stack-sm">
-              <h2>IP & Region Trespass Alerts</h2>
-              <p className="muted small">
-                Automatically triggered when a student signs in from a different geographic region
-                or country than their registered region.
-              </p>
-              {alerts.length === 0 ? (
-                <p className="muted">No IP trespass alerts recorded yet.</p>
-              ) : (
-                <div className="table-scroll">
-                  <table className="clinical-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Time</th>
-                        <th scope="col">Student</th>
-                        <th scope="col">Previous Region / IP</th>
-                        <th scope="col">New Login Region / IP</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {alerts.map((a) => (
-                        <tr key={a.id}>
-                          <td>{new Date(a.createdAt).toLocaleString()}</td>
-                          <td>
-                            <strong>{a.studentName}</strong>
-                            <div className="muted small">{a.email}</div>
-                          </td>
-                          <td>
-                            {a.previousRegionLabel}
-                            <div className="muted small">{a.previousIp}</div>
-                          </td>
-                          <td>
-                            <strong>{a.newRegionLabel}</strong>
-                            <div className="muted small">{a.newIp}</div>
-                          </td>
-                          <td>
-                            <span
-                              className={`badge ${
-                                a.status === 'open'
-                                  ? 'badge-bad'
-                                  : a.status === 'dismissed'
-                                    ? 'badge-good'
-                                    : 'badge-warn'
-                              }`}
-                            >
-                              {a.status}
-                            </span>
-                          </td>
-                          <td>
-                            <div className="action-row">
-                              <button
-                                type="button"
-                                className="btn btn-warn btn-sm"
-                                onClick={() => handleAlertAction(a, 'warn')}
-                              >
-                                Warn
-                              </button>
-                              <button
-                                type="button"
-                                className="btn btn-secondary btn-sm"
-                                onClick={() => handleAlertAction(a, 'hold')}
-                              >
-                                Hold
-                              </button>
-                              <button
-                                type="button"
-                                className="btn btn-danger btn-sm"
-                                onClick={() => handleAlertAction(a, 'block')}
-                              >
-                                Block
-                              </button>
-                              {a.status === 'open' && (
-                                <button
-                                  type="button"
-                                  className="btn btn-ghost btn-sm"
-                                  onClick={() => handleAlertAction(a, 'dismiss')}
-                                >
-                                  Dismiss
-                                </button>
-                              )}
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </section>
-          )}
-
-          {tab === 'payments' && (
-            <section className="card stack-sm">
-              <h2>Payment Verification Queue</h2>
-              {payments.length === 0 ? (
-                <p className="muted">No payment submissions yet.</p>
-              ) : (
-                <div className="table-scroll">
-                  <table className="clinical-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Date</th>
-                        <th scope="col">Student</th>
-                        <th scope="col">Plan</th>
-                        <th scope="col">Amount & Bank</th>
-                        <th scope="col">Reference</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {payments.map((p) => (
-                        <tr key={p.id}>
-                          <td>{new Date(p.createdAt).toLocaleDateString()}</td>
-                          <td>
-                            <strong>{p.studentName}</strong>
-                            <div className="muted small">{p.email}</div>
-                          </td>
-                          <td>{p.planName}</td>
-                          <td>
-                            <strong>
-                              {p.currency} {p.amount.toLocaleString()}
-                            </strong>
-                            <div className="muted small">{p.bankUsed}</div>
-                          </td>
-                          <td>
-                            {p.reference}
-                            {p.notes && <div className="muted small">{p.notes}</div>}
-                          </td>
-                          <td>
-                            <span
-                              className={`badge ${
-                                p.status === 'approved'
-                                  ? 'badge-good'
-                                  : p.status === 'rejected'
-                                    ? 'badge-bad'
-                                    : 'badge-warn'
-                              }`}
-                            >
-                              {p.status}
-                            </span>
-                          </td>
-                          <td>
-                            {p.status === 'pending' ? (
-                              <div className="action-row">
-                                <button
-                                  type="button"
-                                  className="btn btn-primary btn-sm"
-                                  onClick={async () => {
-                                    await adminApprovePayment(p, reviewerEmail);
-                                    notify(`Approved ${p.planName} for ${p.studentName}.`);
-                                    await loadAll();
-                                  }}
-                                >
-                                  Approve & Activate
-                                </button>
-                                <button
-                                  type="button"
-                                  className="btn btn-danger btn-sm"
-                                  onClick={async () => {
-                                    await adminRejectPayment(p.id, reviewerEmail);
-                                    notify('Payment rejected.');
-                                    await loadAll();
-                                  }}
-                                >
-                                  Reject
-                                </button>
-                              </div>
-                            ) : (
-                              <span className="muted small">{p.reviewedBy || '—'}</span>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </section>
-          )}
-
-          {tab === 'students' && (
-            <section className="card stack-md">
-              <div className="section-head">
-                <div>
-                  <h2 style={{ margin: 0 }}>Students &amp; Subscriptions</h2>
-                  <p className="muted small" style={{ margin: '0.2rem 0 0' }}>
-                    Approve any registered student by choosing their subscription duration and
-                    clicking Approve &amp; Activate.
-                  </p>
-                </div>
-                <input
-                  type="search"
-                  className="admin-search"
-                  aria-label="Search students by name, email, or phone"
-                  placeholder="Search name, email, or phone…"
-                  value={studentQuery}
-                  onChange={(e) => setStudentQuery(e.target.value)}
-                />
-              </div>
-
-              <div className="filter-pills" role="group" aria-label="Filter students by status">
-                {(
-                  [
-                    ['all', `All (${users.length})`],
-                    ['pending_payment', `Pending Approval (${pendingStudents})`],
-                    ['active', `Active (${users.filter((u) => u.accountStatus === 'active').length})`],
-                    ['on_hold', `On Hold (${users.filter((u) => u.accountStatus === 'on_hold').length})`],
-                    ['blocked', `Blocked (${users.filter((u) => u.accountStatus === 'blocked').length})`],
-                  ] as const
-                ).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className={`pill-btn ${studentFilter === key ? 'active' : ''}`}
-                    onClick={() => setStudentFilter(key)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              {filteredUsers.length === 0 ? (
-                <p className="muted">No students match the current filter.</p>
-              ) : (
-                <div className="student-card-list">
-                  {filteredUsers.map((u) => {
-                    const selectedPlan = planSelection[u.uid] ?? u.subscriptionPlanId ?? '30d';
-                    const isBusy = busyUid === u.uid;
-                    const rem = daysRemaining(u);
-                    const isPending = u.accountStatus === 'pending_payment';
-                    const isExpired = u.accountStatus === 'active' && rem === 0;
-
-                    return (
-                      <article
-                        key={u.uid}
-                        className={`student-row-card ${isPending ? 'student-row-pending' : ''}`}
-                      >
-                        <div className="student-row-main">
-                          <div className="student-row-head">
-                            <strong>{u.displayName}</strong>
-                            <span className="tag">{u.role}</span>
-                            <span
-                              className={`badge ${
-                                u.accountStatus === 'active' && !isExpired
-                                  ? 'badge-good'
-                                  : u.accountStatus === 'blocked'
-                                    ? 'badge-bad'
-                                    : 'badge-warn'
-                              }`}
-                            >
-                              {isPending
-                                ? 'Pending Approval'
-                                : isExpired
-                                  ? 'Expired'
-                                  : u.accountStatus.replace('_', ' ')}
-                            </span>
-                          </div>
-
-                          <div className="student-row-meta">
-                            <span>{u.email}</span>
-                            {u.phone && <span>· {u.phone}</span>}
-                            <span>
-                              · Joined {new Date(u.createdAt).toLocaleDateString()}
-                            </span>
-                          </div>
-
-                          <div className="student-row-stats">
-                            <span>
-                              <strong>Plan:</strong>{' '}
-                              {u.subscriptionPlanId ? u.subscriptionPlanId.toUpperCase() : 'None'}
-                              {u.subscriptionExpiresAt ? ` (${rem}d left)` : ''}
-                            </span>
-                            <span>
-                              <strong>Region:</strong> {u.lastLoginRegionLabel || 'Not recorded'}
-                            </span>
-                            <span>
-                              <strong>IP Trespasses:</strong> {u.trespassCount ?? 0}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="student-row-controls">
-                          <div className="approve-bar">
-                            <select
-                              aria-label={`Subscription plan for ${u.displayName}`}
-                              className="admin-plan-select"
-                              value={selectedPlan}
-                              disabled={isBusy}
-                              onChange={(e) =>
-                                setPlanSelection((prev) => ({
-                                  ...prev,
-                                  [u.uid]: e.target.value as PlanId,
-                                }))
-                              }
-                            >
-                              {SUBSCRIPTION_PLANS.map((p) => (
-                                <option key={p.id} value={p.id}>
-                                  {p.name} ({p.durationDays}d)
-                                </option>
-                              ))}
-                            </select>
-                            <button
-                              type="button"
-                              className="btn btn-primary btn-pill btn-sm"
-                              disabled={isBusy}
-                              onClick={() => handleManualActivate(u, selectedPlan)}
-                            >
-                              {isBusy
-                                ? 'Saving…'
-                                : isPending
-                                  ? 'Approve & Activate'
-                                  : 'Activate / Renew'}
-                            </button>
-                          </div>
-
-                          <div className="action-row">
-                            <button
-                              type="button"
-                              className="btn btn-warn btn-pill btn-sm"
-                              disabled={isBusy}
-                              onClick={() => handleManualWarn(u)}
-                            >
-                              Warn
-                            </button>
-                            {u.accountStatus !== 'on_hold' ? (
-                              <button
-                                type="button"
-                                className="btn btn-ghost btn-pill btn-sm"
-                                disabled={isBusy}
-                                onClick={() => handleStatusChange(u, 'on_hold', 'put on hold')}
-                              >
-                                Hold
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                className="btn btn-secondary btn-pill btn-sm"
-                                disabled={isBusy}
-                                onClick={() =>
-                                  handleStatusChange(u, 'active', 'reactivated', true)
-                                }
-                              >
-                                Reactivate
-                              </button>
-                            )}
-                            {u.accountStatus !== 'blocked' ? (
-                              <button
-                                type="button"
-                                className="btn btn-danger btn-pill btn-sm"
-                                disabled={isBusy}
-                                onClick={() => handleStatusChange(u, 'blocked', 'blocked')}
-                              >
-                                Block
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                className="btn btn-secondary btn-pill btn-sm"
-                                disabled={isBusy}
-                                onClick={() =>
-                                  handleStatusChange(u, 'active', 'unblocked', true)
-                                }
-                              >
-                                Unblock
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-          )}
-
-          {tab === 'inquiries' && (
-            <section className="card stack-sm">
-              <h2>Service Inquiries (IELTS, Boards, Visas, Travel & Immigration)</h2>
-              {inquiries.length === 0 ? (
-                <p className="muted">No service inquiries submitted yet.</p>
-              ) : (
-                <div className="table-scroll">
-                  <table className="clinical-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Date</th>
-                        <th scope="col">Client</th>
-                        <th scope="col">Service</th>
-                        <th scope="col">Message</th>
-                        <th scope="col">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {inquiries.map((inq) => (
-                        <tr key={inq.id}>
-                          <td>{new Date(inq.createdAt).toLocaleDateString()}</td>
-                          <td>
-                            <strong>{inq.name}</strong>
-                            <div className="muted small">{inq.email}</div>
-                            <div className="muted small">
-                              {inq.phone} · {inq.country}
-                            </div>
-                          </td>
-                          <td>{inq.serviceTitle}</td>
-                          <td>{inq.message}</td>
-                          <td>
-                            <select
-                              aria-label={`Status for ${inq.name}`}
-                              className="cloze-select"
-                              value={inq.status}
-                              onChange={async (e) => {
-                                await adminUpdateInquiryStatus(
-                                  inq.id,
-                                  e.target.value as ServiceInquiry['status']
-                                );
-                                notify('Inquiry status updated.');
-                                await loadAll();
-                              }}
-                            >
-                              <option value="new">New</option>
-                              <option value="contacted">Contacted</option>
-                              <option value="resolved">Resolved</option>
-                            </select>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </section>
-          )}
-        </>
-      )}
     </div>
   );
 }
