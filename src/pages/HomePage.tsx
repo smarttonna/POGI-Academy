@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ServiceIcon } from '../components/Icons';
 import {
-  PATHWAY_STAGES,
   SERVICES,
   SITE_CONTACT,
   SUBSCRIPTION_PLANS,
@@ -34,6 +33,36 @@ const TESTIMONIALS = [
   },
 ];
 
+const GUIDES = [
+  {
+    tag: 'NCLEX-RN NGN',
+    date: 'Updated 2026',
+    title: 'How Next Generation NCLEX-RN Partial Credit (+/−) Scoring Works',
+    image: '/images/photo-nclex-study.jpg',
+    author: 'Nurse Chioma Okafor',
+    avatar: '/images/team-1.jpg',
+    to: '/enroll',
+  },
+  {
+    tag: 'Global Licensure',
+    date: 'Pathway Guide',
+    title: 'Step-by-Step Checklist for Canada CNO, US BON & CGFNS Verification',
+    image: '/images/photo-licensure.jpg',
+    author: 'David Mensah',
+    avatar: '/images/team-4.jpg',
+    to: '/services',
+  },
+  {
+    tag: 'Visas & Travel',
+    date: 'Exam Travel',
+    title: 'Planning Your South Africa NCLEX Exam Visa, Flight & Hotel Smoothly',
+    image: '/images/photo-travel-visa.jpg',
+    author: 'Amina Bello',
+    avatar: '/images/team-3.jpg',
+    to: '/services#service-inquiry',
+  },
+];
+
 export function HomePage() {
   const { user, hasActiveAccess, isAdmin } = useAuth();
   const navigate = useNavigate();
@@ -53,13 +82,13 @@ export function HomePage() {
 
   return (
     <div className="stack-xl">
-      {/* Signature Airy Ice-Mint Hero with Right Teal Panel */}
+      {/* Crisp White Hero with Right Slate-Teal Panel + Quick-Booking Bar */}
       <section className="fd-hero">
         <div className="fd-hero-teal-panel" aria-hidden="true" />
         <div className="container fd-hero-inner">
           <div className="fd-hero-grid">
             <div className="fd-hero-copy">
-              <span className="eyebrow">POGI Academy · NCLEX-RN &amp; Global Mobility</span>
+              <span className="pill-mint">POGI ACADEMY · NCLEX-RN &amp; GLOBAL MOBILITY</span>
               <h1 className="serif-heading">
                 Get Expert <span className="aqua-text">NCLEX-RN</span> &amp;{' '}
                 <span className="aqua-text">Global Nursing</span> Guidance!
@@ -173,15 +202,158 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Clean 4-Metric Trust Strip (inspired by reference top bar) */}
+      <section className="container">
+        <div className="bento-stats-bar" aria-label="POGI Academy highlights">
+          <div className="bento-stat">
+            <strong>3,000+</strong>
+            <span>Target NCLEX-RN Bank</span>
+          </div>
+          <div className="bento-stat">
+            <strong>95%</strong>
+            <span>Exam Readiness Focus</span>
+          </div>
+          <div className="bento-stat">
+            <strong>8+</strong>
+            <span>Nursing &amp; Travel Services</span>
+          </div>
+          <div className="bento-stat">
+            <strong>30–180d</strong>
+            <span>Flexible Paid Plans</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Signature Asymmetric Bento Showcase */}
+      <section className="container">
+        <div className="bento-showcase">
+          <div className="bento-main-card">
+            <img
+              src="/images/photo-nclex-study.jpg"
+              alt="Nursing student practicing Next Generation NCLEX-RN questions"
+              className="bento-main-img"
+            />
+            <div className="bento-main-overlay" />
+            <div className="bento-top-title">
+              <h2>WE OFFER PRO NCLEX-RN &amp; GLOBAL PREP</h2>
+            </div>
+            <div className="bento-bottom-bar">
+              <div className="bento-pill-stat">
+                <span>NGN Item Types:</span>
+                <strong>All 7 Formats</strong>
+              </div>
+              <Link to="/enroll" className="bento-cta-pill">
+                <span>Get Started</span>
+                <span className="bento-arrow" aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="bento-side-col">
+            <div className="bento-trust-card">
+              <div className="bento-trust-copy">
+                <h3>Trusted &amp; RN-Reviewed</h3>
+                <p>Every question &amp; rationale verified by a Registered Nurse.</p>
+              </div>
+              <img
+                src="/images/team-1.jpg"
+                alt="Lead RN Educator"
+                className="bento-trust-img"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="bento-accuracy-card">
+              <div className="bento-accuracy-num">
+                <strong>99%</strong>
+                <span>NCSBN Aligned</span>
+              </div>
+              <p>Unfolding Case Studies, Bow-Tie, Matrix, Cloze &amp; Partial Credit Scoring</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Explore Our 8 Specialized Services — Crisp 4x2 Numbered Grid */}
+      <section className="container stack-md">
+        <div className="bento-section-head">
+          <div>
+            <span className="pill-mint">SERVICES</span>
+            <h2 className="serif-heading fd-section-title">
+              Explore Our <span className="aqua-text">8 Specialized Services</span>
+            </h2>
+          </div>
+          <p className="muted bento-section-sub">
+            POGI Academy offers end-to-end nursing exam prep, international board registrations,
+            visas, flights, and legal immigration pathways.
+          </p>
+        </div>
+
+        <div className="dept-grid-4x2">
+          {SERVICES.map((svc, idx) => (
+            <Link
+              key={svc.id}
+              to="/services"
+              className={`dept-card ${idx === 0 ? 'dept-card-featured' : ''}`}
+            >
+              <div className="dept-card-top">
+                <span className="dept-num">0{idx + 1}</span>
+                <span className="dept-icon">
+                  <ServiceIcon id={svc.id} />
+                </span>
+              </div>
+              <h3>{svc.title}</h3>
+              <p>{svc.summary}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Meet Our Specialized Team — Elevated Portrait Showcase */}
+      <section className="container stack-md">
+        <div className="bento-section-head">
+          <div>
+            <span className="pill-mint">OUR TEAM</span>
+            <h2 className="serif-heading fd-section-title">
+              Meet Our Specialized <span className="aqua-text">Nursing &amp; Advisory Team</span>
+            </h2>
+          </div>
+          <p className="muted bento-section-sub">
+            From Registered Nurse educators to IELTS coaches and global travel advisors—dedicated to
+            your success.
+          </p>
+        </div>
+
+        <div className="team-showcase-grid">
+          {TEAM_MEMBERS.map((m, idx) => (
+            <article
+              key={m.id}
+              className={`team-showcase-card ${idx === 0 ? 'team-showcase-featured' : ''}`}
+            >
+              <div className="team-showcase-photo-wrap">
+                <img src={m.photo} alt={m.name} className="team-photo" loading="lazy" />
+              </div>
+              <div className="team-showcase-footer">
+                <h3>{m.name}</h3>
+                <div className="team-creds">{m.credentials}</div>
+                <div className="team-role">{m.role}</div>
+                <Link to="/team" className="btn-link small" style={{ marginTop: '0.35rem', display: 'inline-block' }}>
+                  Read biography →
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Why Choose POGI Academy — Split Section + Clustered Circular Portraits */}
       <section className="container">
         <div className="fd-why-grid">
           <div className="stack-md">
             <div>
+              <span className="pill-mint">WHY POGI ACADEMY</span>
               <h2 className="serif-heading fd-section-title">
-                Why Choose
-                <br />
-                Our Qualified <span className="aqua-underline">RN Team?</span>
+                Why Choose Our Qualified <span className="aqua-underline">RN Team?</span>
               </h2>
               <p className="muted" style={{ marginTop: '0.75rem' }}>
                 We pair rigorous Next Generation NCLEX-RN exam preparation with hands-on
@@ -199,16 +371,15 @@ export function HomePage() {
             </ul>
 
             <div className="hero-actions">
-              <Link to="/team" className="btn btn-primary btn-pill">
-                Meet Our Team
-              </Link>
-              <Link to="/enroll" className="btn btn-secondary btn-pill">
+              <Link to="/enroll" className="btn btn-primary btn-pill">
                 View Subscription Plans
+              </Link>
+              <Link to="/services#service-inquiry" className="btn btn-secondary btn-pill">
+                Book Consultation
               </Link>
             </div>
           </div>
 
-          {/* Clustered Circular Portrait Collage */}
           <div className="fd-circle-collage" aria-label="POGI Academy nursing and advisory team">
             <div className="fd-circle-arc" aria-hidden="true" />
             <div className="fd-circle fd-circle-main">
@@ -227,151 +398,87 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3-Step Visual Pathway */}
-      <section className="fd-soft-band">
-        <div className="container stack-md">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Step-by-Step Roadmap</span>
-              <h2 className="serif-heading fd-section-title">
-                From Exam Prep to <span className="aqua-text">International Practice</span>
-              </h2>
-            </div>
-          </div>
-
-          <div className="pathway-grid">
-            {PATHWAY_STAGES.map((stage) => (
-              <article key={stage.step} className="card pathway-card">
-                <div className="pathway-media">
-                  <img src={stage.image} alt={stage.imageAlt} loading="lazy" />
-                  <span className="pathway-step">Step {stage.step}</span>
-                </div>
-                <div className="pathway-body">
-                  <h3>{stage.title}</h3>
-                  <p className="muted">{stage.description}</p>
-                  <Link to={stage.ctaTo} className="btn-link">
-                    {stage.ctaLabel} →
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* All 8 Services */}
+      {/* Paid Subscription Plans */}
       <section className="container stack-md">
-        <div className="section-head">
+        <div className="bento-section-head">
           <div>
-            <span className="eyebrow">Complete Nursing &amp; Travel Suite</span>
+            <span className="pill-mint">PAID ACCESS · NO FREE TIER</span>
             <h2 className="serif-heading fd-section-title">
-              Provide the <span className="aqua-text">Best Services</span> for Every Nurse
+              NCLEX-RN <span className="aqua-text">Subscription Plans</span>
             </h2>
           </div>
-          <Link to="/services" className="btn btn-primary btn-pill btn-sm">
-            View All &amp; Inquire →
+          <Link to="/enroll" className="btn btn-primary btn-pill btn-sm">
+            Bank Details &amp; Enroll →
           </Link>
         </div>
 
-        <div className="feature-grid">
-          {SERVICES.map((svc) => (
-            <article key={svc.id} className="card service-mini-card">
-              <div className="service-icon-box">
-                <ServiceIcon id={svc.id} />
+        <div className="plans-grid">
+          {SUBSCRIPTION_PLANS.map((plan) => (
+            <article
+              key={plan.id}
+              className={`card plan-card ${plan.badge === 'Most Popular' ? 'plan-featured' : ''}`}
+            >
+              <div className="plan-head">
+                <h3>{plan.name}</h3>
+                {plan.badge && <span className="badge badge-accent">{plan.badge}</span>}
               </div>
-              <span className="tag">{svc.category}</span>
-              <h3>{svc.title}</h3>
-              <p>{svc.summary}</p>
+              <div className="plan-price">
+                <strong>₦{plan.priceNGN.toLocaleString()}</strong>
+                <span> · ${plan.priceUSD} USD</span>
+              </div>
+              <p className="muted small">{plan.durationDays} days full NGN question bank access</p>
+              <Link
+                to="/enroll"
+                className={`btn btn-pill btn-sm ${plan.badge === 'Most Popular' ? 'btn-primary' : 'btn-secondary'}`}
+              >
+                Subscribe Now
+              </Link>
             </article>
           ))}
         </div>
       </section>
 
-      {/* Paid Subscription Plans */}
-      <section className="fd-soft-band">
-        <div className="container stack-md">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Paid Subscriptions · No Free Tier</span>
-              <h2 className="serif-heading fd-section-title">
-                NCLEX-RN <span className="aqua-text">Subscription Plans</span>
-              </h2>
-              <p className="muted">
-                Flexible 30-day to 180-day access windows with Nigerian (NGN) and International
-                (USD/GBP) bank payment details.
-              </p>
-            </div>
-            <Link to="/enroll" className="btn btn-primary btn-pill btn-sm">
-              Bank Details &amp; Enroll →
-            </Link>
-          </div>
-
-          <div className="plans-grid">
-            {SUBSCRIPTION_PLANS.map((plan) => (
-              <article
-                key={plan.id}
-                className={`card plan-card ${plan.badge === 'Most Popular' ? 'plan-featured' : ''}`}
-              >
-                <div className="plan-head">
-                  <h3>{plan.name}</h3>
-                  {plan.badge && <span className="badge badge-accent">{plan.badge}</span>}
-                </div>
-                <div className="plan-price">
-                  <strong>₦{plan.priceNGN.toLocaleString()}</strong>
-                  <span> · ${plan.priceUSD} USD</span>
-                </div>
-                <p className="muted small">{plan.durationDays} days full NGN question bank access</p>
-                <Link
-                  to="/enroll"
-                  className={`btn btn-pill btn-sm ${plan.badge === 'Most Popular' ? 'btn-primary' : 'btn-secondary'}`}
-                >
-                  Subscribe Now
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Student Feedback / Testimonials (matching reference layout) */}
-      <section className="container">
-        <div className="fd-values-grid">
-          <div className="stack-md">
-            <span className="eyebrow">Our Stellar Values</span>
+      {/* Editorial Guides / Frontlines Section (3-Column Photo Cards) */}
+      <section className="container stack-md">
+        <div className="bento-section-head">
+          <div>
+            <span className="pill-mint">RESOURCES &amp; GUIDES</span>
             <h2 className="serif-heading fd-section-title">
-              Personal Mentorship for Every <span className="aqua-text">Step Abroad</span>
+              Latest from <span className="aqua-text">POGI Academy</span>
             </h2>
-            <p className="muted">
-              We treat every nurse like family—pairing clinical exam rigor with transparent,
-              step-by-step support for IELTS, Canada CNO, US BON, CGFNS, South Africa exam visas,
-              and relocation travel.
-            </p>
-            <div className="hero-actions">
-              <Link to="/services#service-inquiry" className="btn btn-primary btn-pill">
-                Contact Our Advisors
-              </Link>
-            </div>
           </div>
-          <div className="fd-values-photos">
-            <img
-              src="/images/photo-consultation.jpg"
-              alt="Nurse advisor consulting with a student"
-              className="fd-values-img-main"
-              loading="lazy"
-            />
-            <img
-              src="/images/photo-ielts.jpg"
-              alt="IELTS coaching session for nurses"
-              className="fd-values-img-sub"
-              loading="lazy"
-            />
-          </div>
+          <p className="muted bento-section-sub">
+            Practical guides on Next Generation NCLEX scoring, international nursing registrations,
+            and stress-free exam travel.
+          </p>
+        </div>
+
+        <div className="guides-grid">
+          {GUIDES.map((g) => (
+            <Link key={g.title} to={g.to} className="card guide-card">
+              <div className="guide-photo-wrap">
+                <img src={g.image} alt={g.title} loading="lazy" />
+              </div>
+              <div className="guide-body">
+                <div className="guide-meta">
+                  <span className="tag">{g.tag}</span>
+                  <span className="muted small">{g.date}</span>
+                </div>
+                <h3>{g.title}</h3>
+                <div className="guide-author">
+                  <img src={g.avatar} alt={g.author} loading="lazy" />
+                  <span>{g.author}</span>
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* Student Feedback / Testimonials (matching reference layout) */}
+      {/* Student Feedback / Testimonials */}
       <section className="container stack-md">
         <div className="fd-center-head">
+          <span className="pill-mint">TESTIMONIALS</span>
           <h2 className="serif-heading fd-section-title">
             Read feedback about our services
             <br />
@@ -393,36 +500,6 @@ export function HomePage() {
               </div>
               <p className="muted small">{t.quote}</p>
               <span className="tag">{t.location}</span>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Team Preview */}
-      <section className="container stack-md">
-        <div className="section-head">
-          <div>
-            <span className="eyebrow">Our Leadership</span>
-            <h2 className="serif-heading fd-section-title">
-              Meet Our <span className="aqua-text">Wonderful Team</span>
-            </h2>
-          </div>
-          <Link to="/team" className="btn btn-secondary btn-pill btn-sm">
-            Full Biographies →
-          </Link>
-        </div>
-
-        <div className="team-grid">
-          {TEAM_MEMBERS.map((m) => (
-            <article key={m.id} className="card team-portrait-card">
-              <div className="team-photo-wrap">
-                <img src={m.photo} alt={m.name} className="team-photo" loading="lazy" />
-              </div>
-              <div className="team-portrait-body">
-                <h3>{m.name}</h3>
-                <div className="team-creds">{m.credentials}</div>
-                <div className="team-role">{m.role}</div>
-              </div>
             </article>
           ))}
         </div>
