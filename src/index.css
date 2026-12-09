@@ -3,14 +3,14 @@
   --brand: #25aeb9;
   --brand-hover: #1d949e;
   --brand-deep: #246f8c;
-  --brand-soft: #eef5fc;
+  --brand-soft: #ffffff;
   --ice-mint: #ffffff;
   --navy: #122b44;
   --accent: #f4b63d;
   --accent-soft: #fff8e6;
   --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f3f7fc;
+  --surface-2: #ffffff;
   --text: #122b44;
   --muted: #5a6f84;
   --border: #e3ecf5;
@@ -1648,7 +1648,8 @@ textarea {
 }
 
 .bento-trust-card {
-  background: linear-gradient(135deg, #edf6fa 0%, #dbeff5 100%);
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(18, 43, 68, 0.07);
   border: 1px solid var(--border);
   border-radius: 22px;
   padding: 1.25rem 1.35rem;
@@ -1752,8 +1753,8 @@ textarea {
 }
 
 .dept-card-featured {
-  background: linear-gradient(135deg, #e7f6f9 0%, #ccebf0 100%);
-  border-color: #b2dde5;
+  background: #ffffff;
+  border-color: var(--brand);
 }
 
 .dept-card-top {
@@ -3386,4 +3387,49 @@ textarea {
   .review-list {
     max-height: 220px;
   }
+}
+
+/* ---------- Pure White Everywhere (final override) ----------
+   All blocks are white; separation comes from borders + soft shadows only. */
+html,
+body,
+#root,
+.app-shell,
+.main-content,
+.fd-hero,
+.fd-soft-band,
+.fd-page-hero,
+.hero-band,
+.site-header {
+  background: #ffffff !important;
+}
+
+.card,
+.bento-stats-bar,
+.dept-card,
+.team-showcase-card,
+.guide-card,
+.plan-card,
+.service-card-v2,
+.step-pill,
+.trust-strip,
+.fd-booking-bar,
+.contact-box,
+.mobile-nav-drawer {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(18, 43, 68, 0.06);
+}
+
+.fd-hero,
+.fd-soft-band,
+.fd-page-hero {
+  border-color: transparent;
+}
+
+.icon-circle,
+.service-icon-box,
+.dept-icon {
+  background: #ffffff;
+  border: 1px solid var(--border);
 }
