@@ -82,9 +82,8 @@ export function HomePage() {
 
   return (
     <div className="stack-xl">
-      {/* Crisp White Hero with Right Slate-Teal Panel + Quick-Booking Bar */}
+      {/* Pure White Hero + Quick-Booking Bar */}
       <section className="fd-hero">
-        <div className="fd-hero-teal-panel" aria-hidden="true" />
         <div className="container fd-hero-inner">
           <div className="fd-hero-grid">
             <div className="fd-hero-copy">

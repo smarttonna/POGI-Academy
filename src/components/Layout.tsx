@@ -1,20 +1,28 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { SITE_CONTACT } from '../config/siteConfig';
 import { useAuth } from '../contexts/AuthContext';
 
 export function Layout({ children }: { children: ReactNode }) {
   const { user, profile, isAdmin, canReview, hasActiveAccess, logOut } = useAuth();
   const navigate = useNavigate();
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
+  // Always enforce clean white light theme
   useEffect(() => {
+    document.documentElement.dataset.theme = 'light';
     localStorage.removeItem('pogi_theme');
     localStorage.removeItem('pogi_theme_v2');
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
+  }, []);
+
+  // Close mobile menu whenever the route changes
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.hash]);
 
   const handleSignOut = async () => {
+    setMenuOpen(false);
     await logOut();
     navigate('/');
   };
@@ -44,7 +52,8 @@ export function Layout({ children }: { children: ReactNode }) {
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="main-nav">
+          {/* Desktop navigation */}
+          <nav aria-label="Primary" className="main-nav desktop-nav">
             <NavLink to="/" end>
               Home
             </NavLink>
@@ -63,22 +72,17 @@ export function Layout({ children }: { children: ReactNode }) {
             {!isAdmin && canReview && <NavLink to="/review">RN Review</NavLink>}
           </nav>
 
-          <div className="header-actions">
-            <button
-              type="button"
-              className="btn btn-ghost btn-pill btn-sm"
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-            >
-              {theme === 'light' ? 'Dark' : 'Light'}
-            </button>
-
+          <div className="header-actions desktop-actions">
             {user ? (
               <div className="user-chip">
                 <Link to="/account" className="user-name">
                   {profile?.displayName || user.email}
                 </Link>
-                <button type="button" className="btn btn-ghost btn-pill btn-sm" onClick={handleSignOut}>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-pill btn-sm"
+                  onClick={handleSignOut}
+                >
                   Sign out
                 </button>
               </div>
@@ -88,6 +92,73 @@ export function Layout({ children }: { children: ReactNode }) {
               </Link>
             )}
           </div>
+
+          {/* Mobile hamburger button */}
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            {menuOpen ? (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            )}
+          </button>
+        </div>
+
+        {/* Collapsible mobile dropdown navigation */}
+        <div
+          id="mobile-nav-drawer"
+          className={`mobile-nav-drawer ${menuOpen ? 'open' : ''}`}
+          hidden={!menuOpen}
+        >
+          <nav aria-label="Mobile navigation" className="container mobile-nav-links">
+            <NavLink to="/" end>
+              Home
+            </NavLink>
+            <NavLink to="/services">Services</NavLink>
+            <NavLink to="/team">Team</NavLink>
+            <NavLink to="/enroll">Plans &amp; Pay</NavLink>
+            {hasActiveAccess ? (
+              <>
+                <NavLink to="/practice">NCLEX Portal</NavLink>
+                <NavLink to="/analytics">Progress</NavLink>
+              </>
+            ) : (
+              user && <NavLink to="/account">My Account</NavLink>
+            )}
+            {isAdmin && <NavLink to="/admin">Admin Dashboard</NavLink>}
+            {!isAdmin && canReview && <NavLink to="/review">RN Review</NavLink>}
+
+            <div className="mobile-nav-auth">
+              {user ? (
+                <>
+                  <Link to="/account" className="btn btn-secondary btn-pill">
+                    {profile?.displayName || user.email}
+                  </Link>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-pill"
+                    onClick={handleSignOut}
+                  >
+                    Sign out
+                  </button>
+                </>
+              ) : (
+                <Link to="/auth" className="btn btn-primary btn-pill">
+                  Student / Admin Log in
+                </Link>
+              )}
+            </div>
+          </nav>
         </div>
       </header>
 

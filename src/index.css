@@ -2,18 +2,18 @@
   color-scheme: light;
   --brand: #25aeb9;
   --brand-hover: #1d949e;
-  --brand-deep: #388a8c;
-  --brand-soft: #eef9fa;
+  --brand-deep: #246f8c;
+  --brand-soft: #eef5fc;
   --ice-mint: #ffffff;
-  --navy: #14283b;
+  --navy: #122b44;
   --accent: #f4b63d;
   --accent-soft: #fff8e6;
   --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f7fbfc;
-  --text: #14283b;
-  --muted: #5b7083;
-  --border: #e5eff1;
+  --surface-2: #f3f7fc;
+  --text: #122b44;
+  --muted: #5a6f84;
+  --border: #e3ecf5;
   --good: #16794c;
   --good-bg: #eaf7f0;
   --bad: #b42318;
@@ -21,7 +21,7 @@
   --warn: #9a5b00;
   --warn-bg: #fff6e5;
   --radius: 16px;
-  --shadow: 0 10px 30px rgba(20, 40, 59, 0.06);
+  --shadow: 0 10px 30px rgba(18, 43, 68, 0.06);
 }
 
 :root[data-theme='dark'] {
@@ -1931,6 +1931,130 @@ textarea {
   .dept-grid-4x2,
   .team-showcase-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Collapsible Mobile Navigation & Mobile Polish ---------- */
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.mobile-menu-btn:hover {
+  background: var(--surface-2);
+}
+
+.mobile-nav-drawer {
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 16px 32px rgba(18, 43, 68, 0.08);
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  padding-block: 0.85rem 1.25rem;
+  gap: 0.25rem;
+}
+
+.mobile-nav-links a {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mobile-nav-links a.active,
+.mobile-nav-links a:hover {
+  background: var(--surface-2);
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.mobile-nav-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 880px) {
+  .desktop-nav,
+  .desktop-actions {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .header-inner {
+    flex-wrap: nowrap;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .fd-hero {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .fd-hero-portrait-frame {
+    width: min(290px, 90%);
+  }
+
+  .fd-floating-badge {
+    position: static;
+    margin-top: 0.65rem;
+  }
+
+  .fd-hero-visual {
+    flex-direction: column;
+  }
+
+  .fd-circle-collage {
+    min-height: 300px;
+  }
+
+  .fd-circle-main {
+    width: 190px;
+    height: 190px;
+    right: 12px;
+  }
+
+  .fd-circle-top {
+    width: 96px;
+    height: 96px;
+  }
+
+  .fd-circle-left {
+    width: 104px;
+    height: 104px;
+  }
+
+  .fd-circle-bottom {
+    width: 84px;
+    height: 84px;
+  }
+
+  .bento-trust-card {
+    grid-template-columns: 1fr 96px;
+  }
+
+  .bento-trust-img {
+    width: 96px;
+    height: 96px;
   }
 }
 
