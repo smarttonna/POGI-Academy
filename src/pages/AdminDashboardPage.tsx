@@ -71,7 +71,9 @@ export function AdminDashboardPage() {
     window.setTimeout(() => setToast(null), 4500);
   };
 
-  const pendingUsers = users.filter((u) => u.accountStatus === 'pending_payment');
+  const pendingUsers = users.filter(
+    (u) => u.role === 'student' && u.accountStatus === 'pending_payment'
+  );
   const openAlerts = alerts.filter((a) => a.status === 'open').length;
   const pendingPayments = payments.filter((p) => p.status === 'pending').length;
   const newInquiries = inquiries.filter((i) => i.status === 'new').length;
@@ -171,11 +173,12 @@ export function AdminDashboardPage() {
   };
 
   const renderUserRow = (u: UserProfile) => {
+    const isStaff = u.role === 'admin' || u.role === 'reviewer';
     const selectedPlan = planPick[u.uid] ?? u.subscriptionPlanId ?? '30d';
     const isBusy = busyId === u.uid;
     const rem = daysRemaining(u);
-    const isPending = u.accountStatus === 'pending_payment';
-    const isExpired = u.accountStatus === 'active' && u.role === 'student' && rem === 0;
+    const isPending = !isStaff && u.accountStatus === 'pending_payment';
+    const isExpired = !isStaff && u.accountStatus === 'active' && rem === 0;
 
     return (
       <article key={u.uid} className={`student-row-card ${isPending ? 'student-row-pending' : ''}`}>
@@ -183,19 +186,21 @@ export function AdminDashboardPage() {
           <div className="student-row-head">
             <strong>{u.displayName}</strong>
             <span className={`badge ${u.role === 'admin' ? 'badge-good' : 'badge-neutral'}`}>
-              {u.role}
+              {u.role === 'admin' ? 'Admin' : u.role === 'reviewer' ? 'RN Reviewer' : 'Student'}
             </span>
-            <span
-              className={`badge ${
-                u.accountStatus === 'active' && !isExpired
-                  ? 'badge-good'
-                  : u.accountStatus === 'blocked'
-                    ? 'badge-bad'
-                    : 'badge-warn'
-              }`}
-            >
-              {isPending ? 'Pending' : isExpired ? 'Expired' : u.accountStatus.replace('_', ' ')}
-            </span>
+            {!isStaff && (
+              <span
+                className={`badge ${
+                  u.accountStatus === 'active' && !isExpired
+                    ? 'badge-good'
+                    : u.accountStatus === 'blocked'
+                      ? 'badge-bad'
+                      : 'badge-warn'
+                }`}
+              >
+                {isPending ? 'Pending' : isExpired ? 'Expired' : u.accountStatus.replace('_', ' ')}
+              </span>
+            )}
           </div>
 
           <div className="student-row-meta">
@@ -203,117 +208,159 @@ export function AdminDashboardPage() {
             {u.phone && <span>· {u.phone}</span>}
           </div>
 
-          <div className="student-row-stats">
-            <span>
-              <strong>Plan:</strong>{' '}
-              {u.subscriptionPlanId ? `${u.subscriptionPlanId.toUpperCase()} (${rem}d)` : 'None'}
-            </span>
-            <span>
-              <strong>Region:</strong> {u.lastLoginRegionLabel || '—'}
-            </span>
-            {(u.trespassCount ?? 0) > 0 && (
-              <span style={{ color: 'var(--bad)' }}>
-                <strong>Alerts:</strong> {u.trespassCount}
+          {!isStaff && (
+            <div className="student-row-stats">
+              <span>
+                <strong>Plan:</strong>{' '}
+                {u.subscriptionPlanId ? `${u.subscriptionPlanId.toUpperCase()} (${rem}d)` : 'None'}
               </span>
-            )}
-          </div>
+              <span>
+                <strong>Region:</strong> {u.lastLoginRegionLabel || '—'}
+              </span>
+              {(u.trespassCount ?? 0) > 0 && (
+                <span style={{ color: 'var(--bad)' }}>
+                  <strong>Alerts:</strong> {u.trespassCount}
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="student-row-controls">
-          <div className="approve-bar">
-            <select
-              aria-label={`Plan for ${u.displayName}`}
-              className="admin-plan-select"
-              value={selectedPlan}
-              disabled={isBusy}
-              onChange={(e) => setPlanPick((prev) => ({ ...prev, [u.uid]: e.target.value as PlanId }))}
-            >
-              {SUBSCRIPTION_PLANS.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.durationDays}d
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              className="btn btn-primary btn-pill btn-sm"
-              disabled={isBusy}
-              onClick={() => handleActivate(u, selectedPlan)}
-            >
-              {isBusy ? '…' : isPending ? 'Approve' : 'Activate'}
-            </button>
-          </div>
+          {isStaff ? (
+            <div className="action-row">
+              {u.uid === user?.uid ? (
+                <span className="muted small">Current Admin</span>
+              ) : (
+                <select
+                  aria-label={`Role for ${u.displayName}`}
+                  className="admin-plan-select"
+                  value={u.role}
+                  disabled={isBusy}
+                  onChange={(e) => handleRoleChange(u, e.target.value as UserRole)}
+                >
+                  <option value="admin">Admin</option>
+                  <option value="reviewer">RN Reviewer</option>
+                  <option value="student">Student</option>
+                </select>
+              )}
+            </div>
+          ) : (
+            <>
+              <div className="approve-bar">
+                <select
+                  aria-label={`Plan for ${u.displayName}`}
+                  className="admin-plan-select"
+                  value={selectedPlan}
+                  disabled={isBusy}
+                  onChange={(e) =>
+                    setPlanPick((prev) => ({ ...prev, [u.uid]: e.target.value as PlanId }))
+                  }
+                >
+                  {SUBSCRIPTION_PLANS.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.durationDays}d
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-pill btn-sm"
+                  disabled={isBusy}
+                  onClick={() => handleActivate(u, selectedPlan)}
+                >
+                  {isBusy ? '…' : isPending ? 'Approve' : 'Activate'}
+                </button>
+              </div>
 
-          <div className="action-row">
-            <select
-              aria-label={`Role for ${u.displayName}`}
-              className="admin-plan-select"
-              value={u.role}
-              disabled={isBusy || u.uid === user?.uid}
-              onChange={(e) => handleRoleChange(u, e.target.value as UserRole)}
-            >
-              <option value="student">Student</option>
-              <option value="reviewer">Reviewer</option>
-              <option value="admin">Admin</option>
-            </select>
+              <div className="action-row">
+                <select
+                  aria-label={`Role for ${u.displayName}`}
+                  className="admin-plan-select"
+                  value={u.role}
+                  disabled={isBusy}
+                  onChange={(e) => handleRoleChange(u, e.target.value as UserRole)}
+                >
+                  <option value="student">Student</option>
+                  <option value="reviewer">RN Reviewer</option>
+                  <option value="admin">Admin</option>
+                </select>
 
-            <button
-              type="button"
-              className="btn btn-warn btn-pill btn-sm"
-              disabled={isBusy}
-              onClick={() => handleWarn(u)}
-            >
-              Warn
-            </button>
+                <button
+                  type="button"
+                  className="btn btn-warn btn-pill btn-sm"
+                  disabled={isBusy}
+                  onClick={() => handleWarn(u)}
+                >
+                  Warn
+                </button>
 
-            {u.accountStatus !== 'on_hold' ? (
-              <button
-                type="button"
-                className="btn btn-ghost btn-pill btn-sm"
-                disabled={isBusy}
-                onClick={() =>
-                  run(u.uid, () => adminSetAccountStatus(u.uid, 'on_hold'), `${u.displayName} on hold.`)
-                }
-              >
-                Hold
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="btn btn-secondary btn-pill btn-sm"
-                disabled={isBusy}
-                onClick={() =>
-                  run(u.uid, () => adminSetAccountStatus(u.uid, 'active', ''), `${u.displayName} active.`)
-                }
-              >
-                Resume
-              </button>
-            )}
+                {u.accountStatus !== 'on_hold' ? (
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-pill btn-sm"
+                    disabled={isBusy}
+                    onClick={() =>
+                      run(
+                        u.uid,
+                        () => adminSetAccountStatus(u.uid, 'on_hold'),
+                        `${u.displayName} on hold.`
+                      )
+                    }
+                  >
+                    Hold
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-pill btn-sm"
+                    disabled={isBusy}
+                    onClick={() =>
+                      run(
+                        u.uid,
+                        () => adminSetAccountStatus(u.uid, 'active', ''),
+                        `${u.displayName} active.`
+                      )
+                    }
+                  >
+                    Resume
+                  </button>
+                )}
 
-            {u.accountStatus !== 'blocked' ? (
-              <button
-                type="button"
-                className="btn btn-danger btn-pill btn-sm"
-                disabled={isBusy || u.uid === user?.uid}
-                onClick={() =>
-                  run(u.uid, () => adminSetAccountStatus(u.uid, 'blocked'), `${u.displayName} blocked.`)
-                }
-              >
-                Block
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="btn btn-secondary btn-pill btn-sm"
-                disabled={isBusy}
-                onClick={() =>
-                  run(u.uid, () => adminSetAccountStatus(u.uid, 'active', ''), `${u.displayName} unblocked.`)
-                }
-              >
-                Unblock
-              </button>
-            )}
-          </div>
+                {u.accountStatus !== 'blocked' ? (
+                  <button
+                    type="button"
+                    className="btn btn-danger btn-pill btn-sm"
+                    disabled={isBusy}
+                    onClick={() =>
+                      run(
+                        u.uid,
+                        () => adminSetAccountStatus(u.uid, 'blocked'),
+                        `${u.displayName} blocked.`
+                      )
+                    }
+                  >
+                    Block
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-pill btn-sm"
+                    disabled={isBusy}
+                    onClick={() =>
+                      run(
+                        u.uid,
+                        () => adminSetAccountStatus(u.uid, 'active', ''),
+                        `${u.displayName} unblocked.`
+                      )
+                    }
+                  >
+                    Unblock
+                  </button>
+                )}
+              </div>
+            </>
+          )}
         </div>
       </article>
     );
