@@ -106,8 +106,8 @@ export function ServicesPage() {
 
           <div className="fd-page-hero-visual">
             <img
-              src="/images/pathway-licensure.svg"
-              alt="International nursing licensure and global travel pathways"
+              src="/images/photo-consultation.jpg"
+              alt="POGI Academy nurse advisors consulting with international nursing candidates"
             />
           </div>
         </div>
@@ -118,34 +118,39 @@ export function ServicesPage() {
         <div className="services-grid-2col">
           {visibleServices.map((svc, idx) => (
             <article key={svc.id} className="card service-card-v2">
-              <div className="service-card-top">
-                <div className="service-card-icon-wrap">
-                  <div className="service-icon-box">
-                    <ServiceIcon id={svc.id} />
+              <div className="service-card-photo-wrap">
+                <img src={svc.image} alt={svc.title} className="service-card-photo" loading="lazy" />
+                <span className="service-photo-badge">0{idx + 1}</span>
+              </div>
+              <div className="service-card-inner">
+                <div className="service-card-top">
+                  <div className="service-card-icon-wrap">
+                    <div className="service-icon-box">
+                      <ServiceIcon id={svc.id} />
+                    </div>
+                    <span className="tag">{svc.category}</span>
                   </div>
-                  <span className="tag">{svc.category}</span>
                 </div>
-                <span className="service-index">0{idx + 1}</span>
-              </div>
 
-              <div className="service-card-body">
-                <h2>{svc.title}</h2>
-                <p className="muted">{svc.summary}</p>
-                <ul className="fd-aqua-list fd-aqua-list-sm">
-                  {svc.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-              </div>
+                <div className="service-card-body">
+                  <h2>{svc.title}</h2>
+                  <p className="muted">{svc.summary}</p>
+                  <ul className="fd-aqua-list fd-aqua-list-sm">
+                    {svc.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                </div>
 
-              <div className="service-card-foot">
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-pill btn-sm"
-                  onClick={() => handleSelectAndScroll(svc.id)}
-                >
-                  Inquire about this service →
-                </button>
+                <div className="service-card-foot">
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-pill btn-sm"
+                    onClick={() => handleSelectAndScroll(svc.id)}
+                  >
+                    Inquire about this service →
+                  </button>
+                </div>
               </div>
             </article>
           ))}
@@ -157,7 +162,7 @@ export function ServicesPage() {
         <div className="container inquiry-split">
           <div className="card inquiry-aside stack-md">
             <img
-              src="/images/pathway-travel.svg"
+              src="/images/photo-travel-visa.jpg"
               alt="Global flight and visa support"
               className="inquiry-img"
               loading="lazy"

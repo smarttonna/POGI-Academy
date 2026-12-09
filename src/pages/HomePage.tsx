@@ -221,7 +221,7 @@ export function HomePage() {
               <img src="/images/team-3.jpg" alt="Amina Bello, Head of IELTS Coaching" loading="lazy" />
             </div>
             <div className="fd-circle fd-circle-bottom">
-              <img src="/images/team-2.svg" alt="Dr. Tunde Adeyemi, RN, PhD" loading="lazy" />
+              <img src="/images/team-2.jpg" alt="Dr. Tunde Adeyemi, RN, PhD" loading="lazy" />
             </div>
           </div>
         </div>
@@ -329,6 +329,42 @@ export function HomePage() {
                 </Link>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Student Feedback / Testimonials (matching reference layout) */}
+      <section className="container">
+        <div className="fd-values-grid">
+          <div className="stack-md">
+            <span className="eyebrow">Our Stellar Values</span>
+            <h2 className="serif-heading fd-section-title">
+              Personal Mentorship for Every <span className="aqua-text">Step Abroad</span>
+            </h2>
+            <p className="muted">
+              We treat every nurse like family—pairing clinical exam rigor with transparent,
+              step-by-step support for IELTS, Canada CNO, US BON, CGFNS, South Africa exam visas,
+              and relocation travel.
+            </p>
+            <div className="hero-actions">
+              <Link to="/services#service-inquiry" className="btn btn-primary btn-pill">
+                Contact Our Advisors
+              </Link>
+            </div>
+          </div>
+          <div className="fd-values-photos">
+            <img
+              src="/images/photo-consultation.jpg"
+              alt="Nurse advisor consulting with a student"
+              className="fd-values-img-main"
+              loading="lazy"
+            />
+            <img
+              src="/images/photo-ielts.jpg"
+              alt="IELTS coaching session for nurses"
+              className="fd-values-img-sub"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>

@@ -71,15 +71,25 @@ export function EnrollPage() {
 
   return (
     <div className="container stack-lg">
-      <div className="page-head">
-        <span className="eyebrow">Paid Subscriptions Only · No Free Tier</span>
-        <h1>NCLEX-RN Subscription Plans &amp; Payment Details</h1>
-        <p className="muted">
-          Choose the access window that matches your exam date—modeled on global NCLEX prep
-          standards. Make your bank transfer using the Nigerian or International account details
-          below, then submit your payment reference for fast Admin activation.
-        </p>
-      </div>
+      <section className="page-hero">
+        <div className="page-hero-copy">
+          <span className="eyebrow">Paid Subscriptions Only · No Free Tier</span>
+          <h1 className="serif-heading">
+            NCLEX-RN <span className="aqua-text">Subscription Plans</span> &amp; Payment Details
+          </h1>
+          <p className="muted" style={{ marginBottom: 0 }}>
+            Choose the access window that matches your exam date—modeled on global NCLEX prep
+            standards. Make your bank transfer using the Nigerian or International account details
+            below, then submit your payment reference for fast Admin activation.
+          </p>
+        </div>
+        <div className="page-hero-media">
+          <img
+            src="/images/photo-nclex-study.jpg"
+            alt="Nursing student studying NCLEX-RN on laptop"
+          />
+        </div>
+      </section>
 
       <div className="steps-strip" aria-label="How activation works">
         <div className="step-pill">

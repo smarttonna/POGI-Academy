@@ -17,8 +17,8 @@ export function TeamPage() {
         </div>
         <div className="page-hero-media">
           <img
-            src="/images/pathway-exam.svg"
-            alt="POGI Academy nursing education and mentorship"
+            src="/images/photo-ielts.jpg"
+            alt="POGI Academy nursing and IELTS coaching team"
           />
         </div>
       </section>

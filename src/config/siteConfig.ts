@@ -8,6 +8,7 @@ export interface ServiceItem {
   id: string;
   title: string;
   category: 'Exam Prep' | 'Nursing Registration' | 'Travel & Visa' | 'Immigration';
+  image: string;
   summary: string;
   highlights: string[];
 }
@@ -39,7 +40,7 @@ export const PATHWAY_STAGES: PathwayStage[] = [
     title: 'Pass NCLEX-RN & IELTS',
     description:
       'Master Next Generation NCLEX clinical judgment with unfolding case studies and Band 7.0+ IELTS coaching built for nurses.',
-    image: '/images/pathway-exam.svg',
+    image: '/images/photo-nclex-study.jpg',
     imageAlt: 'Nursing study desk with laptop, IELTS notes, and stethoscope',
     ctaLabel: 'View NCLEX Plans',
     ctaTo: '/enroll',
@@ -49,7 +50,7 @@ export const PATHWAY_STAGES: PathwayStage[] = [
     title: 'Complete Global Board Registration',
     description:
       'Error-free filings for College of Nurses of Ontario (CNO/NNAS), US State Boards of Nursing, and CGFNS VisaScreen.',
-    image: '/images/pathway-licensure.svg',
+    image: '/images/photo-licensure.jpg',
     imageAlt: 'Stethoscope beside passport and nursing licensure documents',
     ctaLabel: 'Explore Registrations',
     ctaTo: '/services',
@@ -59,7 +60,7 @@ export const PATHWAY_STAGES: PathwayStage[] = [
     title: 'Visas, Flights & Relocation',
     description:
       'Seamless South Africa & international visa applications, exam-center travel bookings, flexible flights, and immigration pathways.',
-    image: '/images/pathway-travel.svg',
+    image: '/images/photo-travel-visa.jpg',
     imageAlt: 'Sunlit airport departure lounge overlooking an airplane at golden hour',
     ctaLabel: 'Book Consultation',
     ctaTo: '/services#service-inquiry',
@@ -100,6 +101,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'ielts',
     title: 'IELTS Preparation & Coaching',
     category: 'Exam Prep',
+    image: '/images/photo-ielts.jpg',
     summary:
       'Targeted Academic & General IELTS coaching designed specifically for healthcare professionals aiming for Band 7.0+ in Listening, Reading, Writing, and Speaking.',
     highlights: [
@@ -112,6 +114,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'canada-cno',
     title: 'Registration with College of Nurses for Canada',
     category: 'Nursing Registration',
+    image: '/images/photo-licensure.jpg',
     summary:
       'End-to-end guidance through NNAS advisory reports, College of Nurses of Ontario (CNO), and provincial nursing regulatory applications.',
     highlights: [
@@ -124,6 +127,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'us-bon',
     title: 'Registration for Board of Nurses in the US',
     category: 'Nursing Registration',
+    image: '/images/photo-nclex-study.jpg',
     summary:
       'Step-by-step support for US State Board of Nursing (BON) applications, ATT (Authorization to Test) processing, and NCLEX-RN exam scheduling.',
     highlights: [
@@ -136,6 +140,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'cgfns',
     title: 'Registration of CGFNS',
     category: 'Nursing Registration',
+    image: '/images/photo-consultation.jpg',
     summary:
       'Complete assistance with CGFNS Credentials Evaluation Service (CES), Certification Program, and VisaScreen® applications for US-bound nurses.',
     highlights: [
@@ -148,6 +153,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'visa-sa',
     title: 'Visa Application (South Africa & International)',
     category: 'Travel & Visa',
+    image: '/images/photo-travel-visa.jpg',
     summary:
       'Professional visa documentation, appointment scheduling, and application packaging for South Africa (including NCLEX exam travel) and other global destinations.',
     highlights: [
@@ -160,6 +166,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'travel-bookings',
     title: 'Travel Bookings',
     category: 'Travel & Visa',
+    image: '/images/photo-travel-visa.jpg',
     summary:
       'Stress-free travel packages including exam-center hotels, airport transfers, travel insurance, and itinerary planning for test takers and families.',
     highlights: [
@@ -172,6 +179,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'flight-bookings',
     title: 'Flight Bookings',
     category: 'Travel & Visa',
+    image: '/images/photo-licensure.jpg',
     summary:
       'Competitive domestic and international flight ticketing with flexible rebooking options for nurses traveling for exams, interviews, or relocation.',
     highlights: [
@@ -184,6 +192,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'immigration',
     title: 'Immigration Consultation Services / Pathways',
     category: 'Immigration',
+    image: '/images/photo-consultation.jpg',
     summary:
       'Structured consultation on legal nursing migration pathways—from Express Entry and Provincial Nominee Programs to EB-3 sponsorship and work permits.',
     highlights: [
@@ -211,7 +220,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     credentials: 'RN, PhD (Nursing)',
     role: 'Director of Curriculum & Pharmacology',
     initials: 'TA',
-    photo: '/images/team-2.svg',
+    photo: '/images/team-2.jpg',
     specialty: 'Pharmacology & Critical Care',
     bio: 'Specializes in clinical pharmacology, test-taking strategy, and NGN unfolding case studies. He oversees question quality assurance and aligns POGI Academy’s question bank with the latest NCSBN test plan.',
   },

@@ -7,14 +7,13 @@ export function Layout({ children }: { children: ReactNode }) {
   const { user, profile, isAdmin, canReview, hasActiveAccess, logOut } = useAuth();
   const navigate = useNavigate();
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const saved = localStorage.getItem('pogi_theme');
-    if (saved === 'dark' || saved === 'light') return saved;
-    return 'light';
+    const saved = localStorage.getItem('pogi_theme_v2');
+    return saved === 'dark' ? 'dark' : 'light';
   });
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem('pogi_theme', theme);
+    localStorage.setItem('pogi_theme_v2', theme);
   }, [theme]);
 
   const handleSignOut = async () => {
