@@ -10,38 +10,76 @@ import {
   type User,
 } from 'firebase/auth';
 import { auth, firebaseEnabled } from '../lib/firebase';
-import { ensureUserProfile, type UserProfile } from '../lib/store';
+import {
+  ensureUserProfile,
+  isSubscriptionActive,
+  recordLoginAndCheckIp,
+} from '../lib/store';
+import type { UserProfile } from '../types';
 
 interface AuthContextValue {
   user: User | null;
   profile: UserProfile | null;
   loading: boolean;
   demoMode: boolean;
-  demoRole: 'student' | 'reviewer';
-  setDemoRole: (role: 'student' | 'reviewer') => void;
+  isAdmin: boolean;
   canReview: boolean;
+  hasActiveAccess: boolean;
+  refreshProfile: () => Promise<void>;
   signInEmail: (email: string, password: string) => Promise<void>;
-  signUpEmail: (name: string, email: string, password: string) => Promise<void>;
+  signUpEmail: (name: string, email: string, password: string, phone?: string) => Promise<void>;
   signInGoogle: () => Promise<void>;
   logOut: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-const DEMO_ROLE_KEY = 'pogi_academy_demo_role';
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(firebaseEnabled);
-  const [demoRole, setDemoRoleState] = useState<'student' | 'reviewer'>(() => {
-    const saved = localStorage.getItem(DEMO_ROLE_KEY);
-    return saved === 'reviewer' ? 'reviewer' : 'student';
-  });
 
-  const setDemoRole = (role: 'student' | 'reviewer') => {
-    localStorage.setItem(DEMO_ROLE_KEY, role);
-    setDemoRoleState(role);
+  const loadProfile = async (fbUser: User, runIpCheck: boolean) => {
+    try {
+      const p = await ensureUserProfile(
+        fbUser.uid,
+        fbUser.email ?? '',
+        fbUser.displayName ?? ''
+      );
+      setProfile(p);
+      if (runIpCheck) {
+        const res = await recordLoginAndCheckIp(p);
+        if (res.trespassDetected) {
+          setProfile((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  lastLoginIp: res.ipInfo.ip,
+                  lastLoginRegion: res.ipInfo.regionKey,
+                  lastLoginRegionLabel: res.ipInfo.regionLabel,
+                  trespassCount: (prev.trespassCount ?? 0) + 1,
+                }
+              : prev
+          );
+        }
+      }
+    } catch (err) {
+      console.warn('Could not load user profile:', err);
+      const now = new Date().toISOString();
+      setProfile({
+        uid: fbUser.uid,
+        email: fbUser.email ?? '',
+        displayName: fbUser.displayName ?? 'Student',
+        role: 'student',
+        accountStatus: 'pending_payment',
+        subscriptionPlanId: null,
+        subscriptionStartedAt: null,
+        subscriptionExpiresAt: null,
+        trespassCount: 0,
+        createdAt: now,
+        updatedAt: now,
+      });
+    }
   };
 
   useEffect(() => {
@@ -53,25 +91,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
       if (nextUser) {
-        try {
-          const p = await ensureUserProfile(
-            nextUser.uid,
-            nextUser.email ?? '',
-            nextUser.displayName ?? ''
-          );
-          setProfile(p);
-        } catch (err) {
-          console.warn('Could not load user profile:', err);
-          setProfile({
-            uid: nextUser.uid,
-            email: nextUser.email ?? '',
-            displayName: nextUser.displayName ?? 'Student',
-            role: 'student',
-            plan: 'free',
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
-          });
-        }
+        const checkKey = `pogi_ip_checked_${nextUser.uid}`;
+        const alreadyChecked = sessionStorage.getItem(checkKey) === '1';
+        await loadProfile(nextUser, !alreadyChecked);
+        sessionStorage.setItem(checkKey, '1');
       } else {
         setProfile(null);
       }
@@ -81,35 +104,45 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => unsub();
   }, []);
 
-  const signInEmail = async (email: string, password: string) => {
-    if (!auth) throw new Error('Firebase Auth is not configured.');
-    await signInWithEmailAndPassword(auth, email, password);
+  const refreshProfile = async () => {
+    if (user) await loadProfile(user, false);
   };
 
-  const signUpEmail = async (name: string, email: string, password: string) => {
+  const signInEmail = async (email: string, password: string) => {
+    if (!auth) throw new Error('Firebase Auth is not configured.');
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    sessionStorage.removeItem(`pogi_ip_checked_${cred.user.uid}`);
+  };
+
+  const signUpEmail = async (name: string, email: string, password: string, phone = '') => {
     if (!auth) throw new Error('Firebase Auth is not configured.');
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     if (name.trim()) {
       await updateProfile(cred.user, { displayName: name.trim() });
     }
-    const p = await ensureUserProfile(cred.user.uid, email, name.trim());
+    const p = await ensureUserProfile(cred.user.uid, email, name.trim(), phone.trim());
     setProfile(p);
+    sessionStorage.setItem(`pogi_ip_checked_${cred.user.uid}`, '1');
   };
 
   const signInGoogle = async () => {
     if (!auth) throw new Error('Firebase Auth is not configured.');
     const provider = new GoogleAuthProvider();
-    await signInWithPopup(auth, provider);
+    const cred = await signInWithPopup(auth, provider);
+    sessionStorage.removeItem(`pogi_ip_checked_${cred.user.uid}`);
   };
 
   const logOut = async () => {
     if (!auth) return;
+    if (user) sessionStorage.removeItem(`pogi_ip_checked_${user.uid}`);
     await signOut(auth);
   };
 
+  const isAdmin = firebaseEnabled ? profile?.role === 'admin' : false;
   const canReview = firebaseEnabled
-    ? profile?.role === 'reviewer' || profile?.role === 'admin'
-    : true;
+    ? profile?.role === 'admin' || profile?.role === 'reviewer'
+    : false;
+  const hasActiveAccess = firebaseEnabled ? isSubscriptionActive(profile) : false;
 
   return (
     <AuthContext.Provider
@@ -118,9 +151,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         profile,
         loading,
         demoMode: !firebaseEnabled,
-        demoRole,
-        setDemoRole,
+        isAdmin,
         canReview,
+        hasActiveAccess,
+        refreshProfile,
         signInEmail,
         signUpEmail,
         signInGoogle,

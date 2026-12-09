@@ -10,12 +10,76 @@ service cloud.firestore {
     // Collection: users
     // Document ID: {uid} (Firebase Auth UID)
     // Fields:
-    //   - email: string (required, valid email, max 320 chars, immutable by non-admin)
+    //   - email: string (required, valid email, 3..320 chars, immutable by non-admin)
     //   - displayName: string (required, 1..100 chars)
+    //   - phone: string (optional, 0..40 chars)
     //   - role: string (required, 'student' | 'reviewer' | 'admin', immutable by non-admin)
-    //   - plan: string (required, 'free' | 'premium', immutable by non-admin)
+    //   - accountStatus: string (required, 'pending_payment' | 'active' | 'on_hold' | 'blocked', immutable by non-admin)
+    //   - subscriptionPlanId: string | null (required, null | '30d' | '60d' | '90d' | '180d', immutable by non-admin)
+    //   - subscriptionStartedAt: timestamp | ISO-8601 string | null (required, immutable by non-admin)
+    //   - subscriptionExpiresAt: timestamp | ISO-8601 string | null (required, immutable by non-admin)
+    //   - registeredIp: string (optional, 0..64 chars)
+    //   - registeredRegion: string (optional, 0..100 chars)
+    //   - registeredRegionLabel: string (optional, 0..150 chars)
+    //   - lastLoginIp: string (optional, 0..64 chars)
+    //   - lastLoginRegion: string (optional, 0..100 chars)
+    //   - lastLoginRegionLabel: string (optional, 0..150 chars)
+    //   - lastLoginAt: timestamp | ISO-8601 string (optional)
+    //   - trespassCount: int (required, 0..10000; owner may only increment by 1, never decrease)
+    //   - warningMessage: string (optional, 0..2000 chars, immutable by non-admin)
+    //   - warningAt: timestamp | ISO-8601 string | null (optional, immutable by non-admin)
     //   - createdAt: timestamp | ISO-8601 string (required, immutable)
     //   - updatedAt: timestamp | ISO-8601 string (required)
+    //
+    // Collection: payments
+    // Document ID: {paymentId} (auto-generated)
+    // Fields:
+    //   - uid: string (required, matches request.auth.uid on create, 1..128 chars, immutable)
+    //   - email: string (required, valid email, 3..320 chars, immutable)
+    //   - studentName: string (required, 1..120 chars, immutable)
+    //   - planId: string (required, '30d' | '60d' | '90d' | '180d', immutable)
+    //   - planName: string (required, 1..120 chars, immutable)
+    //   - durationDays: int (required, matches planId: 30 | 60 | 90 | 180, immutable)
+    //   - currency: string (required, 'NGN' | 'USD' | 'GBP', immutable)
+    //   - amount: number (required, > 0 && <= 100000000, immutable)
+    //   - bankUsed: string (required, 1..150 chars, immutable)
+    //   - reference: string (required, 1..200 chars, immutable)
+    //   - notes: string (optional, 0..1000 chars)
+    //   - status: string (required, 'pending' | 'approved' | 'rejected'; 'pending' on create)
+    //   - createdAt: timestamp | ISO-8601 string (required, immutable)
+    //   - reviewedAt: timestamp | ISO-8601 string (optional, admin-set)
+    //   - reviewedBy: string (optional, 0..320 chars, admin-set)
+    //
+    // Collection: securityAlerts
+    // Document ID: {alertId} (auto-generated)
+    // Fields:
+    //   - uid: string (required, matches request.auth.uid on create, 1..128 chars, immutable)
+    //   - email: string (required, valid email, 3..320 chars, immutable)
+    //   - studentName: string (required, 1..120 chars, immutable)
+    //   - previousIp: string (required, 1..64 chars, immutable)
+    //   - previousRegion: string (required, 1..100 chars, immutable)
+    //   - previousRegionLabel: string (required, 1..150 chars, immutable)
+    //   - newIp: string (required, 1..64 chars, immutable)
+    //   - newRegion: string (required, 1..100 chars, immutable)
+    //   - newRegionLabel: string (required, 1..150 chars, immutable)
+    //   - status: string (required, 'open' | 'warned' | 'held' | 'blocked' | 'dismissed'; 'open' on create)
+    //   - actionNote: string (optional, 0..2000 chars, admin-set)
+    //   - createdAt: timestamp | ISO-8601 string (required, immutable)
+    //   - resolvedAt: timestamp | ISO-8601 string (optional, admin-set)
+    //   - resolvedBy: string (optional, 0..320 chars, admin-set)
+    //
+    // Collection: inquiries
+    // Document ID: {inquiryId} (auto-generated)
+    // Fields:
+    //   - name: string (required, 1..120 chars, immutable)
+    //   - email: string (required, valid email, 3..320 chars, immutable)
+    //   - phone: string (required, 0..40 chars, immutable)
+    //   - country: string (required, 0..100 chars, immutable)
+    //   - serviceId: string (required, 1..64 chars, immutable)
+    //   - serviceTitle: string (required, 1..150 chars, immutable)
+    //   - message: string (required, 0..3000 chars, immutable)
+    //   - status: string (required, 'new' | 'contacted' | 'resolved'; 'new' on create)
+    //   - createdAt: timestamp | ISO-8601 string (required, immutable)
     //
     // Collection: questions
     // Document ID: {questionId} (e.g., RN-0001)
@@ -35,7 +99,7 @@ service cloud.firestore {
     //   - caseStudyId: string (optional, 1..64 chars)
     //   - caseStep: int (optional, 1..20)
     //   - ncjmmStep: string (optional, one of 6 NCJMM steps)
-    //   - exhibit: map (optional, { tabs: list <= 10 })
+    //   - exhibit: map (optional, { tabs: list 1..10 })
     //   - tip: string (optional, 0..2000 chars)
     //   - reviewNotes: string (optional, 0..5000 chars)
     //   - reviewedBy: string (optional, 0..128 chars)
@@ -106,7 +170,7 @@ service cloud.firestore {
     }
 
     // Authority checks: supports both Firebase Auth custom claims and
-    // server/admin-controlled role fields in /users/{uid}.
+    // admin-controlled role fields in /users/{uid}.
     function isAdmin() {
       return isAuthenticated() && (
         ('admin' in request.auth.token && request.auth.token.admin == true) ||
@@ -124,11 +188,12 @@ service cloud.firestore {
       );
     }
 
-    function hasPremiumPlan() {
-      return isAuthenticated() && (
-        ('plan' in request.auth.token && request.auth.token.plan == 'premium') ||
-        (userDocExists() && 'plan' in userDocData() && userDocData().plan == 'premium')
-      );
+    // Paid-only student gate: requires an active accountStatus set by an admin.
+    function isActiveStudent() {
+      return isAuthenticated() &&
+        userDocExists() &&
+        'accountStatus' in userDocData() &&
+        userDocData().accountStatus == 'active';
     }
 
     function hasRequiredFields(fields) {
@@ -161,6 +226,10 @@ service cloud.firestore {
       return val is timestamp || isValidDateString(val);
     }
 
+    function isValidNullableDateOrTimestamp(val) {
+      return val == null || isValidDateOrTimestamp(val);
+    }
+
     function isValidOptionalString(data, field, minLen, maxLen) {
       return !(field in data) || (
         data[field] is string &&
@@ -175,25 +244,138 @@ service cloud.firestore {
         listVal.size() <= maxSize;
     }
 
+    function isValidPlanId(val) {
+      return val in ['30d', '60d', '90d', '180d'];
+    }
+
+    function isValidPlanDuration(planId, durationDays) {
+      return (planId == '30d' && durationDays == 30) ||
+        (planId == '60d' && durationDays == 60) ||
+        (planId == '90d' && durationDays == 90) ||
+        (planId == '180d' && durationDays == 180);
+    }
+
     // ===============================================================
     // Domain Validators (used in both create and update)
     // ===============================================================
 
     function isValidUser(data) {
       return hasOnlyAllowedFields([
-          'email', 'displayName', 'role', 'plan', 'createdAt', 'updatedAt'
+          'email', 'displayName', 'phone', 'role', 'accountStatus',
+          'subscriptionPlanId', 'subscriptionStartedAt', 'subscriptionExpiresAt',
+          'registeredIp', 'registeredRegion', 'registeredRegionLabel',
+          'lastLoginIp', 'lastLoginRegion', 'lastLoginRegionLabel', 'lastLoginAt',
+          'trespassCount', 'warningMessage', 'warningAt',
+          'createdAt', 'updatedAt'
         ]) &&
         hasRequiredFields([
-          'email', 'displayName', 'role', 'plan', 'createdAt', 'updatedAt'
+          'email', 'displayName', 'role', 'accountStatus',
+          'subscriptionPlanId', 'subscriptionStartedAt', 'subscriptionExpiresAt',
+          'trespassCount', 'createdAt', 'updatedAt'
         ]) &&
         isValidEmail(data.email) &&
-        data.displayName is string &&
-        data.displayName.size() >= 1 &&
-        data.displayName.size() <= 100 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+        isValidOptionalString(data, 'phone', 0, 40) &&
         data.role in ['student', 'reviewer', 'admin'] &&
-        data.plan in ['free', 'premium'] &&
+        data.accountStatus in ['pending_payment', 'active', 'on_hold', 'blocked'] &&
+        (data.subscriptionPlanId == null || isValidPlanId(data.subscriptionPlanId)) &&
+        isValidNullableDateOrTimestamp(data.subscriptionStartedAt) &&
+        isValidNullableDateOrTimestamp(data.subscriptionExpiresAt) &&
+        isValidOptionalString(data, 'registeredIp', 0, 64) &&
+        isValidOptionalString(data, 'registeredRegion', 0, 100) &&
+        isValidOptionalString(data, 'registeredRegionLabel', 0, 150) &&
+        isValidOptionalString(data, 'lastLoginIp', 0, 64) &&
+        isValidOptionalString(data, 'lastLoginRegion', 0, 100) &&
+        isValidOptionalString(data, 'lastLoginRegionLabel', 0, 150) &&
+        (!('lastLoginAt' in data) || isValidDateOrTimestamp(data.lastLoginAt)) &&
+        data.trespassCount is int && data.trespassCount >= 0 && data.trespassCount <= 10000 &&
+        isValidOptionalString(data, 'warningMessage', 0, 2000) &&
+        (!('warningAt' in data) || isValidNullableDateOrTimestamp(data.warningAt)) &&
         isValidDateOrTimestamp(data.createdAt) &&
         isValidDateOrTimestamp(data.updatedAt);
+    }
+
+    function isValidOwnerTrespassUpdate() {
+      return !('trespassCount' in resource.data)
+        ? (request.resource.data.trespassCount == 0 || request.resource.data.trespassCount == 1)
+        : (request.resource.data.trespassCount == resource.data.trespassCount ||
+           request.resource.data.trespassCount == resource.data.trespassCount + 1);
+    }
+
+    function isValidPayment(data) {
+      return hasOnlyAllowedFields([
+          'uid', 'email', 'studentName', 'planId', 'planName', 'durationDays',
+          'currency', 'amount', 'bankUsed', 'reference', 'notes',
+          'status', 'createdAt', 'reviewedAt', 'reviewedBy'
+        ]) &&
+        hasRequiredFields([
+          'uid', 'email', 'studentName', 'planId', 'planName', 'durationDays',
+          'currency', 'amount', 'bankUsed', 'reference', 'status', 'createdAt'
+        ]) &&
+        data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        isValidEmail(data.email) &&
+        data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120 &&
+        isValidPlanId(data.planId) &&
+        data.planName is string && data.planName.size() >= 1 && data.planName.size() <= 120 &&
+        data.durationDays is int && isValidPlanDuration(data.planId, data.durationDays) &&
+        data.currency in ['NGN', 'USD', 'GBP'] &&
+        data.amount is number && data.amount > 0 && data.amount <= 100000000 &&
+        data.bankUsed is string && data.bankUsed.size() >= 1 && data.bankUsed.size() <= 150 &&
+        data.reference is string && data.reference.size() >= 1 && data.reference.size() <= 200 &&
+        isValidOptionalString(data, 'notes', 0, 1000) &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        isValidDateOrTimestamp(data.createdAt) &&
+        (!('reviewedAt' in data) || isValidDateOrTimestamp(data.reviewedAt)) &&
+        isValidOptionalString(data, 'reviewedBy', 0, 320);
+    }
+
+    function isValidSecurityAlert(data) {
+      return hasOnlyAllowedFields([
+          'uid', 'email', 'studentName',
+          'previousIp', 'previousRegion', 'previousRegionLabel',
+          'newIp', 'newRegion', 'newRegionLabel',
+          'status', 'actionNote', 'createdAt', 'resolvedAt', 'resolvedBy'
+        ]) &&
+        hasRequiredFields([
+          'uid', 'email', 'studentName',
+          'previousIp', 'previousRegion', 'previousRegionLabel',
+          'newIp', 'newRegion', 'newRegionLabel',
+          'status', 'createdAt'
+        ]) &&
+        data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        isValidEmail(data.email) &&
+        data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120 &&
+        data.previousIp is string && data.previousIp.size() >= 1 && data.previousIp.size() <= 64 &&
+        data.previousRegion is string && data.previousRegion.size() >= 1 && data.previousRegion.size() <= 100 &&
+        data.previousRegionLabel is string && data.previousRegionLabel.size() >= 1 && data.previousRegionLabel.size() <= 150 &&
+        data.newIp is string && data.newIp.size() >= 1 && data.newIp.size() <= 64 &&
+        data.newRegion is string && data.newRegion.size() >= 1 && data.newRegion.size() <= 100 &&
+        data.newRegionLabel is string && data.newRegionLabel.size() >= 1 && data.newRegionLabel.size() <= 150 &&
+        data.status in ['open', 'warned', 'held', 'blocked', 'dismissed'] &&
+        isValidOptionalString(data, 'actionNote', 0, 2000) &&
+        isValidDateOrTimestamp(data.createdAt) &&
+        (!('resolvedAt' in data) || isValidDateOrTimestamp(data.resolvedAt)) &&
+        isValidOptionalString(data, 'resolvedBy', 0, 320);
+    }
+
+    function isValidInquiry(data) {
+      return hasOnlyAllowedFields([
+          'name', 'email', 'phone', 'country',
+          'serviceId', 'serviceTitle', 'message', 'status', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'name', 'email', 'phone', 'country',
+          'serviceId', 'serviceTitle', 'message', 'status', 'createdAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        isValidEmail(data.email) &&
+        data.phone is string && data.phone.size() >= 0 && data.phone.size() <= 40 &&
+        data.country is string && data.country.size() >= 0 && data.country.size() <= 100 &&
+        data.serviceId is string && data.serviceId.size() >= 1 && data.serviceId.size() <= 64 &&
+        data.serviceTitle is string && data.serviceTitle.size() >= 1 && data.serviceTitle.size() <= 150 &&
+        data.message is string && data.message.size() >= 0 && data.message.size() <= 3000 &&
+        data.status in ['new', 'contacted', 'resolved'] &&
+        isValidDateOrTimestamp(data.createdAt);
     }
 
     function isValidClientNeed(val) {
@@ -335,46 +517,124 @@ service cloud.firestore {
     // Collection Rules
     // ===============================================================
 
-    // 1. User profiles (contains PII: email)
+    // 1. User profiles (contains PII: email, phone, IP/region telemetry)
     match /users/{uid} {
       allow read: if isOwner(uid) || isAdmin();
 
-      // Self-signup is strictly locked to student + free plan to prevent privilege escalation.
+      // Self-signup is strictly locked to student + pending_payment with no active subscription.
       allow create: if isAuthenticated() &&
         isValidUser(request.resource.data) &&
         (
           (isOwner(uid) &&
             request.resource.data.role == 'student' &&
-            request.resource.data.plan == 'free') ||
+            request.resource.data.accountStatus == 'pending_payment' &&
+            request.resource.data.subscriptionPlanId == null &&
+            request.resource.data.subscriptionStartedAt == null &&
+            request.resource.data.subscriptionExpiresAt == null &&
+            request.resource.data.trespassCount == 0 &&
+            (!('warningMessage' in request.resource.data) || request.resource.data.warningMessage == '') &&
+            (!('warningAt' in request.resource.data) || request.resource.data.warningAt == null)) ||
           isAdmin()
         );
 
-      // Users may only update displayName and updatedAt; role, plan, email, createdAt are protected.
+      // Owner may update only non-privileged profile/login telemetry fields and increment trespassCount by 1.
+      // Admins may update any validated user field (except createdAt).
       allow update: if isAuthenticated() &&
         isValidUser(request.resource.data) &&
         (
           (isOwner(uid) &&
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'updatedAt']) &&
-            areImmutableFieldsUnchanged(['email', 'role', 'plan', 'createdAt'])) ||
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'displayName', 'phone',
+              'lastLoginIp', 'lastLoginRegion', 'lastLoginRegionLabel', 'lastLoginAt',
+              'registeredIp', 'registeredRegion', 'registeredRegionLabel',
+              'trespassCount', 'updatedAt'
+            ]) &&
+            areImmutableFieldsUnchanged([
+              'role', 'accountStatus',
+              'subscriptionPlanId', 'subscriptionStartedAt', 'subscriptionExpiresAt',
+              'warningMessage', 'warningAt', 'email', 'createdAt'
+            ]) &&
+            isValidOwnerTrespassUpdate()) ||
           (isAdmin() && areImmutableFieldsUnchanged(['createdAt']))
         );
 
       allow delete: if isAdmin();
     }
 
-    // 2. NCLEX-RN practice questions
+    // 2. Payment proofs (student-submitted, admin-reviewed)
+    match /payments/{paymentId} {
+      allow read: if isDocOwner() || isAdmin();
+
+      allow create: if isAuthenticated() &&
+        uidUnchanged() &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status == 'pending' &&
+        !('reviewedAt' in request.resource.data) &&
+        !('reviewedBy' in request.resource.data) &&
+        isValidPayment(request.resource.data);
+
+      allow update: if isAdmin() &&
+        uidNotModified() &&
+        isValidPayment(request.resource.data) &&
+        areImmutableFieldsUnchanged([
+          'uid', 'email', 'studentName', 'planId', 'planName', 'durationDays',
+          'currency', 'amount', 'bankUsed', 'reference', 'createdAt'
+        ]);
+
+      allow delete: if isAdmin();
+    }
+
+    // 3. IP trespass security alerts (student-logged on geo-region change, admin-only read/resolve)
+    match /securityAlerts/{alertId} {
+      allow read: if isAdmin();
+
+      allow create: if isAuthenticated() &&
+        uidUnchanged() &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status == 'open' &&
+        !('actionNote' in request.resource.data) &&
+        !('resolvedAt' in request.resource.data) &&
+        !('resolvedBy' in request.resource.data) &&
+        isValidSecurityAlert(request.resource.data);
+
+      allow update: if isAdmin() &&
+        uidNotModified() &&
+        isValidSecurityAlert(request.resource.data) &&
+        areImmutableFieldsUnchanged([
+          'uid', 'email', 'studentName',
+          'previousIp', 'previousRegion', 'previousRegionLabel',
+          'newIp', 'newRegion', 'newRegionLabel', 'createdAt'
+        ]);
+
+      allow delete: if isAdmin();
+    }
+
+    // 4. Public website consultation/service inquiries (public create, admin-only read/update/delete)
+    match /inquiries/{inquiryId} {
+      allow read: if isAdmin();
+
+      allow create: if isValidInquiry(request.resource.data) &&
+        request.resource.data.status == 'new';
+
+      allow update: if isAdmin() &&
+        isValidInquiry(request.resource.data) &&
+        areImmutableFieldsUnchanged([
+          'name', 'email', 'phone', 'country',
+          'serviceId', 'serviceTitle', 'message', 'createdAt'
+        ]);
+
+      allow delete: if isAdmin();
+    }
+
+    // 5. NCLEX-RN practice questions (paid-only: active students see published; reviewers/admins see all)
     match /questions/{questionId} {
-      // Published free questions are readable for Phase 1 prototype;
-      // published premium questions require a premium plan;
-      // reviewers and admins can read all questions regardless of status.
       allow read: if (
-          resource.data.status == 'published' &&
-          (resource.data.access == 'free' || hasPremiumPlan())
+          resource.data.status == 'published' && isActiveStudent()
         ) || isReviewer();
 
       allow create: if isAdmin() && isValidQuestion(request.resource.data, questionId);
 
-      // Admins can update any field (validated); reviewers can only update review metadata.
+      // Admins can update any validated field; reviewers can only update review metadata.
       allow update: if isValidQuestion(request.resource.data, questionId) &&
         (
           isAdmin() ||
@@ -384,18 +644,18 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // 3. NGN Case Studies (publicly readable metadata, admin-only writes)
+    // 6. NGN Case Studies (paid-only: active students, reviewers, or admins; admin-only writes)
     match /caseStudies/{caseStudyId} {
-      allow read: if true;
+      allow read: if isActiveStudent() || isReviewer();
       allow create, update: if isAdmin() && isValidCaseStudy(request.resource.data, caseStudyId);
       allow delete: if isAdmin();
     }
 
-    // 4. Student quiz/exam attempts (owner-scoped, immutable after creation)
+    // 7. Student quiz/exam attempts (owner-scoped, immutable after creation)
     match /attempts/{attemptId} {
       allow read: if isDocOwner() || isAdmin();
 
-      allow create: if isAuthenticated() &&
+      allow create: if (isActiveStudent() || isReviewer()) &&
         uidUnchanged() &&
         request.resource.data.uid == request.auth.uid &&
         isValidAttempt(request.resource.data);
@@ -405,7 +665,7 @@ service cloud.firestore {
       allow delete: if isDocOwner() || isAdmin();
     }
 
-    // 5. Default deny all other collections and subcollections
+    // 8. Default deny all other collections and subcollections
     match /{document=**} {
       allow read, write: if false;
     }

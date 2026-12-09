@@ -1,94 +1,171 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { loadQuestions } from '../lib/store';
+import { SERVICES, SITE_CONTACT, SUBSCRIPTION_PLANS, TEAM_MEMBERS } from '../config/siteConfig';
+import { useAuth } from '../contexts/AuthContext';
 
 export function HomePage() {
-  const [stats, setStats] = useState({ total: 80, categories: 8, caseStudies: 2 });
-
-  useEffect(() => {
-    loadQuestions({ includeAllStatuses: true }).then(({ questions, caseStudies }) => {
-      const categories = new Set(questions.map((q) => q.clientNeed)).size;
-      setStats({ total: questions.length, categories, caseStudies: caseStudies.length });
-    });
-  }, []);
+  const { user, hasActiveAccess, isAdmin } = useAuth();
 
   return (
     <div className="container stack-lg">
       <section className="hero">
         <div className="hero-copy">
-          <span className="eyebrow">Next Generation NCLEX-RN® Prep</span>
-          <h1>Practice clinical judgment before exam day.</h1>
+          <span className="eyebrow">POGI Academy · Global Nursing & Travel Hub</span>
+          <h1>Pass NCLEX-RN. Register Abroad. Relocate with Confidence.</h1>
           <p className="lead">
-            POGI Academy gives nursing students original NCLEX-RN practice questions across all 8
-            Client Needs categories, complete with Next Generation item types, unfolding case
-            studies, and option-by-option rationales reviewed by a Registered Nurse.
+            POGI Academy combines Next Generation NCLEX-RN exam preparation with end-to-end
+            international nursing registration (Canada CNO, US BON, CGFNS), IELTS coaching, visa
+            applications, travel & flight bookings, and immigration pathways.
           </p>
           <div className="hero-actions">
-            <Link to="/practice" className="btn btn-primary btn-lg">
-              Start practicing
+            {hasActiveAccess ? (
+              <Link to="/practice" className="btn btn-primary btn-lg">
+                Open NCLEX-RN Portal
+              </Link>
+            ) : (
+              <Link to="/enroll" className="btn btn-primary btn-lg">
+                View Paid NCLEX Plans
+              </Link>
+            )}
+            <Link to="/services" className="btn btn-secondary btn-lg">
+              Explore All 8 Services
             </Link>
-            <Link to="/practice?mode=exam" className="btn btn-secondary btn-lg">
-              Take timed mock exam
-            </Link>
+            {!user && (
+              <Link to="/auth" className="btn btn-ghost btn-lg">
+                Student / Admin Login
+              </Link>
+            )}
+            {isAdmin && (
+              <Link to="/admin" className="btn btn-warn btn-lg">
+                Admin Dashboard
+              </Link>
+            )}
           </div>
         </div>
 
-        <div className="hero-card" aria-label="Question bank summary">
-          <h2>Question Bank</h2>
+        <div className="hero-card" aria-label="POGI Academy overview">
+          <h2>Why Nurses Choose POGI Academy</h2>
           <dl className="stat-grid">
             <div>
-              <dt>Practice items</dt>
-              <dd>{stats.total}</dd>
+              <dt>Exam Prep</dt>
+              <dd>NGN</dd>
             </div>
             <div>
-              <dt>Client Needs</dt>
-              <dd>{stats.categories}</dd>
+              <dt>Core Services</dt>
+              <dd>{SERVICES.length}</dd>
             </div>
             <div>
-              <dt>NGN item types</dt>
-              <dd>7</dd>
+              <dt>Access Plans</dt>
+              <dd>30–180d</dd>
             </div>
             <div>
-              <dt>Unfolding cases</dt>
-              <dd>{stats.caseStudies}</dd>
+              <dt>Target Bank</dt>
+              <dd>3,000+</dd>
             </div>
           </dl>
           <p className="muted small">
-            Free to practice right away—no sign-up required. Your scores and Client Needs progress
-            are saved automatically in your browser.
+            Paid student portal with IP-protected account security, RN-reviewed rationales, and
+            dedicated Nigerian & International payment options.
           </p>
         </div>
       </section>
 
-      <section className="feature-grid" aria-label="Key features">
-        <article className="card">
-          <h3>Every NGN item type</h3>
-          <p>
-            Practice multiple choice, SATA, ordered response, matrix/grid, drop-down cloze,
-            highlight, trend, bow-tie, and 6-step unfolding case studies.
+      <section className="stack-md">
+        <div className="section-head">
+          <div>
+            <h2>Our Services</h2>
+            <p className="muted">Everything you need from exam prep to international licensure and travel.</p>
+          </div>
+          <Link to="/services" className="btn btn-secondary btn-sm">
+            View all & inquire →
+          </Link>
+        </div>
+        <div className="feature-grid">
+          {SERVICES.map((svc) => (
+            <article key={svc.id} className="card">
+              <span className="tag">{svc.category}</span>
+              <h3 style={{ marginTop: '0.5rem' }}>{svc.title}</h3>
+              <p>{svc.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="stack-md">
+        <div className="section-head">
+          <div>
+            <h2>NCLEX-RN Paid Subscription Plans</h2>
+            <p className="muted">
+              Flexible 30-day to 180-day subscriptions modeled on global NCLEX standards. No free tier.
+            </p>
+          </div>
+          <Link to="/enroll" className="btn btn-primary btn-sm">
+            Bank Details & Enroll →
+          </Link>
+        </div>
+        <div className="plans-grid">
+          {SUBSCRIPTION_PLANS.map((plan) => (
+            <article key={plan.id} className="card plan-card">
+              <div className="plan-head">
+                <h3>{plan.name}</h3>
+                {plan.badge && <span className="badge badge-accent">{plan.badge}</span>}
+              </div>
+              <div className="plan-price">
+                <strong>₦{plan.priceNGN.toLocaleString()}</strong>
+                <span> · ${plan.priceUSD} USD</span>
+              </div>
+              <p className="muted small">{plan.durationDays} days full NGN question bank access</p>
+              <Link to="/enroll" className="btn btn-secondary btn-sm">
+                Subscribe
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="stack-md">
+        <div className="section-head">
+          <div>
+            <h2>Meet Our Team</h2>
+            <p className="muted">Led by Registered Nurses, IELTS educators, and global mobility advisors.</p>
+          </div>
+          <Link to="/team" className="btn btn-secondary btn-sm">
+            Full biographies →
+          </Link>
+        </div>
+        <div className="team-grid">
+          {TEAM_MEMBERS.map((m) => (
+            <article key={m.id} className="card team-card">
+              <div className="team-card-head">
+                <div className="team-avatar" aria-hidden="true">
+                  {m.initials}
+                </div>
+                <div>
+                  <h3 style={{ margin: 0 }}>{m.name}</h3>
+                  <div className="team-creds">{m.credentials}</div>
+                  <div className="team-role">{m.role}</div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="card cta-banner">
+        <div>
+          <h2>Questions about licensing, visas, or NCLEX enrollment?</h2>
+          <p className="muted">
+            Reach us at <strong>{SITE_CONTACT.email}</strong> or WhatsApp{' '}
+            <strong>{SITE_CONTACT.whatsappDisplay}</strong> ({SITE_CONTACT.officeLocation}).
           </p>
-        </article>
-        <article className="card">
-          <h3>NCSBN-style partial credit</h3>
-          <p>
-            SATA and highlight items use +/− scoring, while matrix, cloze, and bow-tie items award
-            partial credit per correct entry—just like the real exam.
-          </p>
-        </article>
-        <article className="card">
-          <h3>Rationale for every option</h3>
-          <p>
-            Learn not only why the right answer is correct, but why each distractor is wrong, with
-            study tips and clinical guideline references.
-          </p>
-        </article>
-        <article className="card">
-          <h3>Client Needs & NCJMM analytics</h3>
-          <p>
-            Track your accuracy across all 8 Client Needs categories and all 6 Clinical Judgment
-            Measurement Model steps to target weak areas.
-          </p>
-        </article>
+        </div>
+        <div className="hero-actions">
+          <Link to="/services#service-inquiry" className="btn btn-primary">
+            Book a Consultation
+          </Link>
+          <Link to="/enroll" className="btn btn-secondary">
+            Enroll Now
+          </Link>
+        </div>
       </section>
     </div>
   );

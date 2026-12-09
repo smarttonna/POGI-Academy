@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { SITE_CONTACT } from '../config/siteConfig';
 import { useAuth } from '../contexts/AuthContext';
 
 export function Layout({ children }: { children: ReactNode }) {
-  const { user, profile, demoMode, canReview, logOut } = useAuth();
+  const { user, profile, isAdmin, canReview, hasActiveAccess, logOut } = useAuth();
   const navigate = useNavigate();
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('pogi_theme');
@@ -27,6 +28,13 @@ export function Layout({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
 
+      {profile?.warningMessage && (
+        <div className="warning-banner" role="alert">
+          <strong>Account Notice:</strong> {profile.warningMessage}{' '}
+          <Link to="/account">View details</Link>
+        </div>
+      )}
+
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="brand">
@@ -35,14 +43,24 @@ export function Layout({ children }: { children: ReactNode }) {
             </span>
             <span className="brand-text">
               <strong>POGI Academy</strong>
-              <small>NCLEX-RN Practice</small>
+              <small>NCLEX-RN · Global Nursing · Travel</small>
             </span>
           </Link>
 
           <nav aria-label="Primary" className="main-nav">
-            <NavLink to="/practice">Practice</NavLink>
-            <NavLink to="/analytics">Progress</NavLink>
-            {!demoMode && canReview && <NavLink to="/review">RN Review</NavLink>}
+            <NavLink to="/services">Services</NavLink>
+            <NavLink to="/team">Team</NavLink>
+            <NavLink to="/enroll">Plans & Pay</NavLink>
+            {hasActiveAccess ? (
+              <>
+                <NavLink to="/practice">NCLEX Portal</NavLink>
+                <NavLink to="/analytics">Progress</NavLink>
+              </>
+            ) : (
+              user && <NavLink to="/account">My Account</NavLink>
+            )}
+            {isAdmin && <NavLink to="/admin">Admin</NavLink>}
+            {!isAdmin && canReview && <NavLink to="/review">RN Review</NavLink>}
           </nav>
 
           <div className="header-actions">
@@ -55,19 +73,20 @@ export function Layout({ children }: { children: ReactNode }) {
               {theme === 'light' ? 'Dark' : 'Light'}
             </button>
 
-            {!demoMode &&
-              (user ? (
-                <div className="user-chip">
-                  <span className="user-name">{profile?.displayName || user.email}</span>
-                  <button type="button" className="btn btn-ghost btn-sm" onClick={handleSignOut}>
-                    Sign out
-                  </button>
-                </div>
-              ) : (
-                <Link to="/auth" className="btn btn-primary btn-sm">
-                  Sign in
+            {user ? (
+              <div className="user-chip">
+                <Link to="/account" className="user-name">
+                  {profile?.displayName || user.email}
                 </Link>
-              ))}
+                <button type="button" className="btn btn-ghost btn-sm" onClick={handleSignOut}>
+                  Sign out
+                </button>
+              </div>
+            ) : (
+              <Link to="/auth" className="btn btn-primary btn-sm">
+                Sign in
+              </Link>
+            )}
           </div>
         </div>
       </header>
@@ -80,20 +99,21 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="container footer-inner">
           <div className="footer-top">
             <span>
-              <strong>POGI Academy</strong> — Original NCLEX-RN® practice questions reviewed by a
-              Registered Nurse.
+              <strong>{SITE_CONTACT.brandName}</strong> — {SITE_CONTACT.tagline} ·{' '}
+              {SITE_CONTACT.email} · {SITE_CONTACT.whatsappDisplay}
             </span>
-            {canReview && (
-              <Link to="/review" className="footer-review-link">
-                RN Review Panel
-              </Link>
-            )}
+            <div className="footer-links">
+              <Link to="/services">Services</Link>
+              <Link to="/team">Team</Link>
+              <Link to="/enroll">Plans & Payment</Link>
+              <Link to="/auth">Login</Link>
+            </div>
           </div>
           <p className="disclaimer">
             <strong>Disclaimer:</strong> NCLEX® and NCLEX-RN® are registered trademarks of the
             National Council of State Boards of Nursing, Inc. (NCSBN). POGI Academy is not
-            affiliated with, endorsed by, or sponsored by NCSBN. All questions are original
-            educational study materials and do not constitute clinical advice.
+            affiliated with, endorsed by, or sponsored by NCSBN. All practice questions are original
+            educational study materials and do not constitute clinical or legal immigration advice.
           </p>
         </div>
       </footer>

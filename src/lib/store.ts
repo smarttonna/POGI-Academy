@@ -11,7 +11,20 @@ import {
   where,
 } from 'firebase/firestore';
 import { db, firebaseEnabled } from './firebase';
-import type { Attempt, CaseStudy, Question, QuestionBatch, ReviewStatus } from '../types';
+import type {
+  AccountStatus,
+  Attempt,
+  CaseStudy,
+  IpInfo,
+  PaymentSubmission,
+  PlanId,
+  Question,
+  QuestionBatch,
+  ReviewStatus,
+  SecurityAlert,
+  ServiceInquiry,
+  UserProfile,
+} from '../types';
 
 const LOCAL_ATTEMPTS_KEY = 'pogi_academy_attempts_v1';
 const LOCAL_OVERRIDES_KEY = 'pogi_academy_review_overrides_v1';
@@ -70,9 +83,7 @@ export async function loadQuestions(options: {
   if (firebaseEnabled && db) {
     try {
       const qRef = collection(db, 'questions');
-      const qQuery = includeAllStatuses
-        ? query(qRef)
-        : query(qRef, where('status', '==', 'published'), where('access', '==', 'free'));
+      const qQuery = includeAllStatuses ? query(qRef) : query(qRef, where('status', '==', 'published'));
       const [qSnap, cSnap] = await Promise.all([
         getDocs(qQuery),
         getDocs(collection(db, 'caseStudies')),
@@ -86,7 +97,7 @@ export async function loadQuestions(options: {
         return { questions, caseStudies, source: 'firestore' };
       }
     } catch (err) {
-      console.warn('Firestore read failed, falling back to local question bank:', err);
+      console.warn('Firestore question read fell back to bundled bank:', err);
     }
   }
 
@@ -122,6 +133,8 @@ export async function updateQuestionReview(
   };
   writeLocalOverrides(overrides);
 }
+
+/* ---------- Attempts ---------- */
 
 export async function saveAttempt(attempt: Omit<Attempt, 'id'>, uid?: string): Promise<Attempt> {
   const localAttempt: Attempt = {
@@ -169,28 +182,65 @@ export async function loadAttempts(uid?: string): Promise<Attempt[]> {
   return readLocalAttempts();
 }
 
-export interface UserProfile {
-  uid: string;
-  email: string;
-  displayName: string;
-  role: 'student' | 'reviewer' | 'admin';
-  plan: 'free' | 'premium';
-  createdAt: string;
-  updatedAt: string;
+/* ---------- IP / Region Detection ---------- */
+
+export async function fetchClientIpInfo(): Promise<IpInfo> {
+  try {
+    const res = await fetch('/api/ip-info', { cache: 'no-store' });
+    if (res.ok) {
+      const data = (await res.json()) as IpInfo;
+      if (data?.ip) return data;
+    }
+  } catch {
+    // Local Vite dev server does not run Vercel /api routes; fall through to fallback.
+  }
+  return {
+    ip: '127.0.0.1',
+    country: 'LOCAL',
+    region: 'DEV',
+    city: 'Localhost',
+    regionKey: 'LOCAL:DEV',
+    regionLabel: 'Localhost (Dev)',
+    detectedAt: new Date().toISOString(),
+  };
+}
+
+/* ---------- Users, Subscriptions & IP Trespass ---------- */
+
+export function isSubscriptionActive(profile: UserProfile | null): boolean {
+  if (!profile) return false;
+  if (profile.role === 'admin' || profile.role === 'reviewer') return true;
+  if (profile.accountStatus !== 'active') return false;
+  if (!profile.subscriptionExpiresAt) return false;
+  return new Date(profile.subscriptionExpiresAt).getTime() > Date.now();
+}
+
+export function daysRemaining(profile: UserProfile | null): number {
+  if (!profile?.subscriptionExpiresAt) return 0;
+  const diff = new Date(profile.subscriptionExpiresAt).getTime() - Date.now();
+  return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
 }
 
 export async function ensureUserProfile(
   uid: string,
   email: string,
-  displayName: string
+  displayName: string,
+  phone = ''
 ): Promise<UserProfile> {
   const now = new Date().toISOString();
   const fallback: UserProfile = {
     uid,
     email,
     displayName: displayName || email.split('@')[0] || 'Student',
+    phone,
     role: 'student',
-    plan: 'free',
+    accountStatus: 'pending_payment',
+    subscriptionPlanId: null,
+    subscriptionStartedAt: null,
+    subscriptionExpiresAt: null,
+    trespassCount: 0,
+    warningMessage: '',
+    warningAt: null,
     createdAt: now,
     updatedAt: now,
   };
@@ -200,16 +250,263 @@ export async function ensureUserProfile(
   const ref = doc(db, 'users', uid);
   const snap = await getDoc(ref);
   if (snap.exists()) {
-    return { ...(snap.data() as Omit<UserProfile, 'uid'>), uid };
+    const data = snap.data() as Partial<UserProfile>;
+    return {
+      ...fallback,
+      ...data,
+      uid,
+      accountStatus: data.accountStatus ?? 'pending_payment',
+      trespassCount: data.trespassCount ?? 0,
+    };
   }
 
-  await setDoc(ref, {
+  const ipInfo = await fetchClientIpInfo();
+  const newUser: Omit<UserProfile, 'uid'> = {
     email: fallback.email,
     displayName: fallback.displayName,
+    phone,
     role: 'student',
-    plan: 'free',
+    accountStatus: 'pending_payment',
+    subscriptionPlanId: null,
+    subscriptionStartedAt: null,
+    subscriptionExpiresAt: null,
+    registeredIp: ipInfo.ip,
+    registeredRegion: ipInfo.regionKey,
+    registeredRegionLabel: ipInfo.regionLabel,
+    lastLoginIp: ipInfo.ip,
+    lastLoginRegion: ipInfo.regionKey,
+    lastLoginRegionLabel: ipInfo.regionLabel,
+    lastLoginAt: now,
+    trespassCount: 0,
+    warningMessage: '',
+    warningAt: null,
     createdAt: now,
     updatedAt: now,
+  };
+
+  await setDoc(ref, newUser);
+  return { ...newUser, uid };
+}
+
+/**
+ * Runs on student login: compares current geo-region against registered/last region.
+ * If different (and not local dev), creates a `securityAlerts` document for the Admin.
+ */
+export async function recordLoginAndCheckIp(profile: UserProfile): Promise<{
+  ipInfo: IpInfo;
+  trespassDetected: boolean;
+}> {
+  const ipInfo = await fetchClientIpInfo();
+  if (!firebaseEnabled || !db || profile.role === 'admin') {
+    return { ipInfo, trespassDetected: false };
+  }
+
+  const now = new Date().toISOString();
+  const prevRegion = profile.registeredRegion || profile.lastLoginRegion || '';
+  const prevRegionLabel = profile.registeredRegionLabel || profile.lastLoginRegionLabel || 'Unknown';
+  const prevIp = profile.lastLoginIp || profile.registeredIp || 'unknown';
+
+  const isRealRegion =
+    ipInfo.regionKey &&
+    ipInfo.regionKey !== 'Unknown:Unknown' &&
+    ipInfo.regionKey !== 'LOCAL:DEV';
+  const prevIsReal = prevRegion && prevRegion !== 'Unknown:Unknown' && prevRegion !== 'LOCAL:DEV';
+
+  const trespassDetected = Boolean(isRealRegion && prevIsReal && ipInfo.regionKey !== prevRegion);
+
+  const userPatch: Record<string, unknown> = {
+    lastLoginIp: ipInfo.ip,
+    lastLoginRegion: ipInfo.regionKey,
+    lastLoginRegionLabel: ipInfo.regionLabel,
+    lastLoginAt: now,
+    updatedAt: now,
+  };
+
+  if (!prevIsReal && isRealRegion) {
+    userPatch.registeredIp = ipInfo.ip;
+    userPatch.registeredRegion = ipInfo.regionKey;
+    userPatch.registeredRegionLabel = ipInfo.regionLabel;
+  }
+
+  if (trespassDetected) {
+    userPatch.trespassCount = (profile.trespassCount ?? 0) + 1;
+    try {
+      await addDoc(collection(db, 'securityAlerts'), {
+        uid: profile.uid,
+        email: profile.email,
+        studentName: profile.displayName,
+        previousIp: prevIp,
+        previousRegion: prevRegion,
+        previousRegionLabel: prevRegionLabel,
+        newIp: ipInfo.ip,
+        newRegion: ipInfo.regionKey,
+        newRegionLabel: ipInfo.regionLabel,
+        status: 'open',
+        createdAt: now,
+      });
+    } catch (err) {
+      console.warn('Could not write securityAlert:', err);
+    }
+  }
+
+  try {
+    await updateDoc(doc(db, 'users', profile.uid), userPatch);
+  } catch (err) {
+    console.warn('Could not update login IP telemetry:', err);
+  }
+
+  return { ipInfo, trespassDetected };
+}
+
+/* ---------- Payments ---------- */
+
+export async function submitPaymentProof(
+  data: Omit<PaymentSubmission, 'id' | 'status' | 'createdAt'>
+): Promise<string> {
+  if (!firebaseEnabled || !db) throw new Error('Firebase is not configured.');
+  const ref = await addDoc(collection(db, 'payments'), {
+    ...data,
+    status: 'pending',
+    createdAt: new Date().toISOString(),
   });
-  return fallback;
+  return ref.id;
+}
+
+export async function loadMyPayments(uid: string): Promise<PaymentSubmission[]> {
+  if (!firebaseEnabled || !db) return [];
+  const snap = await getDocs(
+    query(collection(db, 'payments'), where('uid', '==', uid), orderBy('createdAt', 'desc'))
+  );
+  return snap.docs.map((d) => ({ ...(d.data() as Omit<PaymentSubmission, 'id'>), id: d.id }));
+}
+
+/* ---------- Service Inquiries ---------- */
+
+export async function submitServiceInquiry(
+  data: Omit<ServiceInquiry, 'id' | 'status' | 'createdAt'>
+): Promise<string> {
+  if (!firebaseEnabled || !db) throw new Error('Firebase is not configured.');
+  const ref = await addDoc(collection(db, 'inquiries'), {
+    ...data,
+    status: 'new',
+    createdAt: new Date().toISOString(),
+  });
+  return ref.id;
+}
+
+/* ---------- Admin Queries & Actions ---------- */
+
+export async function adminLoadAllUsers(): Promise<UserProfile[]> {
+  if (!firebaseEnabled || !db) return [];
+  const snap = await getDocs(query(collection(db, 'users'), orderBy('createdAt', 'desc')));
+  return snap.docs.map((d) => ({ ...(d.data() as Omit<UserProfile, 'uid'>), uid: d.id }));
+}
+
+export async function adminLoadPayments(): Promise<PaymentSubmission[]> {
+  if (!firebaseEnabled || !db) return [];
+  const snap = await getDocs(query(collection(db, 'payments'), orderBy('createdAt', 'desc')));
+  return snap.docs.map((d) => ({ ...(d.data() as Omit<PaymentSubmission, 'id'>), id: d.id }));
+}
+
+export async function adminLoadSecurityAlerts(): Promise<SecurityAlert[]> {
+  if (!firebaseEnabled || !db) return [];
+  const snap = await getDocs(query(collection(db, 'securityAlerts'), orderBy('createdAt', 'desc')));
+  return snap.docs.map((d) => ({ ...(d.data() as Omit<SecurityAlert, 'id'>), id: d.id }));
+}
+
+export async function adminLoadInquiries(): Promise<ServiceInquiry[]> {
+  if (!firebaseEnabled || !db) return [];
+  const snap = await getDocs(query(collection(db, 'inquiries'), orderBy('createdAt', 'desc')));
+  return snap.docs.map((d) => ({ ...(d.data() as Omit<ServiceInquiry, 'id'>), id: d.id }));
+}
+
+export async function adminActivateSubscription(
+  uid: string,
+  planId: PlanId,
+  durationDays: number
+): Promise<void> {
+  if (!firebaseEnabled || !db) return;
+  const now = new Date();
+  const expires = new Date(now.getTime() + durationDays * 24 * 60 * 60 * 1000);
+  await updateDoc(doc(db, 'users', uid), {
+    accountStatus: 'active',
+    subscriptionPlanId: planId,
+    subscriptionStartedAt: now.toISOString(),
+    subscriptionExpiresAt: expires.toISOString(),
+    updatedAt: now.toISOString(),
+  });
+}
+
+export async function adminApprovePayment(
+  payment: PaymentSubmission,
+  reviewerEmail: string
+): Promise<void> {
+  if (!firebaseEnabled || !db) return;
+  const now = new Date().toISOString();
+  await adminActivateSubscription(payment.uid, payment.planId, payment.durationDays);
+  await updateDoc(doc(db, 'payments', payment.id), {
+    status: 'approved',
+    reviewedAt: now,
+    reviewedBy: reviewerEmail,
+  });
+}
+
+export async function adminRejectPayment(paymentId: string, reviewerEmail: string): Promise<void> {
+  if (!firebaseEnabled || !db) return;
+  await updateDoc(doc(db, 'payments', paymentId), {
+    status: 'rejected',
+    reviewedAt: new Date().toISOString(),
+    reviewedBy: reviewerEmail,
+  });
+}
+
+export async function adminSetAccountStatus(
+  uid: string,
+  accountStatus: AccountStatus,
+  warningMessage?: string
+): Promise<void> {
+  if (!firebaseEnabled || !db) return;
+  const now = new Date().toISOString();
+  const patch: Record<string, unknown> = {
+    accountStatus,
+    updatedAt: now,
+  };
+  if (warningMessage !== undefined) {
+    patch.warningMessage = warningMessage;
+    patch.warningAt = warningMessage ? now : null;
+  }
+  await updateDoc(doc(db, 'users', uid), patch);
+}
+
+export async function adminSendWarning(uid: string, message: string): Promise<void> {
+  if (!firebaseEnabled || !db) return;
+  const now = new Date().toISOString();
+  await updateDoc(doc(db, 'users', uid), {
+    warningMessage: message,
+    warningAt: now,
+    updatedAt: now,
+  });
+}
+
+export async function adminResolveSecurityAlert(
+  alertId: string,
+  status: SecurityAlert['status'],
+  reviewerEmail: string,
+  actionNote = ''
+): Promise<void> {
+  if (!firebaseEnabled || !db) return;
+  await updateDoc(doc(db, 'securityAlerts', alertId), {
+    status,
+    actionNote,
+    resolvedAt: new Date().toISOString(),
+    resolvedBy: reviewerEmail,
+  });
+}
+
+export async function adminUpdateInquiryStatus(
+  inquiryId: string,
+  status: ServiceInquiry['status']
+): Promise<void> {
+  if (!firebaseEnabled || !db) return;
+  await updateDoc(doc(db, 'inquiries', inquiryId), { status });
 }

@@ -8,6 +8,7 @@ export function AuthPage() {
 
   const [tab, setTab] = useState<'signin' | 'signup'>('signin');
   const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -18,11 +19,10 @@ export function AuthPage() {
     return (
       <div className="container narrow">
         <div className="card stack-sm">
-          <h1>Accounts (Demo Mode)</h1>
+          <h1>Firebase Not Configured</h1>
           <p>
-            Firebase Authentication is ready in code, but your <code>.env.local</code> Firebase
-            keys are not set yet. Once you connect your Firebase project, students can sign in with
-            Email/Password or Google here.
+            Add your <code>VITE_FIREBASE_*</code> environment variables in Vercel (or{' '}
+            <code>.env.local</code>) to enable Student & Admin login.
           </p>
         </div>
       </div>
@@ -35,11 +35,12 @@ export function AuthPage() {
     setBusy(true);
     try {
       if (tab === 'signup') {
-        await signUpEmail(name, email, password);
+        await signUpEmail(name, email, password, phone);
+        navigate('/enroll');
       } else {
         await signInEmail(email, password);
+        navigate('/account');
       }
-      navigate('/practice');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed. Please try again.');
     } finally {
@@ -52,7 +53,7 @@ export function AuthPage() {
     setBusy(true);
     try {
       await signInGoogle();
-      navigate('/practice');
+      navigate('/account');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Google sign-in failed.');
     } finally {
@@ -74,7 +75,7 @@ export function AuthPage() {
               setError('');
             }}
           >
-            Sign in
+            Student / Admin Sign in
           </button>
           <button
             type="button"
@@ -86,13 +87,20 @@ export function AuthPage() {
               setError('');
             }}
           >
-            Create account
+            New Student Register
           </button>
         </div>
 
-        <h1 className="auth-title">
-          {tab === 'signin' ? 'Welcome back to POGI Academy' : 'Create your POGI Academy account'}
-        </h1>
+        <div>
+          <h1 className="auth-title">
+            {tab === 'signin' ? 'Sign in to POGI Academy' : 'Create your Student Account'}
+          </h1>
+          <p className="muted small" style={{ marginTop: '0.25rem' }}>
+            {tab === 'signin'
+              ? 'Students and Admins sign in here. Logins are protected by IP/region security monitoring.'
+              : 'Register first, then choose a paid 30–180 day plan to unlock the NCLEX-RN Question Bank.'}
+          </p>
+        </div>
 
         {error && (
           <div className="alert-error" role="alert">
@@ -102,18 +110,33 @@ export function AuthPage() {
 
         <form className="stack-sm" onSubmit={handleSubmit}>
           {tab === 'signup' && (
-            <div className="field">
-              <label htmlFor="full-name">Full name</label>
-              <input
-                id="full-name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
+            <>
+              <div className="field">
+                <label htmlFor="full-name">Full name</label>
+                <input
+                  id="full-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="phone">Phone / WhatsApp number</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="+234…"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+              </div>
+            </>
           )}
 
           <div className="field">
@@ -157,7 +180,7 @@ export function AuthPage() {
           </div>
 
           <button type="submit" className="btn btn-primary btn-lg" disabled={busy}>
-            {busy ? 'Please wait…' : tab === 'signin' ? 'Sign in' : 'Create account'}
+            {busy ? 'Please wait…' : tab === 'signin' ? 'Sign in' : 'Create account & View Plans'}
           </button>
         </form>
 

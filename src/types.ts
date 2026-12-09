@@ -202,3 +202,93 @@ export interface Attempt {
   earned: number;
   max: number;
 }
+
+/* ---------- Accounts, Subscriptions, Payments & IP Trespass ---------- */
+
+export type UserRole = 'student' | 'reviewer' | 'admin';
+export type AccountStatus = 'pending_payment' | 'active' | 'on_hold' | 'blocked';
+export type PlanId = '30d' | '60d' | '90d' | '180d';
+
+export interface IpInfo {
+  ip: string;
+  country: string;
+  region: string;
+  city: string;
+  regionKey: string;
+  regionLabel: string;
+  detectedAt: string;
+}
+
+export interface UserProfile {
+  uid: string;
+  email: string;
+  displayName: string;
+  phone?: string;
+  role: UserRole;
+  accountStatus: AccountStatus;
+  subscriptionPlanId: PlanId | null;
+  subscriptionStartedAt: string | null;
+  subscriptionExpiresAt: string | null;
+  registeredIp?: string;
+  registeredRegion?: string;
+  registeredRegionLabel?: string;
+  lastLoginIp?: string;
+  lastLoginRegion?: string;
+  lastLoginRegionLabel?: string;
+  lastLoginAt?: string;
+  trespassCount: number;
+  warningMessage?: string;
+  warningAt?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PaymentSubmission {
+  id: string;
+  uid: string;
+  email: string;
+  studentName: string;
+  planId: PlanId;
+  planName: string;
+  durationDays: number;
+  currency: 'NGN' | 'USD' | 'GBP';
+  amount: number;
+  bankUsed: string;
+  reference: string;
+  notes?: string;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt: string;
+  reviewedAt?: string;
+  reviewedBy?: string;
+}
+
+export interface SecurityAlert {
+  id: string;
+  uid: string;
+  email: string;
+  studentName: string;
+  previousIp: string;
+  previousRegion: string;
+  previousRegionLabel: string;
+  newIp: string;
+  newRegion: string;
+  newRegionLabel: string;
+  status: 'open' | 'warned' | 'held' | 'blocked' | 'dismissed';
+  actionNote?: string;
+  createdAt: string;
+  resolvedAt?: string;
+  resolvedBy?: string;
+}
+
+export interface ServiceInquiry {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  country: string;
+  serviceId: string;
+  serviceTitle: string;
+  message: string;
+  status: 'new' | 'contacted' | 'resolved';
+  createdAt: string;
+}
