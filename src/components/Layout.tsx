@@ -6,14 +6,12 @@ import { useAuth } from '../contexts/AuthContext';
 export function Layout({ children }: { children: ReactNode }) {
   const { user, profile, isAdmin, canReview, hasActiveAccess, logOut } = useAuth();
   const navigate = useNavigate();
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const saved = localStorage.getItem('pogi_theme_v2');
-    return saved === 'dark' ? 'dark' : 'light';
-  });
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
 
   useEffect(() => {
+    localStorage.removeItem('pogi_theme');
+    localStorage.removeItem('pogi_theme_v2');
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem('pogi_theme_v2', theme);
   }, [theme]);
 
   const handleSignOut = async () => {
