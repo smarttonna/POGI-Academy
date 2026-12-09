@@ -59,7 +59,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </NavLink>
             <NavLink to="/services">Services</NavLink>
             <NavLink to="/team">Team</NavLink>
-            <NavLink to="/enroll">Plans &amp; Pay</NavLink>
+            <NavLink to="/plans">Plans &amp; Pay</NavLink>
             {hasActiveAccess ? (
               <>
                 <NavLink to="/practice">NCLEX Portal</NavLink>
@@ -126,7 +126,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </NavLink>
             <NavLink to="/services">Services</NavLink>
             <NavLink to="/team">Team</NavLink>
-            <NavLink to="/enroll">Plans &amp; Pay</NavLink>
+            <NavLink to="/plans">Plans &amp; Pay</NavLink>
             {hasActiveAccess ? (
               <>
                 <NavLink to="/practice">NCLEX Portal</NavLink>
@@ -182,7 +182,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <li><Link to="/">Home</Link></li>
               <li><Link to="/services">Services</Link></li>
               <li><Link to="/team">Our Team</Link></li>
-              <li><Link to="/enroll">Subscription Plans</Link></li>
+              <li><Link to="/plans">Subscription Plans</Link></li>
               <li><Link to="/auth">Student / Admin Login</Link></li>
             </ul>
           </div>

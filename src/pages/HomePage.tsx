@@ -8,6 +8,7 @@ import {
   TEAM_MEMBERS,
 } from '../config/siteConfig';
 import { useAuth } from '../contexts/AuthContext';
+import { useStartPlan } from '../lib/planFlow';
 
 const TESTIMONIALS = [
   {
@@ -41,7 +42,7 @@ const GUIDES = [
     image: '/images/photo-nclex-study.jpg',
     author: 'Nurse Chioma Okafor',
     avatar: '/images/team-1.jpg',
-    to: '/enroll',
+    to: '/plans',
   },
   {
     tag: 'Global Licensure',
@@ -66,6 +67,7 @@ const GUIDES = [
 export function HomePage() {
   const { user, hasActiveAccess, isAdmin } = useAuth();
   const navigate = useNavigate();
+  const startPlan = useStartPlan();
 
   const [quickGoal, setQuickGoal] = useState('nclex');
   const [quickDestination, setQuickDestination] = useState('Canada (CNO)');
@@ -74,7 +76,7 @@ export function HomePage() {
   const handleQuickAction = (e: React.FormEvent) => {
     e.preventDefault();
     if (quickGoal === 'nclex') {
-      navigate(hasActiveAccess ? '/practice' : '/enroll');
+      navigate(hasActiveAccess ? '/practice' : '/plans');
     } else {
       navigate('/services#service-inquiry');
     }
@@ -104,7 +106,7 @@ export function HomePage() {
                     Open NCLEX-RN Portal
                   </Link>
                 ) : (
-                  <Link to="/enroll" className="btn btn-primary btn-pill btn-lg">
+                  <Link to="/plans" className="btn btn-primary btn-pill btn-lg">
                     View Paid NCLEX Plans
                   </Link>
                 )}
@@ -241,7 +243,7 @@ export function HomePage() {
                 <span>NGN Item Types:</span>
                 <strong>All 7 Formats</strong>
               </div>
-              <Link to="/enroll" className="bento-cta-pill">
+              <Link to="/plans" className="bento-cta-pill">
                 <span>Get Started</span>
                 <span className="bento-arrow" aria-hidden="true">↗</span>
               </Link>
@@ -370,7 +372,7 @@ export function HomePage() {
             </ul>
 
             <div className="hero-actions">
-              <Link to="/enroll" className="btn btn-primary btn-pill">
+              <Link to="/plans" className="btn btn-primary btn-pill">
                 View Subscription Plans
               </Link>
               <Link to="/services#service-inquiry" className="btn btn-secondary btn-pill">
@@ -406,7 +408,7 @@ export function HomePage() {
               NCLEX-RN <span className="aqua-text">Subscription Plans</span>
             </h2>
           </div>
-          <Link to="/enroll" className="btn btn-primary btn-pill btn-sm">
+          <Link to="/plans" className="btn btn-primary btn-pill btn-sm">
             Bank Details &amp; Enroll →
           </Link>
         </div>
@@ -426,12 +428,13 @@ export function HomePage() {
                 <span> · ${plan.priceUSD} USD</span>
               </div>
               <p className="muted small">{plan.durationDays} days full NGN question bank access</p>
-              <Link
-                to="/enroll"
+              <button
+                type="button"
+                onClick={() => startPlan(plan.id)}
                 className={`btn btn-pill btn-sm ${plan.badge === 'Most Popular' ? 'btn-primary' : 'btn-secondary'}`}
               >
                 Subscribe Now
-              </Link>
+              </button>
             </article>
           ))}
         </div>
@@ -515,7 +518,7 @@ export function HomePage() {
             </p>
           </div>
           <div className="hero-actions">
-            <Link to="/enroll" className="btn btn-primary btn-pill btn-lg">
+            <Link to="/plans" className="btn btn-primary btn-pill btn-lg">
               Subscribe to NCLEX-RN
             </Link>
             <Link to="/services#service-inquiry" className="btn btn-outline-light btn-pill btn-lg">

@@ -43,7 +43,7 @@ export const PATHWAY_STAGES: PathwayStage[] = [
     image: '/images/photo-nclex-study.jpg',
     imageAlt: 'Nursing study desk with laptop, IELTS notes, and stethoscope',
     ctaLabel: 'View NCLEX Plans',
-    ctaTo: '/enroll',
+    ctaTo: '/plans',
   },
   {
     step: '02',

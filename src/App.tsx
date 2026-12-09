@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { AccountPage } from './pages/AccountPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { AuthPage } from './pages/AuthPage';
-import { EnrollPage } from './pages/EnrollPage';
+import { CheckoutPage } from './pages/CheckoutPage';
+import { PlansPage } from './pages/PlansPage';
 import { HomePage } from './pages/HomePage';
 import { PracticeSetupPage } from './pages/PracticeSetupPage';
 import { ResultsPage } from './pages/ResultsPage';
@@ -14,6 +15,18 @@ import { ReviewPage } from './pages/ReviewPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { SessionPage } from './pages/SessionPage';
 import { TeamPage } from './pages/TeamPage';
+
+function RequireLogin({ children }: { children: ReactNode }) {
+  const { user, profile, loading } = useAuth();
+  const location = useLocation();
+  if (loading) return <div className="container"><div className="card">Loading…</div></div>;
+  if (!user) {
+    const next = encodeURIComponent(location.pathname + location.search);
+    return <Navigate to={`/auth?next=${next}`} replace />;
+  }
+  if (!profile) return <div className="container"><div className="card">Loading your account…</div></div>;
+  return <>{children}</>;
+}
 
 function RequireActiveStudent({ children }: { children: ReactNode }) {
   const { user, loading, hasActiveAccess } = useAuth();
@@ -49,7 +62,23 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/team" element={<TeamPage />} />
-            <Route path="/enroll" element={<EnrollPage />} />
+            <Route path="/enroll" element={<Navigate to="/plans" replace />} />
+            <Route
+              path="/plans"
+              element={
+                <RequireLogin>
+                  <PlansPage />
+                </RequireLogin>
+              }
+            />
+            <Route
+              path="/checkout/:planId"
+              element={
+                <RequireLogin>
+                  <CheckoutPage />
+                </RequireLogin>
+              }
+            />
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/account" element={<AccountPage />} />
 

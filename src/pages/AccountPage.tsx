@@ -28,7 +28,7 @@ export function AccountPage() {
             <Link to="/auth" className="btn btn-primary">
               Sign in / Create Account
             </Link>
-            <Link to="/enroll" className="btn btn-secondary">
+            <Link to="/plans" className="btn btn-secondary">
               View Plans & Bank Details
             </Link>
           </div>
@@ -147,7 +147,7 @@ export function AccountPage() {
             </>
           ) : (
             profile.accountStatus !== 'blocked' && (
-              <Link to="/enroll" className="btn btn-primary">
+              <Link to="/plans" className="btn btn-primary">
                 Pay & Activate Subscription
               </Link>
             )

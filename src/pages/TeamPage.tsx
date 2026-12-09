@@ -53,7 +53,7 @@ export function TeamPage() {
           </p>
         </div>
         <div className="hero-actions">
-          <Link to="/enroll" className="btn btn-gold btn-lg">
+          <Link to="/plans" className="btn btn-gold btn-lg">
             View NCLEX-RN Plans
           </Link>
           <Link to="/services" className="btn btn-outline-light btn-lg">

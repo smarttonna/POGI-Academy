@@ -1,10 +1,15 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { CheckoutSteps } from '../components/CheckoutSteps';
 import { useAuth } from '../contexts/AuthContext';
+import { safeNext } from '../lib/planFlow';
 
 export function AuthPage() {
-  const { demoMode, signInEmail, signUpEmail, signInGoogle } = useAuth();
+  const { user, demoMode, signInEmail, signUpEmail, signInGoogle } = useAuth();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const next = safeNext(params.get('next'));
+  const fromPlanFlow = Boolean(next && next.startsWith('/plans'));
 
   const [tab, setTab] = useState<'signin' | 'signup'>('signin');
   const [name, setName] = useState('');
@@ -14,6 +19,11 @@ export function AuthPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  // Already logged in? Skip straight to where they were going.
+  useEffect(() => {
+    if (user) navigate(next ?? '/account', { replace: true });
+  }, [user, next, navigate]);
 
   if (demoMode) {
     return (
@@ -29,6 +39,8 @@ export function AuthPage() {
     );
   }
 
+  const afterAuth = () => navigate(next ?? (tab === 'signup' ? '/plans' : '/account'), { replace: true });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -36,11 +48,10 @@ export function AuthPage() {
     try {
       if (tab === 'signup') {
         await signUpEmail(name, email, password, phone);
-        navigate('/enroll');
       } else {
         await signInEmail(email, password);
-        navigate('/account');
       }
+      afterAuth();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed. Please try again.');
     } finally {
@@ -53,7 +64,7 @@ export function AuthPage() {
     setBusy(true);
     try {
       await signInGoogle();
-      navigate('/account');
+      afterAuth();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Google sign-in failed.');
     } finally {
@@ -62,7 +73,9 @@ export function AuthPage() {
   };
 
   return (
-    <div className="container narrow">
+    <div className="container narrow checkout-page stack-lg">
+      {fromPlanFlow && <CheckoutSteps current={1} />}
+
       <div className="card auth-card stack-md">
         <div className="tabs" role="tablist" aria-label="Account mode">
           <button
@@ -75,7 +88,7 @@ export function AuthPage() {
               setError('');
             }}
           >
-            Student / Admin Sign in
+            Log in
           </button>
           <button
             type="button"
@@ -87,18 +100,22 @@ export function AuthPage() {
               setError('');
             }}
           >
-            New Student Register
+            Create account
           </button>
         </div>
 
         <div>
-          <h1 className="auth-title">
-            {tab === 'signin' ? 'Sign in to POGI Academy' : 'Create your Student Account'}
+          <h1 className="auth-title serif-heading">
+            {tab === 'signin' ? 'Welcome back' : 'Create your student account'}
           </h1>
           <p className="muted small" style={{ marginTop: '0.25rem' }}>
-            {tab === 'signin'
-              ? 'Students and Admins sign in here. Logins are protected by IP/region security monitoring.'
-              : 'Register first, then choose a paid 30–180 day plan to unlock the NCLEX-RN Question Bank.'}
+            {fromPlanFlow
+              ? tab === 'signin'
+                ? 'Log in to choose your plan and pay.'
+                : 'Create your account, then choose your plan and pay.'
+              : tab === 'signin'
+                ? 'Students and Admins log in here. Logins are protected by IP/region security monitoring.'
+                : 'Register first, then choose a paid 30–180 day plan to unlock the NCLEX-RN Question Bank.'}
           </p>
         </div>
 
@@ -179,8 +196,16 @@ export function AuthPage() {
             />
           </div>
 
-          <button type="submit" className="btn btn-primary btn-lg" disabled={busy}>
-            {busy ? 'Please wait…' : tab === 'signin' ? 'Sign in' : 'Create account & View Plans'}
+          <button type="submit" className="btn btn-primary btn-pill btn-lg" disabled={busy}>
+            {busy
+              ? 'Please wait…'
+              : tab === 'signin'
+                ? fromPlanFlow
+                  ? 'Log in & choose plan'
+                  : 'Log in'
+                : fromPlanFlow
+                  ? 'Create account & choose plan'
+                  : 'Create account'}
           </button>
         </form>
 
@@ -188,7 +213,7 @@ export function AuthPage() {
           <span>or</span>
         </div>
 
-        <button type="button" className="btn btn-secondary btn-lg" disabled={busy} onClick={handleGoogle}>
+        <button type="button" className="btn btn-secondary btn-pill btn-lg" disabled={busy} onClick={handleGoogle}>
           Continue with Google
         </button>
       </div>
