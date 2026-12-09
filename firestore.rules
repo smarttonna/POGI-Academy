@@ -3,19 +3,14 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ===============================================================
-    // Assumed Data Model (POGI Academy)
-    // ===============================================================
-    // - users/{uid}: UserProfile (PII: email, phone, IP/region; role, accountStatus, subscription*, trespassCount, warning*)
-    // - payments/{paymentId}: PaymentSubmission (student-submitted proof, admin-reviewed)
-    // - securityAlerts/{alertId}: SecurityAlert (IP geo-region change alert, admin-only read/resolve)
-    // - inquiries/{inquiryId}: ServiceInquiry (public website form create, admin-only read/update/delete)
-    // - questions/{questionId}: NCLEX-RN Question (paid-only read for active students; reviewer/admin manage)
+    // Assumed Data Model (POGI Academy):
+    // - users/{uid}: UserProfile (PII: email, phone, IP/region; role, accountStatus, subscription*, trespassCount)
+    // - payments/{paymentId}: PaymentSubmission (student proof, admin-reviewed)
+    // - securityAlerts/{alertId}: SecurityAlert (IP geo-region change, admin-only read/resolve)
+    // - inquiries/{inquiryId}: ServiceInquiry (public create, admin-only read/update/delete)
+    // - questions/{questionId}: NCLEX-RN Question (paid-only read; reviewer/admin manage)
     // - caseStudies/{caseStudyId}: NGN CaseStudy (paid-only read; admin write)
     // - attempts/{attemptId}: Attempt (active student create; owner/admin read/delete; immutable)
-    // ===============================================================
-
-    // --- Core Auth & Role Helpers ---
 
     function isAuth() {
       return request.auth != null;
@@ -25,264 +20,125 @@ service cloud.firestore {
       return isAuth() && request.auth.uid == uid;
     }
 
-    function isDocOwner() {
-      return isAuth() && request.auth.uid == resource.data.uid;
-    }
-
-    function userPath() {
-      return /databases/$(database)/documents/users/$(request.auth.uid);
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
     }
 
     function isAdmin() {
-      return isAuth() && (
-        request.auth.token.get('admin', false) == true ||
-        request.auth.token.get('role', '') == 'admin' ||
-        (exists(userPath()) && get(userPath()).data.get('role', '') == 'admin')
-      );
+      return isAuth() && userRole() == 'admin';
     }
 
     function isReviewer() {
-      return isAdmin() || (
-        isAuth() && (
-          request.auth.token.get('role', '') == 'reviewer' ||
-          (exists(userPath()) && get(userPath()).data.get('role', '') == 'reviewer')
-        )
-      );
+      return isAuth() && userRole() in ['admin', 'reviewer'];
     }
 
     function isActiveStudent() {
       return isAuth() &&
-        exists(userPath()) &&
-        get(userPath()).data.get('accountStatus', '') == 'active';
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.accountStatus == 'active';
     }
-
-    function str(v, minLen, maxLen) {
-      return v is string && v.size() >= minLen && v.size() <= maxLen;
-    }
-
-    function optStr(d, k, maxLen) {
-      return !(k in d) || (d[k] is string && d[k].size() <= maxLen);
-    }
-
-    function ts(v) {
-      return v is timestamp || (v is string && v.size() >= 10 && v.size() <= 40);
-    }
-
-    function unchanged(fields) {
-      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
-    }
-
-    // --- Domain Validators (called on both create and update) ---
 
     function isValidUser(d) {
-      return d.keys().hasOnly([
-          'email', 'displayName', 'phone', 'role', 'accountStatus',
-          'subscriptionPlanId', 'subscriptionStartedAt', 'subscriptionExpiresAt',
-          'registeredIp', 'registeredRegion', 'registeredRegionLabel',
-          'lastLoginIp', 'lastLoginRegion', 'lastLoginRegionLabel', 'lastLoginAt',
-          'trespassCount', 'warningMessage', 'warningAt', 'createdAt', 'updatedAt'
-        ]) &&
-        d.keys().hasAll([
-          'email', 'displayName', 'role', 'accountStatus',
-          'subscriptionPlanId', 'subscriptionStartedAt', 'subscriptionExpiresAt',
-          'trespassCount', 'createdAt', 'updatedAt'
-        ]) &&
-        str(d.email, 3, 320) && str(d.displayName, 1, 100) && optStr(d, 'phone', 40) &&
+      return d.email is string && d.email.size() <= 320 &&
+        d.displayName is string && d.displayName.size() > 0 && d.displayName.size() <= 100 &&
         d.role in ['student', 'reviewer', 'admin'] &&
         d.accountStatus in ['pending_payment', 'active', 'on_hold', 'blocked'] &&
-        (d.subscriptionPlanId == null || d.subscriptionPlanId in ['30d', '60d', '90d', '180d']) &&
-        (d.subscriptionStartedAt == null || ts(d.subscriptionStartedAt)) &&
-        (d.subscriptionExpiresAt == null || ts(d.subscriptionExpiresAt)) &&
-        optStr(d, 'registeredIp', 64) && optStr(d, 'registeredRegion', 100) && optStr(d, 'registeredRegionLabel', 150) &&
-        optStr(d, 'lastLoginIp', 64) && optStr(d, 'lastLoginRegion', 100) && optStr(d, 'lastLoginRegionLabel', 150) &&
-        (!('lastLoginAt' in d) || ts(d.lastLoginAt)) &&
-        d.trespassCount is int && d.trespassCount >= 0 && d.trespassCount <= 10000 &&
-        optStr(d, 'warningMessage', 2000) &&
-        (!('warningAt' in d) || d.warningAt == null || ts(d.warningAt)) &&
-        ts(d.createdAt) && ts(d.updatedAt);
+        d.trespassCount is int && d.trespassCount >= 0 && d.trespassCount <= 10000;
     }
 
     function isValidPayment(d) {
-      return d.keys().hasOnly([
-          'uid', 'email', 'studentName', 'planId', 'planName', 'durationDays',
-          'currency', 'amount', 'bankUsed', 'reference', 'notes',
-          'status', 'createdAt', 'reviewedAt', 'reviewedBy'
-        ]) &&
-        d.keys().hasAll([
-          'uid', 'email', 'studentName', 'planId', 'planName', 'durationDays',
-          'currency', 'amount', 'bankUsed', 'reference', 'status', 'createdAt'
-        ]) &&
-        str(d.uid, 1, 128) && str(d.email, 3, 320) && str(d.studentName, 1, 120) &&
-        d.planId in ['30d', '60d', '90d', '180d'] && str(d.planName, 1, 120) &&
-        d.durationDays in [30, 60, 90, 180] &&
+      return d.uid is string && d.uid.size() > 0 && d.uid.size() <= 128 &&
+        d.planId in ['30d', '60d', '90d', '180d'] &&
         d.currency in ['NGN', 'USD', 'GBP'] &&
         d.amount is number && d.amount > 0 && d.amount <= 100000000 &&
-        str(d.bankUsed, 1, 150) && str(d.reference, 1, 200) && optStr(d, 'notes', 1000) &&
-        d.status in ['pending', 'approved', 'rejected'] && ts(d.createdAt) &&
-        (!('reviewedAt' in d) || ts(d.reviewedAt)) && optStr(d, 'reviewedBy', 320);
+        d.reference is string && d.reference.size() > 0 && d.reference.size() <= 200 &&
+        d.status in ['pending', 'approved', 'rejected'];
     }
 
     function isValidAlert(d) {
-      return d.keys().hasOnly([
-          'uid', 'email', 'studentName',
-          'previousIp', 'previousRegion', 'previousRegionLabel',
-          'newIp', 'newRegion', 'newRegionLabel',
-          'status', 'actionNote', 'createdAt', 'resolvedAt', 'resolvedBy'
-        ]) &&
-        d.keys().hasAll([
-          'uid', 'email', 'studentName',
-          'previousIp', 'previousRegion', 'previousRegionLabel',
-          'newIp', 'newRegion', 'newRegionLabel', 'status', 'createdAt'
-        ]) &&
-        str(d.uid, 1, 128) && str(d.email, 3, 320) && str(d.studentName, 1, 120) &&
-        str(d.previousIp, 1, 64) && str(d.previousRegion, 1, 100) && str(d.previousRegionLabel, 1, 150) &&
-        str(d.newIp, 1, 64) && str(d.newRegion, 1, 100) && str(d.newRegionLabel, 1, 150) &&
-        d.status in ['open', 'warned', 'held', 'blocked', 'dismissed'] && ts(d.createdAt) &&
-        optStr(d, 'actionNote', 2000) && (!('resolvedAt' in d) || ts(d.resolvedAt)) && optStr(d, 'resolvedBy', 320);
+      return d.uid is string && d.uid.size() > 0 && d.uid.size() <= 128 &&
+        d.status in ['open', 'warned', 'held', 'blocked', 'dismissed'];
     }
 
     function isValidInquiry(d) {
-      return d.keys().hasOnly([
-          'name', 'email', 'phone', 'country',
-          'serviceId', 'serviceTitle', 'message', 'status', 'createdAt'
-        ]) &&
-        d.keys().hasAll([
-          'name', 'email', 'phone', 'country',
-          'serviceId', 'serviceTitle', 'message', 'status', 'createdAt'
-        ]) &&
-        str(d.name, 1, 120) && str(d.email, 3, 320) && str(d.phone, 0, 40) && str(d.country, 0, 100) &&
-        str(d.serviceId, 1, 64) && str(d.serviceTitle, 1, 150) && str(d.message, 0, 3000) &&
-        d.status in ['new', 'contacted', 'resolved'] && ts(d.createdAt);
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 120 &&
+        d.email is string && d.email.size() <= 320 &&
+        d.serviceId is string && d.serviceId.size() <= 64 &&
+        d.message is string && d.message.size() <= 3000 &&
+        d.status in ['new', 'contacted', 'resolved'];
     }
-
-    function isValidQuestion(d, qId) {
-      return d.keys().hasOnly([
-          'id', 'version', 'status', 'access', 'type', 'label',
-          'caseStudyId', 'caseStep', 'clientNeed', 'ncjmmStep',
-          'topic', 'difficulty', 'exhibit', 'stem', 'rationale',
-          'tip', 'references', 'reviewNotes', 'reviewedBy', 'reviewedAt',
-          'options', 'correct', 'items', 'correctOrder',
-          'mode', 'columns', 'rows', 'template', 'blanks',
-          'passageTitle', 'segments', 'condition', 'actions', 'parameters'
-        ]) &&
-        d.keys().hasAll([
-          'id', 'version', 'status', 'access', 'type',
-          'clientNeed', 'topic', 'difficulty', 'stem', 'rationale', 'references'
-        ]) &&
-        d.id == qId && str(d.id, 1, 64) &&
-        d.version is int && d.version >= 1 && d.version <= 1000 &&
-        d.status in ['draft', 'reviewed', 'published', 'rejected'] &&
-        d.access in ['free', 'premium'] &&
-        d.type in ['mcq', 'sata', 'ordered', 'matrix', 'cloze', 'highlight', 'bowtie'] &&
-        str(d.topic, 1, 150) && d.difficulty is int && d.difficulty >= 1 && d.difficulty <= 5 &&
-        str(d.stem, 1, 5000) && str(d.rationale, 1, 10000) &&
-        d.references is list && d.references.size() <= 20 &&
-        optStr(d, 'reviewNotes', 5000) && optStr(d, 'reviewedBy', 128) &&
-        (!('reviewedAt' in d) || ts(d.reviewedAt));
-    }
-
-    function isValidCaseStudy(d, id) {
-      return d.keys().hasOnly(['id', 'title', 'intro']) &&
-        d.keys().hasAll(['id', 'title', 'intro']) &&
-        d.id == id && str(d.id, 1, 64) && str(d.title, 1, 200) && str(d.intro, 1, 5000);
-    }
-
-    function isValidAttempt(d) {
-      return d.keys().hasOnly(['uid', 'mode', 'startedAt', 'finishedAt', 'durationSec', 'items', 'earned', 'max']) &&
-        d.keys().hasAll(['uid', 'mode', 'startedAt', 'finishedAt', 'durationSec', 'items', 'earned', 'max']) &&
-        str(d.uid, 1, 128) && d.mode in ['practice', 'exam'] &&
-        ts(d.startedAt) && ts(d.finishedAt) &&
-        d.durationSec is number && d.durationSec >= 0 && d.durationSec <= 86400 &&
-        d.items is list && d.items.size() <= 200 &&
-        d.earned is number && d.earned >= 0 && d.max is number && d.max >= 0 && d.max <= 10000 &&
-        d.earned <= d.max;
-    }
-
-    // --- Collection Rules ---
 
     match /users/{uid} {
       allow read: if isOwner(uid) || isAdmin();
-      allow create: if isAuth() && isValidUser(request.resource.data) && (
+      allow create: if isValidUser(request.resource.data) && (
         (isOwner(uid) &&
           request.resource.data.role == 'student' &&
           request.resource.data.accountStatus == 'pending_payment' &&
           request.resource.data.subscriptionPlanId == null &&
-          request.resource.data.subscriptionStartedAt == null &&
           request.resource.data.subscriptionExpiresAt == null &&
           request.resource.data.trespassCount == 0) ||
         isAdmin()
       );
-      allow update: if isAuth() && isValidUser(request.resource.data) && (
+      allow update: if isValidUser(request.resource.data) && (
         (isOwner(uid) &&
-          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-            'displayName', 'phone', 'registeredIp', 'registeredRegion', 'registeredRegionLabel',
-            'lastLoginIp', 'lastLoginRegion', 'lastLoginRegionLabel', 'lastLoginAt',
-            'trespassCount', 'updatedAt'
-          ]) &&
-          unchanged([
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny([
             'role', 'accountStatus', 'subscriptionPlanId', 'subscriptionStartedAt',
             'subscriptionExpiresAt', 'warningMessage', 'warningAt', 'email', 'createdAt'
           ]) &&
-          request.resource.data.trespassCount >= resource.data.get('trespassCount', 0) &&
-          request.resource.data.trespassCount <= resource.data.get('trespassCount', 0) + 1) ||
-        (isAdmin() && unchanged(['createdAt']))
+          request.resource.data.trespassCount >= resource.data.trespassCount &&
+          request.resource.data.trespassCount <= resource.data.trespassCount + 1) ||
+        isAdmin()
       );
       allow delete: if isAdmin();
     }
 
     match /payments/{paymentId} {
-      allow read: if isDocOwner() || isAdmin();
+      allow read: if isAuth() && (resource.data.uid == request.auth.uid || isAdmin());
       allow create: if isAuth() &&
         request.resource.data.uid == request.auth.uid &&
         request.resource.data.status == 'pending' &&
-        !('reviewedAt' in request.resource.data) && !('reviewedBy' in request.resource.data) &&
         isValidPayment(request.resource.data);
-      allow update: if isAdmin() && isValidPayment(request.resource.data) &&
-        unchanged(['uid', 'email', 'studentName', 'planId', 'planName', 'durationDays', 'currency', 'amount', 'bankUsed', 'reference', 'createdAt']);
+      allow update: if isAdmin() && isValidPayment(request.resource.data);
       allow delete: if isAdmin();
     }
 
     match /securityAlerts/{alertId} {
-      allow read: if isAdmin();
+      allow read, delete: if isAdmin();
       allow create: if isAuth() &&
         request.resource.data.uid == request.auth.uid &&
         request.resource.data.status == 'open' &&
-        !('actionNote' in request.resource.data) && !('resolvedAt' in request.resource.data) && !('resolvedBy' in request.resource.data) &&
         isValidAlert(request.resource.data);
-      allow update: if isAdmin() && isValidAlert(request.resource.data) &&
-        unchanged(['uid', 'email', 'studentName', 'previousIp', 'previousRegion', 'previousRegionLabel', 'newIp', 'newRegion', 'newRegionLabel', 'createdAt']);
-      allow delete: if isAdmin();
+      allow update: if isAdmin() && isValidAlert(request.resource.data);
     }
 
     match /inquiries/{inquiryId} {
-      allow read: if isAdmin();
-      allow create: if isValidInquiry(request.resource.data) && request.resource.data.status == 'new';
-      allow update: if isAdmin() && isValidInquiry(request.resource.data) &&
-        unchanged(['name', 'email', 'phone', 'country', 'serviceId', 'serviceTitle', 'message', 'createdAt']);
-      allow delete: if isAdmin();
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.status == 'new' && isValidInquiry(request.resource.data);
+      allow update: if isAdmin() && isValidInquiry(request.resource.data);
     }
 
     match /questions/{questionId} {
       allow read: if (resource.data.status == 'published' && isActiveStudent()) || isReviewer();
-      allow create: if isAdmin() && isValidQuestion(request.resource.data, questionId);
-      allow update: if isValidQuestion(request.resource.data, questionId) && (
-        isAdmin() ||
-        (isReviewer() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewNotes', 'reviewedBy', 'reviewedAt']))
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isReviewer() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'reviewNotes', 'reviewedBy', 'reviewedAt'
+        ]) &&
+        request.resource.data.status in ['draft', 'reviewed', 'published', 'rejected']
       );
-      allow delete: if isAdmin();
     }
 
     match /caseStudies/{caseStudyId} {
       allow read: if isActiveStudent() || isReviewer();
-      allow create, update: if isAdmin() && isValidCaseStudy(request.resource.data, caseStudyId);
-      allow delete: if isAdmin();
+      allow write: if isAdmin();
     }
 
     match /attempts/{attemptId} {
-      allow read, delete: if isDocOwner() || isAdmin();
+      allow read, delete: if isAuth() && (resource.data.uid == request.auth.uid || isAdmin());
       allow create: if (isActiveStudent() || isReviewer()) &&
         request.resource.data.uid == request.auth.uid &&
-        isValidAttempt(request.resource.data);
+        request.resource.data.items is list &&
+        request.resource.data.items.size() <= 200;
       allow update: if false;
     }
 
